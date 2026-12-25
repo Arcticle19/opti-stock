@@ -1,17 +1,27 @@
 {
   "version": "1.0.0",
   "analysisPolicy": "raw-bytes-v3",
-  "gitCommitHash": "54e70342b9806b2ad4eeae21ea843b68397ce2db",
-  "generatedAt": "2026-12-25T03:23:44.399Z",
+  "gitCommitHash": "6570b64187208aa844b15da47833c29121c863ae",
+  "generatedAt": "2026-12-25T08:52:27.885Z",
   "files": {
-    ".env": {
-      "filePath": ".env",
-      "contentHash": "e05651e589b75b230597bc49a26d6e03d58c4d0487b40249fc484a94fb812928",
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "f4ffc73c6d713331d44ab874ae3b53bddea5a0bcc7dce1dddee7bc72513fe86f",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 2,
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "49f1314cc43de70a7129f0437eb5f5e0f9ddc8d6b6c789ee1b34597b347adc98",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
       "hasStructuralAnalysis": false
     },
     "next-env.d.ts": {
@@ -45,12 +55,12 @@
     },
     "package.json": {
       "filePath": "package.json",
-      "contentHash": "4e483eaaacb3c30c58cffe81735d9b5fca9d119316e9901c92c1560717caf653",
+      "contentHash": "348b60e46e98224115e66b28b3bd8e6104b51d4911d853ba8fc2048e2f3a1ce4",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 33,
+      "totalLines": 40,
       "hasStructuralAnalysis": false
     },
     "postcss.config.mjs": {
@@ -65,25 +75,55 @@
       "totalLines": 9,
       "hasStructuralAnalysis": true
     },
-    "prisma/schema.prisma": {
-      "filePath": "prisma/schema.prisma",
-      "contentHash": "96baf76b0b0919f841314682ab40dd43d64ba212f849c1036f48e2236b824fec",
+    "prisma/migrations/20261225000000_init/migration.sql": {
+      "filePath": "prisma/migrations/20261225000000_init/migration.sql",
+      "contentHash": "745aced7ea755181e0218ec59221be02e96c2bed793b803f7b73ffb4a8f2beea",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 104,
+      "totalLines": 127,
+      "hasStructuralAnalysis": false
+    },
+    "prisma/migrations/20261225000001_add_indexes/migration.sql": {
+      "filePath": "prisma/migrations/20261225000001_add_indexes/migration.sql",
+      "contentHash": "e10e61a48873c4579599f431d7d794975a39fe91ca306d684bf74f5621115ede",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "prisma/migrations/migration_lock.toml": {
+      "filePath": "prisma/migrations/migration_lock.toml",
+      "contentHash": "99836963713b4f5b269ad49af0ed3d7b0b2e336115c2f92dc9ac683d139d0900",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "prisma/schema.prisma": {
+      "filePath": "prisma/schema.prisma",
+      "contentHash": "1002d3b492be25e43615ed706bd2e5a35294585bf887596960bde22608987efe",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 122,
       "hasStructuralAnalysis": false
     },
     "prisma/seed.ts": {
       "filePath": "prisma/seed.ts",
-      "contentHash": "eed8b642f636e022f2641e69ec994ddcb524f9b9974c1c9a2b98e101514613b6",
+      "contentHash": "744d5b7303f8bc579bfe4a16abb8f1afb8c1f04f8f1687c70b4d1ed315bf75a0",
       "functions": [
         {
           "name": "main",
           "params": [],
           "exported": false,
-          "lineCount": 482
+          "lineCount": 491
         }
       ],
       "classes": [],
@@ -93,21 +133,27 @@
           "specifiers": [
             "PrismaClient"
           ]
+        },
+        {
+          "source": "../src/lib/password",
+          "specifiers": [
+            "hashPassword"
+          ]
         }
       ],
       "exports": [],
-      "totalLines": 496,
+      "totalLines": 506,
       "hasStructuralAnalysis": true
     },
     "src/app/admin-access/page.tsx": {
       "filePath": "src/app/admin-access/page.tsx",
-      "contentHash": "9b1dea8e7b71bd4fc51a8cf1b173e04a84fbf19ac10455a99c7e84f01b7bbb57",
+      "contentHash": "a08d058f592c00efce15ec05eacd5d5c63b78a3f8850c9075e00d1a172fa8897",
       "functions": [
         {
           "name": "AdminAccessPage",
           "params": [],
           "exported": true,
-          "lineCount": 455
+          "lineCount": 564
         }
       ],
       "classes": [],
@@ -142,12 +188,12 @@
       "exports": [
         "AdminAccessPage"
       ],
-      "totalLines": 481,
+      "totalLines": 590,
       "hasStructuralAnalysis": true
     },
     "src/app/api/admin/users/[id]/route.ts": {
       "filePath": "src/app/api/admin/users/[id]/route.ts",
-      "contentHash": "6e2d8d69bbe877df2d902ac36fab59b15edcb4e6bd577a8b2a3f16ac5ea7b310",
+      "contentHash": "2bc5a4847faf093550d673a9672b3d59e93b8c3a763dff09c6c5ae6464ee84b8",
       "functions": [
         {
           "name": "PATCH",
@@ -156,7 +202,7 @@
             "context"
           ],
           "exported": true,
-          "lineCount": 20
+          "lineCount": 49
         }
       ],
       "classes": [],
@@ -173,23 +219,46 @@
           "specifiers": [
             "prisma"
           ]
+        },
+        {
+          "source": "@/lib/password",
+          "specifiers": [
+            "hashPassword"
+          ]
+        },
+        {
+          "source": "@/lib/session",
+          "specifiers": [
+            "SESSION_COOKIE_NAME",
+            "verifySessionToken"
+          ]
         }
       ],
       "exports": [
         "PATCH"
       ],
-      "totalLines": 24,
+      "totalLines": 66,
       "hasStructuralAnalysis": true
     },
     "src/app/api/admin/users/route.ts": {
       "filePath": "src/app/api/admin/users/route.ts",
-      "contentHash": "cca5a19f1efc78f5f10cdc424ed60d58c85adeee782424225677a96eef6ad1dc",
+      "contentHash": "cfa2acd406db6a742aacee62895d56754e9d2f381048947d4f7e5c89fe3b5e3a",
       "functions": [
         {
+          "name": "requireAdmin",
+          "params": [
+            "req"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
           "name": "GET",
-          "params": [],
+          "params": [
+            "req"
+          ],
           "exported": true,
-          "lineCount": 12
+          "lineCount": 20
         },
         {
           "name": "POST",
@@ -197,7 +266,7 @@
             "req"
           ],
           "exported": true,
-          "lineCount": 18
+          "lineCount": 44
         }
       ],
       "classes": [],
@@ -213,6 +282,19 @@
           "source": "@/lib/prisma",
           "specifiers": [
             "prisma"
+          ]
+        },
+        {
+          "source": "@/lib/password",
+          "specifiers": [
+            "hashPassword"
+          ]
+        },
+        {
+          "source": "@/lib/session",
+          "specifiers": [
+            "SESSION_COOKIE_NAME",
+            "verifySessionToken"
           ]
         }
       ],
@@ -220,12 +302,12 @@
         "GET",
         "POST"
       ],
-      "totalLines": 35,
+      "totalLines": 92,
       "hasStructuralAnalysis": true
     },
-    "src/app/api/auth/request-otp/route.ts": {
-      "filePath": "src/app/api/auth/request-otp/route.ts",
-      "contentHash": "ce2280b43b6573d2966db606150e82d5a4160199ed8ac585e3f303e5bb86844e",
+    "src/app/api/auth/login/route.ts": {
+      "filePath": "src/app/api/auth/login/route.ts",
+      "contentHash": "0c3111f7b50faabb4ed04ef8c76873fe05d99f1001f49664b69471f8de87d1b0",
       "functions": [
         {
           "name": "POST",
@@ -233,7 +315,7 @@
             "req"
           ],
           "exported": true,
-          "lineCount": 61
+          "lineCount": 109
         }
       ],
       "classes": [],
@@ -250,12 +332,120 @@
           "specifiers": [
             "prisma"
           ]
+        },
+        {
+          "source": "@/lib/password",
+          "specifiers": [
+            "verifyPassword"
+          ]
+        },
+        {
+          "source": "@/lib/session",
+          "specifiers": [
+            "createSessionToken",
+            "SESSION_COOKIE_NAME",
+            "SESSION_MAX_AGE_SECONDS"
+          ]
         }
       ],
       "exports": [
         "POST"
       ],
-      "totalLines": 65,
+      "totalLines": 119,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/auth/logout/route.ts": {
+      "filePath": "src/app/api/auth/logout/route.ts",
+      "contentHash": "57e68805e2d0b75cfd713fcb46f5261b9dd4b5af4ef5aea5405bc9054b534dec",
+      "functions": [
+        {
+          "name": "POST",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/session",
+          "specifiers": [
+            "SESSION_COOKIE_NAME"
+          ]
+        }
+      ],
+      "exports": [
+        "POST"
+      ],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/auth/me/route.ts": {
+      "filePath": "src/app/api/auth/me/route.ts",
+      "contentHash": "aec277e1be355f62ef42b954ee424f4b00603b6fa59398fcdd124de9b717cabf",
+      "functions": [
+        {
+          "name": "GET",
+          "params": [
+            "req"
+          ],
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/session",
+          "specifiers": [
+            "SESSION_COOKIE_NAME",
+            "verifySessionToken"
+          ]
+        }
+      ],
+      "exports": [
+        "GET"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/auth/request-otp/route.ts": {
+      "filePath": "src/app/api/auth/request-otp/route.ts",
+      "contentHash": "5ad767e6f2e28d0b7974d788b650d9e05cad4353af0f12e23fdc72fa99efa0ff",
+      "functions": [
+        {
+          "name": "POST",
+          "params": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextResponse"
+          ]
+        }
+      ],
+      "exports": [
+        "POST"
+      ],
+      "totalLines": 9,
       "hasStructuralAnalysis": true
     },
     "src/app/api/lenses/[id]/route.ts": {
@@ -843,13 +1033,13 @@
     },
     "src/app/login/page.tsx": {
       "filePath": "src/app/login/page.tsx",
-      "contentHash": "bf3cc408a260eac52e0bd7ca68e30709e91a206faa7dba6686cd42eda4517d2a",
+      "contentHash": "ca10c95ecb6306a641862a29df95e2c65fe85bec079923aeb26972922281f784",
       "functions": [
         {
           "name": "LoginPage",
           "params": [],
           "exported": true,
-          "lineCount": 244
+          "lineCount": 173
         }
       ],
       "classes": [],
@@ -858,14 +1048,7 @@
           "source": "react",
           "specifiers": [
             "React",
-            "useState",
-            "useRef"
-          ]
-        },
-        {
-          "source": "next/link",
-          "specifiers": [
-            "Link"
+            "useState"
           ]
         },
         {
@@ -884,7 +1067,7 @@
       "exports": [
         "LoginPage"
       ],
-      "totalLines": 252,
+      "totalLines": 180,
       "hasStructuralAnalysis": true
     },
     "src/app/or-schedule/page.tsx": {
@@ -1001,15 +1184,24 @@
     },
     "src/components/AppShell.tsx": {
       "filePath": "src/components/AppShell.tsx",
-      "contentHash": "79abfeb1fb8ef1b60d2d05d0bb161cfdfde0c2f4c2fe707d1a0cc1d2f3844d60",
+      "contentHash": "16e689fa6acd9e239f85e24fa65615cb3411cf715987e1f4be1198dba1c651bc",
       "functions": [
+        {
+          "name": "getInitials",
+          "params": [
+            "name"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 7
+        },
         {
           "name": "AppShell",
           "params": [
             "{\r\n  children,\r\n  searchPlaceholder = \"ค้นหารุ่น IOL, Lot No., ค่า Diopter (D)...\",\r\n  searchValue,\r\n  onSearchChange,\r\n  alertCount,\r\n}"
           ],
           "exported": true,
-          "lineCount": 212
+          "lineCount": 237
         }
       ],
       "classes": [],
@@ -1031,14 +1223,15 @@
         {
           "source": "next/navigation",
           "specifiers": [
-            "usePathname"
+            "usePathname",
+            "useRouter"
           ]
         }
       ],
       "exports": [
         "AppShell"
       ],
-      "totalLines": 236,
+      "totalLines": 277,
       "hasStructuralAnalysis": true
     },
     "src/components/Toast.tsx": {
@@ -1123,6 +1316,46 @@
       "totalLines": 39,
       "hasStructuralAnalysis": true
     },
+    "src/lib/password.ts": {
+      "filePath": "src/lib/password.ts",
+      "contentHash": "765ef8c192276d3fbb99294761b3c71e271c7ff54a81a7a5b464bf2fd44b6375",
+      "functions": [
+        {
+          "name": "hashPassword",
+          "params": [
+            "password"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "verifyPassword",
+          "params": [
+            "password",
+            "storedHash"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "crypto",
+          "specifiers": [
+            "crypto"
+          ]
+        }
+      ],
+      "exports": [
+        "hashPassword",
+        "verifyPassword"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
     "src/lib/prisma.ts": {
       "filePath": "src/lib/prisma.ts",
       "contentHash": "e243a36486aa4ceb132c48e1588b035bf7d6ee96475ae702d322a70770fb0ba2",
@@ -1140,6 +1373,109 @@
         "prisma"
       ],
       "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/session.ts": {
+      "filePath": "src/lib/session.ts",
+      "contentHash": "fc55d97e6d7b4dff4626194aa0a84bb533920f116649815a3f9e72447b86050e",
+      "functions": [
+        {
+          "name": "getSecret",
+          "params": [],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "toBase64Url",
+          "params": [
+            "bytes"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "fromBase64Url",
+          "params": [
+            "str"
+          ],
+          "returnType": "Uint8Array",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "importHmacKey",
+          "params": [],
+          "returnType": "Promise<CryptoKey>",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "createSessionToken",
+          "params": [
+            "user"
+          ],
+          "returnType": "Promise<string>",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "verifySessionToken",
+          "params": [
+            "token"
+          ],
+          "returnType": "Promise<SessionPayload | null>",
+          "exported": true,
+          "lineCount": 33
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "SESSION_COOKIE_NAME",
+        "SESSION_MAX_AGE_SECONDS",
+        "createSessionToken",
+        "verifySessionToken"
+      ],
+      "totalLines": 105,
+      "hasStructuralAnalysis": true
+    },
+    "src/middleware.ts": {
+      "filePath": "src/middleware.ts",
+      "contentHash": "9eec96b1ce194f928cfd98efaf8392502e399f68978a50996452dd7209118c37",
+      "functions": [
+        {
+          "name": "middleware",
+          "params": [
+            "req"
+          ],
+          "exported": true,
+          "lineCount": 39
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/session",
+          "specifiers": [
+            "SESSION_COOKIE_NAME",
+            "verifySessionToken"
+          ]
+        }
+      ],
+      "exports": [
+        "middleware",
+        "config"
+      ],
+      "totalLines": 49,
       "hasStructuralAnalysis": true
     },
     "tailwind.config.ts": {

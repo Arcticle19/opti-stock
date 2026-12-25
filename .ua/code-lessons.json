@@ -1,195 +1,464 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T03:16:17.443Z",
+  "generatedAt": "2026-12-25T08:52:25.941Z",
   "files": {
-    "src/app/layout.tsx": {
-      "overview": "Next.js App Router root layout that wraps every route in OptiStock. It defines the Thai-language document metadata, loads the IBM Plex and Material Symbols Google Fonts, and applies the base light-theme surface and typography classes to the body. This file anchors Step 1 of the guided tour by establishing the shared visual and linguistic foundation for all clinical pages.",
+    "package.json": {
+      "overview": "Manifest defining OptiStock's project metadata, lifecycle scripts, and dependency versions. It anchors Step 1 of the tour by showing the Next.js 15, React 19, Prisma 5, and Tailwind CSS stack along with the database migration, seeding, and Vercel deployment commands.",
       "sections": [
         {
-          "title": "Global styles and page metadata",
+          "title": "Project metadata",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "Declares the package name (`opti-stock`), version (`1.0.0`), and marks the repository as `private: true` so it cannot be accidentally published to a public npm registry.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Build and database scripts",
+          "lineRange": [
+            5,
+            18
+          ],
+          "explanation": "Defines local development (`dev`, `start`, `lint`), build pipelines, and Prisma database workflows. Notably, `postinstall` and `build` run `prisma generate` so the TypeScript client stays in sync with the schema, while `vercel-build` runs `prisma migrate deploy` before building to ensure production migrations are applied automatically. The `db:*` scripts wrap common Prisma CLI commands and execute `prisma/seed.ts` via `tsx`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Core runtime dependencies",
+          "lineRange": [
+            19,
+            24
+          ],
+          "explanation": "Pins exact versions for the four runtime packages: `@prisma/client` (`5.22.0`), `next` (`15.1.6`), `react` (`19.0.0`), and `react-dom` (`19.0.0`). Keeping the production dependency tree minimal reduces bundle size and limits supply-chain surface area.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Tooling and development dependencies",
+          "lineRange": [
+            25,
+            38
+          ],
+          "explanation": "Lists build-time and developer tooling including TypeScript (`5.7.2`), ESLint with `eslint-config-next`, Tailwind CSS (`3.4.17`) plus `@tailwindcss/forms`, PostCSS/Autoprefixer, the `prisma` CLI (matched to `@prisma/client` at `5.22.0`), and `tsx` for running TypeScript seed scripts directly.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "src/app/layout.tsx": {
+      "overview": "Root layout for the Next.js App Router that wraps every page in OptiStock without remounting on client-side navigation. As part of Tour Step 1, it establishes the Thai document language (`lang=\"th\"`), global metadata, external Google Fonts for Thai/monospace typography and Material Symbols icons, and the base body surface theme.",
+      "sections": [
+        {
+          "title": "Global styles and Thai metadata",
           "lineRange": [
             1,
             7
           ],
-          "explanation": "Imports `globals.css` so Tailwind CSS layers and custom styles apply across the entire application. Exports a static `metadata` object typed with Next.js `Metadata`, setting the Thai browser tab title and description for the intraocular lens (IOL) operating-room inventory system.",
+          "explanation": "Imports `globals.css` once at the root so Tailwind layers and icon utilities apply across all routes. Exports a static Next.js `Metadata` object setting the Thai page title and description for the hospital's intraocular lens (IOL) inventory system.",
           "tourOrder": 1
         },
         {
-          "title": "HTML document and font loading",
+          "title": "HTML shell and Google Fonts",
           "lineRange": [
             9,
             29
           ],
-          "explanation": "Renders the root `<html lang=\"th\">` element and injects three Google Fonts stylesheet links in `<head>`: `IBM Plex Sans Thai` for clinical Thai/English UI text, `IBM Plex Mono` for SKUs, diopters, and lot numbers, and `Material Symbols Outlined` for iconography. Using `display=block` on Material Symbols prevents raw ligature text from flashing before icon glyphs load.",
+          "explanation": "Defines `RootLayout` accepting readonly `children` and rendering `<html lang=\"th\">` for Thai screen readers and locale behavior. Inside `<head>`, it loads three Google Fonts stylesheets: `IBM Plex Sans Thai` for body copy, `IBM Plex Mono` for codes/SKUs/diopters, and `Material Symbols Outlined` with `display=block` so icon ligatures do not flash raw text names before the font loads.",
           "tourOrder": 1
         },
         {
-          "title": "Styled body wrapper",
+          "title": "Base body theme and children",
           "lineRange": [
             30,
             35
           ],
-          "explanation": "Applies the custom Tailwind design tokens `bg-light-surface`, `text-light-on-surface`, `font-body`, and `antialiased` to `<body>`, then renders `children` inside it. Keeping the root layout as a Server Component without client-side state ensures fast initial rendering while delegating interactive navigation to `AppShell` on individual routes.",
+          "explanation": "Applies the custom light surface background (`bg-light-surface`), foreground text color (`text-light-on-surface`), `font-body` family, and font antialiasing on `<body>`, then renders the active route segment inside `{children}`.",
           "tourOrder": 1
         }
-      ],
-      "tourOrder": 1
+      ]
     },
     "src/app/page.tsx": {
-      "overview": "Root landing route (`/`) for OptiStock. Rather than displaying a marketing or splash screen, it immediately redirects visitors to `/lens-dashboard` so operating-room and inventory staff land directly on live IOL alerts and stock readiness. Together with `src/app/layout.tsx`, it forms the application entry point in Step 1 of the tour.",
+      "overview": "Root index route (`/`) for OptiStock in the Next.js App Router. Part of Tour Step 1, it keeps the landing URL clean by immediately redirecting visitors to the main IOL dashboard at `/lens-dashboard`.",
       "sections": [
         {
-          "title": "Navigation redirect import",
+          "title": "Server-side redirect import",
           "lineRange": [
             1,
             1
           ],
-          "explanation": "Imports `redirect` from `next/navigation`, the App Router server-side helper that aborts rendering and issues an HTTP redirect response before any client JavaScript runs.",
+          "explanation": "Imports `redirect` from `next/navigation`, which triggers an HTTP redirect directly during Server Component rendering without shipping a client-side redirect bundle.",
           "tourOrder": 1
         },
         {
-          "title": "Immediate dashboard redirect",
+          "title": "Root route redirect handler",
           "lineRange": [
             3,
             5
           ],
-          "explanation": "`HomePage` invokes `redirect(\"/lens-dashboard\")` unconditionally on the server. Because `redirect` throws a Next.js control-flow error internally, no JSX return statement is needed and clinical users are routed straight into the live dashboard.",
+          "explanation": "Renders `HomePage` as a Server Component that immediately calls `redirect(\"/lens-dashboard\")`. Because middleware runs before this page, unauthenticated visitors are sent to `/login` first while authenticated staff land straight on the IOL dashboard.",
           "tourOrder": 1
         }
-      ],
-      "tourOrder": 1
+      ]
     },
     "prisma/schema.prisma": {
-      "overview": "Declarative Prisma schema serving as the single source of truth for OptiStock's SQLite database. It defines all seven domain models—staff access (`User`, `AuthLog`), IOL stock and transactions (`LensItem`, `StockMovement`), procurement (`PurchaseOrder`, `ConsignmentSummary`), and surgery scheduling (`OrCase`). Step 2 of the tour introduces this file first because every API route and UI page depends on these generated model types.",
+      "overview": "Declarative Prisma schema defining OptiStock's PostgreSQL persistence layer across seven domain models: `User`, `AuthLog`, `LensItem`, `StockMovement`, `PurchaseOrder`, `ConsignmentSummary`, and `OrCase`. Covered in Tour Step 2, this file is the single source of truth for generating the typed Prisma client and SQL migrations.",
       "sections": [
         {
-          "title": "Prisma client and SQLite datasource",
+          "title": "Prisma client and PostgreSQL datasource",
           "lineRange": [
             1,
-            8
+            9
           ],
-          "explanation": "Configures the `prisma-client-js` generator to produce the strongly typed TypeScript client and binds the `db` datasource to SQLite using the `DATABASE_URL` environment variable. Using SQLite keeps local setup and hospital demo deployments self-contained without an external database server.",
+          "explanation": "Configures `prisma-client-js` as the code generator and connects to PostgreSQL using two environment variables: `DATABASE_URL` for pooled runtime queries and `DIRECT_URL` for direct connections required by Prisma migrations.",
           "tourOrder": 2
         },
         {
-          "title": "User and authentication audit models",
+          "title": "Staff accounts and authentication logs",
           "lineRange": [
-            10,
-            27
+            11,
+            32
           ],
-          "explanation": "Defines `User` for whitelisted hospital staff with unique `email`, `role` (`admin`, `staff`, `nurse`, `surgeon`), OR `scope`, and `status` (`active`, `pending`, `suspended`). `AuthLog` records every OTP login attempt and its outcome (`success`, `blocked_whitelist`, `blocked_suspended`) as an append-only audit trail.",
+          "explanation": "Defines `User` with unique email, optional `passwordHash`, role (`admin | staff | nurse | surgeon`), operating room `scope`, and account lifecycle `status` (`active | pending | suspended`). Pairs it with `AuthLog` to audit login outcomes (`success`, `blocked_whitelist`, `blocked_suspended`), indexed on `createdAt` and `email` for fast admin filtering.",
           "tourOrder": 2
         },
         {
-          "title": "LensItem inventory model",
+          "title": "Intraocular lens inventory model",
           "lineRange": [
-            29,
-            49
+            34,
+            59
           ],
-          "explanation": "Models each intraocular lens stock record with optical parameters (`iolType`, `diopter`, `cylinder`, `aConstant`, `dimensions`), lot traceability (`lotNo`, optional `expiryDate` stored as `YYYY-MM-DD`), storage `cabinet`, `stockType` (`Hospital` vs `Consignment`), and `quantity` / `minStock` thresholds. Storing `expiryDate` as an ISO date string simplifies form binding and FEFO countdown parsing.",
+          "explanation": "Models `LensItem` with optical specifications (`sku`, `iolType`, `diopter`, `cylinder`, `aConstant`, `dimensions`), ownership (`Hospital` vs. `Consignment`), lot tracking (`lotNo`, `expiryDate` stored as `YYYY-MM-DD`), stock thresholds (`quantity`, `minStock`), cabinet location, and `unitPrice`. Four secondary indexes—including a composite `[quantity, createdAt]` index—accelerate barcode/SKU lookups, FEFO expiry sorting, and out-of-stock queries.",
           "tourOrder": 2
         },
         {
-          "title": "StockMovement ledger model",
+          "title": "Stock movement audit ledger",
           "lineRange": [
-            51,
-            63
+            61,
+            75
           ],
-          "explanation": "Captures every stock `issue`, `receive`, or `return` event with denormalized snapshots of `lensName`, `diopterSpec`, `lotNo`, and `expiryLabel`, alongside a `reference` (such as a PO number or OR room + patient HN) and signed `quantity`. Denormalizing lens metadata preserves historical audit accuracy even if a `LensItem` is later edited or deleted.",
+          "explanation": "Defines `StockMovement` as an append-only ledger recording `issue`, `receive`, and `return` events with denormalized lens descriptors (`lensName`, `diopterSpec`, `lotNo`, `expiryLabel`), clinical/PO references, signed `quantity`, and `recordedBy`. Denormalizing display strings preserves historical audit accuracy even if a catalog item is later edited or removed.",
           "tourOrder": 2
         },
         {
-          "title": "Procurement and consignment models",
+          "title": "Purchase orders and consignment summaries",
           "lineRange": [
-            65,
-            86
+            77,
+            101
           ],
-          "explanation": "`PurchaseOrder` tracks hospital-owned vendor orders with a unique `poNumber`, `totalQty`, `receivedQty`, `totalAmount`, and fulfillment `status`. `ConsignmentSummary` aggregates vendor-owned lenses held on-site (`stockInOr`), monthly usage (`usedThisMonth`), and `pendingAmount` per unique `consignor`.",
+          "explanation": "Models supplier procurement via `PurchaseOrder` (unique `poNumber`, delivery `dueDate`, `totalQty` vs. `receivedQty`, `totalAmount`, and `pending | partial | completed` status) alongside `ConsignmentSummary` (unique `consignor`, `billingCycle`, `stockInOr`, `usedThisMonth`, and `pendingAmount`) for vendor-owned lenses stored in the OR.",
           "tourOrder": 2
         },
         {
-          "title": "OrCase surgical scheduling model",
+          "title": "Operating room surgery case schedule",
           "lineRange": [
-            88,
-            103
+            103,
+            121
           ],
-          "explanation": "Represents scheduled cataract surgeries with `caseTime`, `orRoom`, `eyeSide`, patient `hn`, `surgeon`, and both primary (`primaryLens`, `primaryLot`, `primaryExp`) and backup (`backupLens`, `backupNote`) lens preparation details. The `status` field (`pending`, `ready`, `done`) drives pre-op preparation and automatic post-op stock deduction.",
+          "explanation": "Defines `OrCase` to track scheduled ophthalmic surgeries by `caseTime`, `orRoom`, `eyeSide`, patient `hn`, `surgeon`, and both primary and backup lens reservations (`primaryLens`, `primaryLot`, `primaryExp`, `backupLens`, `backupNote`). Indexed on `status` and `createdAt` so surgical teams can quickly filter `pending`, `ready`, and `done` cases.",
           "tourOrder": 2
         }
-      ],
-      "tourOrder": 2
+      ]
+    },
+    "prisma/migrations/20261225000000_init/migration.sql": {
+      "overview": "Initial PostgreSQL migration that bootstraps all seven OptiStock tables, primary keys, column defaults, and unique constraints from the Prisma schema. As part of Tour Step 2, it establishes the baseline structural schema before secondary performance indexes are added in the follow-up migration.",
+      "sections": [
+        {
+          "title": "User and AuthLog tables",
+          "lineRange": [
+            1,
+            25
+          ],
+          "explanation": "Creates the `User` table with defaults for `role` (`'staff'`), `scope` (`'OR-1'`), `status` (`'active'`), and `createdAt`, plus nullable `passwordHash` and `lastLoginAt` columns. Also creates the `AuthLog` table to persist login audit records with a `TEXT` primary key (`cuid`).",
+          "tourOrder": 2
+        },
+        {
+          "title": "LensItem inventory table",
+          "lineRange": [
+            27,
+            50
+          ],
+          "explanation": "Creates the `LensItem` table holding optical specs, lot/expiry fields, cabinet location (defaulting to `'ตู้ OR-A01'`), pricing (`4500`), and stock thresholds (`quantity` 0, `minStock` 5). Uses `INTEGER` for quantities and THB unit prices to avoid floating-point rounding errors.",
+          "tourOrder": 2
+        },
+        {
+          "title": "StockMovement ledger table",
+          "lineRange": [
+            52,
+            67
+          ],
+          "explanation": "Creates the `StockMovement` table capturing every inventory transaction (`type`, `lensName`, `diopterSpec`, `lotNo`, `expiryLabel`, `reference`, `referenceSub`, `quantity`, `recordedBy`, and `createdAt`). All fields are `NOT NULL` to enforce complete traceability on every stock event.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Procurement and consignment tables",
+          "lineRange": [
+            69,
+            96
+          ],
+          "explanation": "Creates `PurchaseOrder` (tracking `receivedQty` defaulting to `0` and `status` defaulting to `'pending'`) and `ConsignmentSummary` (tracking OR consignment balances, monthly usage, and pending billing amounts).",
+          "tourOrder": 2
+        },
+        {
+          "title": "OrCase surgery schedule table",
+          "lineRange": [
+            98,
+            116
+          ],
+          "explanation": "Creates the `OrCase` table storing scheduled surgery slots, patient hospital numbers (`hn`), surgeon names, primary/backup lens reservations, and readiness `status` defaulting to `'pending'`.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Unique constraints and indexes",
+          "lineRange": [
+            118,
+            125
+          ],
+          "explanation": "Adds three unique B-tree indexes enforcing business invariants at the database level: `User.email` for unique staff logins, `PurchaseOrder.poNumber` to prevent duplicate PO numbers, and `ConsignmentSummary.consignor` for one summary row per vendor.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "prisma/migrations/20261225000001_add_indexes/migration.sql": {
+      "overview": "Second incremental SQL migration adding 11 non-unique B-tree indexes across five tables to optimize OptiStock's most frequent query patterns. Highlighted in Tour Step 2, separating index tuning from initial table creation keeps schema evolution clean and auditable.",
+      "sections": [
+        {
+          "title": "Authentication log query indexes",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Adds indexes on `AuthLog(createdAt)` for chronological audit-log paging and `AuthLog(email)` for looking up login history by staff member.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Lens lookup and FEFO indexes",
+          "lineRange": [
+            8,
+            18
+          ],
+          "explanation": "Creates four indexes on `LensItem`: `sku` and `lotNo` speed up barcode/UDI scanning and shipment receiving, `expiryDate` accelerates FEFO (First-Expired-First-Out) sorting and expiring-soon alerts, and the composite `(quantity, createdAt)` index optimizes out-of-stock and low-stock inventory queries.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Ledger, procurement, and OR indexes",
+          "lineRange": [
+            20,
+            32
+          ],
+          "explanation": "Adds `createdAt` indexes on `StockMovement`, `PurchaseOrder`, and `OrCase` for recent-first listings, alongside `status` indexes on `PurchaseOrder` and `OrCase` to filter open orders and pending/ready surgical cases without full table scans.",
+          "tourOrder": 2
+        }
+      ]
     },
     "prisma/seed.ts": {
-      "overview": "Standalone database seeding script that wipes all seven tables and populates realistic Thai ophthalmology hospital data for development and demos. It creates whitelisted staff accounts, auth audit logs, IOL inventory spanning out-of-stock and soon-to-expire lots, stock movements, purchase orders, consignment summaries, and OR surgery cases. This file pairs with `prisma/schema.prisma` in Step 2 of the tour.",
+      "overview": "Standalone database seeding script that resets all seven tables and populates a realistic Thai ophthalmic hospital dataset. Featured in Tour Step 2, it provides out-of-the-box accounts, FEFO lens lots (including out-of-stock and expiring-soon items), stock movements, POs, consignment balances, and OR cases for local development and testing.",
       "sections": [
         {
-          "title": "Client setup and database reset",
+          "title": "Client setup and table reset",
           "lineRange": [
             1,
-            13
+            17
           ],
-          "explanation": "Instantiates a dedicated `PrismaClient` for CLI execution and runs `deleteMany()` across all seven models at the start of `main()`. Clearing every table first makes the seed script idempotent so it can be re-run cleanly without hitting unique-constraint errors on emails, PO numbers, or consignors.",
+          "explanation": "Instantiates a dedicated `PrismaClient`, derives a single scrypt password hash using `hashPassword` from `src/lib/password.ts` (reading `SEED_DEFAULT_PASSWORD` with a development fallback), and clears all seven tables via `deleteMany()` so repeated runs are idempotent.",
           "tourOrder": 2
         },
         {
-          "title": "Hospital staff and auth logs",
+          "title": "Hospital staff accounts seeding",
           "lineRange": [
-            15,
-            97
+            19,
+            77
           ],
-          "explanation": "Inserts six `User` records covering `admin`, `staff`, `surgeon`, and `nurse` roles across `active`, `pending`, and `suspended` statuses, followed by four `AuthLog` entries demonstrating successful logins alongside whitelist and suspension blocks. This gives the login flow and Admin Access console realistic test accounts immediately.",
+          "explanation": "Seeds six staff `User` records covering every role (`admin`, `staff`, `surgeon`, `nurse`) and every status (`active`, `pending` with `lastLoginAt: null`, and `suspended`) so developers can test normal logins, first-login activation, role gating, and suspended-account blocking.",
           "tourOrder": 2
         },
         {
-          "title": "Intraocular lens catalog seed",
+          "title": "Authentication audit log seeding",
           "lineRange": [
-            99,
-            256
+            79,
+            107
           ],
-          "explanation": "Populates nine `LensItem` records across Alcon, Johnson & Johnson Vision, Hoya, and Carl Zeiss brands, mixing `Hospital` and `Consignment` stock. The records intentionally include zero-quantity items, near-expiry lots (January–February 2027), and healthy stock so FEFO alerts and status filters have representative edge cases.",
+          "explanation": "Inserts four `AuthLog` entries representing each audit outcome (`success`, `blocked_whitelist`, and `blocked_suspended`) with realistic Thai workstation notes so the admin security view has immediate sample data.",
           "tourOrder": 2
         },
         {
-          "title": "Historical stock movement ledger",
+          "title": "IOL catalog and FEFO lots",
           "lineRange": [
-            258,
-            334
+            109,
+            266
           ],
-          "explanation": "Creates six `StockMovement` entries covering `issue` (negative quantity), `receive` (positive quantity), and `return` (unopened backup lens returned from OR-3). Explicit `createdAt` timestamps in `+07:00` (Bangkok time) establish a realistic chronological feed for the movements page.",
+          "explanation": "Populates nine `LensItem` rows spanning Alcon, J&J, Hoya, and Zeiss across `Monofocal`, `Toric`, `Multifocal`, and `EDOF` types and both `Hospital` and `Consignment` stock. Deliberately includes zero-quantity out-of-stock items (`expiryDate: null`) and near-expiry lots in early 2027 so dashboard FEFO alerts trigger immediately.",
           "tourOrder": 2
         },
         {
-          "title": "Purchase orders and consignment data",
+          "title": "Stock movement history seeding",
           "lineRange": [
-            336,
-            407
+            268,
+            344
           ],
-          "explanation": "Seeds four `PurchaseOrder` rows across `pending`, `partial`, and `completed` statuses, plus three `ConsignmentSummary` rows for Alcon, Carl Zeiss, and J&J Vision with billing cycles and pending amounts. These datasets directly populate the procurement and consignment billing views.",
+          "explanation": "Creates six `StockMovement` records demonstrating all three transaction types: negative-quantity `issue` events tied to OR rooms and patient HNs, positive `receive` events tied to supplier POs, and a `+1` `return` of an unopened backup lens.",
           "tourOrder": 2
         },
         {
-          "title": "Operating room surgery cases",
+          "title": "Purchase orders and consignment balances",
           "lineRange": [
-            409,
-            486
+            346,
+            417
           ],
-          "explanation": "Inserts five `OrCase` schedules across OR-1 through OR-3 in `ready`, `pending`, and `done` states. Pending cases use `รอเลือก Lot` as a sentinel value that the OR case `PATCH` endpoint recognizes when transitioning a case to `ready`.",
+          "explanation": "Seeds four `PurchaseOrder` records covering `pending`, `partial`, and `completed` delivery states, followed by three `ConsignmentSummary` rows tracking vendor-owned OR stock, monthly consumption, and pending billing amounts.",
           "tourOrder": 2
         },
         {
-          "title": "Script execution and cleanup",
+          "title": "Operating room cataract case schedule",
           "lineRange": [
-            488,
-            495
+            419,
+            496
           ],
-          "explanation": "Invokes `main()`, logs any fatal seeding error with `process.exit(1)`, and guarantees `prisma.$disconnect()` runs in `.finally()` so the Node.js process exits cleanly instead of hanging on an open database handle.",
+          "explanation": "Inserts five `OrCase` entries across `OR-1` through `OR-3` in `ready`, `pending`, and `done` statuses, illustrating primary lens lot assignments, FEFO recommendations for unassigned lots, and backup diopter sets.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Execution lifecycle and cleanup",
+          "lineRange": [
+            498,
+            505
+          ],
+          "explanation": "Invokes `main()`, logs any error and exits with status code `1` on failure, and guarantees `prisma.$disconnect()` runs in `finally` so the CLI process exits cleanly without hanging connections.",
           "tourOrder": 2
         }
-      ],
-      "tourOrder": 2
+      ]
+    },
+    "src/lib/session.ts": {
+      "overview": "Stateless session token library that signs and verifies Base64URL-encoded JSON payloads using Web Crypto HMAC-SHA256. Introduced in Tour Step 3, it relies exclusively on standard Web APIs (`crypto.subtle`, `TextEncoder`, `btoa`/`atob`) so the exact same code runs in both Next.js Edge Middleware and Node.js API route handlers.",
+      "sections": [
+        {
+          "title": "Cookie constants and payload interface",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Exports the cookie name (`optistock_session`), the 7-day `SESSION_MAX_AGE_SECONDS` lifetime, and the `SessionPayload` TypeScript interface carrying `userId`, `email`, `name`, `role`, `scope`, and Unix expiration timestamp `exp`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Session secret resolution and guard",
+          "lineRange": [
+            13,
+            22
+          ],
+          "explanation": "Reads `SESSION_SECRET` from environment variables and requires at least 16 characters. In production (`NODE_ENV === \"production\"`), it throws immediately if the secret is missing or too short rather than falling back to the development-only default, preventing insecure deployments.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Base64URL encoding and decoding helpers",
+          "lineRange": [
+            24,
+            40
+          ],
+          "explanation": "Implements `toBase64Url` and `fromBase64Url` using `Uint8Array` and standard `btoa`/`atob` instead of Node.js `Buffer` so encoding works in the Edge Runtime. Replaces `+` and `/` with URL-safe `-` and `_` and strips or restores `=` padding as needed.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Web Crypto HMAC-SHA256 key import",
+          "lineRange": [
+            42,
+            51
+          ],
+          "explanation": "Wraps `crypto.subtle.importKey` to turn the raw UTF-8 secret into a non-extractable HMAC-SHA256 `CryptoKey` scoped strictly to `[\"sign\", \"verify\"]` operations.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Signed session token creation",
+          "lineRange": [
+            53,
+            70
+          ],
+          "explanation": "`createSessionToken` appends an `exp` timestamp (7 days from now), serializes and Base64URL-encodes the payload, signs the encoded payload string with HMAC-SHA256, and returns a compact `<payloadB64>.<sigB64>` token.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Token signature and expiry verification",
+          "lineRange": [
+            72,
+            104
+          ],
+          "explanation": "`verifySessionToken` validates the two-part structure, verifies the HMAC signature via `crypto.subtle.verify` before parsing JSON, and checks both expiration (`payload.exp`) and required claims (`userId`, `email`, `role`). Any malformed input or verification error is caught and returns `null` (fail-closed).",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/lib/password.ts": {
+      "overview": "Node.js password hashing and verification utility using memory-hard `scrypt` key derivation and constant-time comparison. Covered in Tour Step 3, it is used by the login route, admin user management APIs, and the seed script to store and check staff credentials securely.",
+      "sections": [
+        {
+          "title": "Salted scrypt password hashing",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Imports Node's built-in `crypto` module and sets `SCRYPT_KEYLEN` to 64 bytes. `hashPassword` generates a fresh 16-byte random hex salt per password, derives a 64-byte key with `crypto.scryptSync`, and returns the combined `salt:derivedHex` string so each stored hash is unique even for identical passwords.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Constant-time password verification",
+          "lineRange": [
+            11,
+            20
+          ],
+          "explanation": "`verifyPassword` splits the stored `salt:keyHex` string, rejects malformed formats early, re-derives the key from the candidate password using the stored salt, and checks buffer lengths before calling `crypto.timingSafeEqual`. Using `timingSafeEqual` prevents timing side-channel attacks that could leak hash bytes.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/middleware.ts": {
+      "overview": "Next.js Edge Middleware that sits in front of every non-static request to enforce authentication and administrator role checks across pages and API routes. As the enforcement point of Tour Step 3, it uses `verifySessionToken` from `src/lib/session.ts` without needing database access at the edge.",
+      "sections": [
+        {
+          "title": "Public paths and session extraction",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Defines `PUBLIC_PATHS` (`/login`, `/api/auth/login`, `/api/auth/logout`) that bypass authentication. For every matched request, it checks whether `pathname` is public and extracts and verifies the `optistock_session` cookie via `verifySessionToken`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Public route and login redirect",
+          "lineRange": [
+            17,
+            22
+          ],
+          "explanation": "Allows unauthenticated access to public paths while redirecting already-authenticated users away from `/login` straight to `/lens-dashboard` so logged-in staff do not see the login screen again.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Unauthenticated API and page guard",
+          "lineRange": [
+            24,
+            31
+          ],
+          "explanation": "When no valid session is present on a protected path, API requests (`/api/*`) receive a JSON `401` error response while page requests are redirected to `/login?next=<pathname>` so users can return to their intended screen after signing in.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Admin role enforcement",
+          "lineRange": [
+            33,
+            44
+          ],
+          "explanation": "Restricts `/api/admin/*` endpoints (returning `403` JSON) and `/admin-access` pages (redirecting to `/lens-dashboard`) to sessions with `session.role === \"admin\"`. All other authenticated requests proceed via `NextResponse.next()`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Middleware route matcher configuration",
+          "lineRange": [
+            46,
+            48
+          ],
+          "explanation": "Exports a regex `matcher` that runs middleware on all routes except Next.js static assets (`_next/static`, `_next/image`), `favicon.ico`, and common image file extensions, avoiding unnecessary token verification overhead on static files.",
+          "tourOrder": 3
+        }
+      ]
     },
     "src/lib/prisma.ts": {
-      "overview": "Shared Prisma client singleton imported by every Next.js API route handler in OptiStock. It prevents connection exhaustion during local development hot reloads by caching the `PrismaClient` instance on `globalThis`. Step 3 of the tour highlights this module as the central data-access backbone of the backend.",
+      "overview": "Database client singleton module that exposes a single shared `PrismaClient` instance to all server-side API routes. Highlighted in Tour Step 4, it prevents PostgreSQL connection pool exhaustion caused by Next.js hot module reloading in development.",
       "sections": [
         {
           "title": "Global singleton type declaration",
@@ -197,32 +466,31 @@
             1,
             5
           ],
-          "explanation": "Imports `PrismaClient` and narrows `globalThis` via a type assertion (`globalForPrisma`) so TypeScript allows storing an optional `prisma` property on the global object without modifying global ambient types.",
-          "tourOrder": 3
+          "explanation": "Casts `globalThis` to a typed container (`globalForPrisma`) with an optional `prisma: PrismaClient` slot, allowing the client instance to survive module re-evaluations without polluting TypeScript's global namespace.",
+          "tourOrder": 4
         },
         {
-          "title": "Singleton instantiation and dev caching",
+          "title": "Client initialization and dev caching",
           "lineRange": [
             7,
             15
           ],
-          "explanation": "Reuses `globalForPrisma.prisma` if present, or creates a new `PrismaClient` configured to log warnings and errors in development and only errors in production. In non-production environments, the created instance is saved back onto `globalThis` so Next.js module reloads do not spawn extra SQLite connections.",
-          "tourOrder": 3
+          "explanation": "Reuses `globalForPrisma.prisma` if present or instantiates a new `PrismaClient` logging `[\"error\", \"warn\"]` in development and `[\"error\"]` in production. In non-production environments, it stores the created client back onto `globalForPrisma.prisma` so subsequent hot reloads reuse the same connection pool.",
+          "tourOrder": 4
         }
-      ],
-      "tourOrder": 3
+      ]
     },
     "src/lib/helpers.ts": {
-      "overview": "Centralized business-rule and formatting utilities shared by API routes and React pages. It implements First-Expired, First-Out (FEFO) expiry countdowns, clinical stock status classification, and Thai-locale date/time formatting. Step 3 of the tour pairs this file with `src/lib/prisma.ts` to show how domain rules stay consistent across server and client code.",
+      "overview": "Shared pure utility module for FEFO (First-Expired-First-Out) expiry math, lens stock status classification, and Thai date/time formatting. Part of Tour Step 4, it is imported by both server API routes and client UI pages so alert thresholds and display formats remain identical across the entire application.",
       "sections": [
         {
-          "title": "FEFO expiry countdown calculation",
+          "title": "Days-until-expiry FEFO calculation",
           "lineRange": [
             1,
             8
           ],
-          "explanation": "`getDaysUntilExpiry` parses an optional `expiryDate` string and returns the ceiling number of days remaining until expiration, or `null` if missing or invalid. Notably, it anchors the comparison to a fixed reference date (`2026-12-24T00:00:00+07:00`) so seeded demo lots consistently trigger the expected expiry alerts regardless of when the app is run.",
-          "tourOrder": 3
+          "explanation": "`getDaysUntilExpiry` parses an ISO expiry string and returns the ceiling number of days remaining relative to a fixed reference date (`2026-12-24T00:00:00+07:00`), returning `null` for missing or invalid dates. Note the deliberate fixed demo reference date: it keeps seeded 2027 expiry alerts deterministic, though a live production deployment would swap `ref` to `new Date()`.",
+          "tourOrder": 4
         },
         {
           "title": "Lens stock status classification",
@@ -230,1117 +498,988 @@
             10,
             16
           ],
-          "explanation": "`getLensStatus` classifies an item as `\"out\"`, `\"low\"`, or `\"normal\"` using a strict priority order: zero or negative quantity is `\"out\"`, any in-stock lot expiring within 45 days is flagged `\"low\"` for urgent FEFO attention, quantities below `minStock` are `\"low\"`, and everything else is `\"normal\"`.",
-          "tourOrder": 3
+          "explanation": "`getLensStatus` evaluates a lens lot into `\"out\"`, `\"low\"`, or `\"normal\"` in priority order: zero or negative quantity is `\"out\"`, expiry within 45 days or quantity below `minStock` is `\"low\"`, and everything else is `\"normal\"`. Centralizing this rule keeps dashboard KPIs and inventory table badges in sync.",
+          "tourOrder": 4
         },
         {
-          "title": "Thai-locale date formatting",
+          "title": "Thai DD/MM/YYYY date formatting",
           "lineRange": [
             18,
             26
           ],
-          "explanation": "`formatThaiDate` accepts an ISO string, `Date` instance, or nullish value and formats valid dates as `DD/MM/YYYY` with zero-padded day and month. Missing values return `\"-\"` and unparseable strings fall back to their raw string form rather than rendering `Invalid Date` in the UI.",
-          "tourOrder": 3
+          "explanation": "`formatThaiDate` converts an ISO string or `Date` into zero-padded `DD/MM/YYYY` format (returning `\"-\"` for empty values and falling back to the raw string if unparseable).",
+          "tourOrder": 4
         },
         {
-          "title": "Date-time and login formatting",
+          "title": "Thai date-time formatting with fallback",
           "lineRange": [
             28,
             38
           ],
-          "explanation": "`formatThaiDateTime` extends the same defensive parsing to `DD/MM/YYYY HH:mm` timestamps. When the input is null or undefined, it returns the Thai fallback `\"ยังไม่เคยเข้าสู่ระบบ\"` (never logged in), which is tailored for displaying user `lastLoginAt` values in the Admin Access table.",
-          "tourOrder": 3
+          "explanation": "`formatThaiDateTime` formats timestamps as `DD/MM/YYYY HH:mm` for audit logs and user login times. When given `null` or `undefined`, it returns the Thai fallback label `\"ยังไม่เคยเข้าสู่ระบบ\"` (\"Never logged in\") tailored for pending staff accounts.",
+          "tourOrder": 4
         }
-      ],
-      "tourOrder": 3
+      ]
     },
     "src/app/api/lenses/route.ts": {
-      "overview": "App Router REST endpoint for `/api/lenses` handling full-catalog retrieval and new lens creation. `GET` returns all `LensItem` records sorted by lowest quantity first along with precomputed dashboard KPIs, while `POST` normalizes and inserts a new lens specification. This file is part of Step 4 of the tour covering core inventory APIs.",
+      "overview": "This Next.js App Router API route serves as the primary REST endpoint for listing and creating intraocular lens (IOL) inventory records. It bridges the `LensItem` database model with the dashboard, inventory catalog, and navigation alert badge by computing real-time stock and FEFO expiry summaries on the server. It is part of Tour Step 5 (Core Inventory, OR & Procurement APIs).",
       "sections": [
         {
-          "title": "Route dependencies",
+          "title": "Imports and Dependencies",
           "lineRange": [
             1,
             3
           ],
-          "explanation": "Imports Next.js App Router request/response helpers, the singleton `prisma` client, and `getDaysUntilExpiry` so the server applies the exact same 45-day FEFO threshold used by the frontend.",
-          "tourOrder": 4
+          "explanation": "Imports Next.js server request/response primitives, the shared `prisma` database singleton, and `getDaysUntilExpiry` from `@/lib/helpers`. Sharing `getDaysUntilExpiry` with frontend pages ensures that the server's expiry calculations use the exact same day-count logic as UI badges."
         },
         {
-          "title": "GET inventory list and KPIs",
+          "title": "GET Lenses and Stock Summary",
           "lineRange": [
             5,
             31
           ],
-          "explanation": "Fetches all `lensItem` rows ordered by `quantity` ascending (surfacing out-of-stock and low-stock diopters first) and `createdAt` descending. It computes `outOfStockCount`, `expiringCount` (in-stock items with `<= 45` days left), `totalReadyQty`, and `totalItems` in one pass, returning `{ lenses, summary }` or a `500` JSON error on failure.",
-          "tourOrder": 4
+          "explanation": "Queries all `lensItem` records sorted by lowest `quantity` first and newest `createdAt` second so depleted or low-stock lenses surface immediately. In memory, it computes four summary metrics: `outOfStockCount` (`quantity <= 0`), `expiringCount` (in-stock items expiring within 45 days), `totalReadyQty` (clamped at zero to avoid negative sums), and `totalItems`. Returning both `lenses` and `summary` lets the dashboard and `AppShell` alert badge consume aggregated counts in a single request.",
+          "tourOrder": 5
         },
         {
-          "title": "POST create new lens item",
+          "title": "POST Create Lens Item",
           "lineRange": [
             33,
             61
           ],
-          "explanation": "Parses the JSON request body and creates a `lensItem` record with explicit type coercion (`String`, `Number`, `Boolean`), trimming on text identifiers (`sku`, `name`, `lotNo`), and clinical defaults (e.g., `brand: \"Alcon\"`, `diopter: \"+20.0 D\"`, `minStock: 5`). Returns the created record with HTTP `201 Created`.",
-          "tourOrder": 4
+          "explanation": "Parses the JSON payload and inserts a new `lensItem` record into PostgreSQL via Prisma, returning HTTP `201`. Every optional field is coerced to its expected primitive type and assigned a clinical fallback (such as `\"Alcon\"`, `\"Monofocal\"`, `\"Hospital\"`, `\"+20.0 D\"`, `minStock: 5`, and `unitPrice: 4500`), while `expiryDate` is stored as `null` when omitted. Unexpected database or parsing errors are logged and mapped to a `500` JSON error response.",
+          "tourOrder": 5
         }
-      ],
-      "tourOrder": 4
-    },
-    "src/app/api/lenses/[id]/route.ts": {
-      "overview": "Dynamic App Router REST handler for `/api/lenses/[id]`, providing single-item lookup (`GET`), partial updates (`PATCH`), and removal (`DELETE`) for individual `LensItem` records. It uses Next.js 15's asynchronous `context.params` promise pattern to extract the route parameter. This file belongs to Step 4 of the tour.",
-      "sections": [
-        {
-          "title": "GET single lens by ID",
-          "lineRange": [
-            4,
-            19
-          ],
-          "explanation": "Awaits `context.params` to read `id` (required in Next.js 15 App Router) and queries `prisma.lensItem.findUnique`. Returns HTTP `404` with a JSON error payload when no matching record exists, or the lens object when found.",
-          "tourOrder": 4
-        },
-        {
-          "title": "PATCH partial lens updates",
-          "lineRange": [
-            21,
-            54
-          ],
-          "explanation": "Reads the JSON body and constructs a partial update object where every omitted field is set to `undefined` so Prisma leaves untouched columns intact. Provided fields are coerced and trimmed, and `expiryDate` distinguishes between omitted (`undefined`) and explicitly cleared (`null`) values.",
-          "tourOrder": 4
-        },
-        {
-          "title": "DELETE lens item by ID",
-          "lineRange": [
-            56,
-            68
-          ],
-          "explanation": "Extracts `id` from `context.params`, deletes the `lensItem` via `prisma.lensItem.delete`, and responds with `{ ok: true }`. Any Prisma error (such as a missing ID) is caught, logged, and returned as HTTP `500`.",
-          "tourOrder": 4
-        }
-      ],
-      "tourOrder": 4
-    },
-    "src/app/api/receive/route.ts": {
-      "overview": "Batch goods-receiving endpoint at `POST /api/receive` for checking in hospital-purchased or vendor-consignment lens shipments. For each line item submitted, it creates a new `LensItem` lot in inventory and appends a corresponding `receive` entry to `StockMovement`. This endpoint is part of Step 4 of the tour.",
-      "sections": [
-        {
-          "title": "Payload parsing and shipment metadata",
-          "lineRange": [
-            4,
-            21
-          ],
-          "explanation": "Extracts the `items` array defensively (defaulting to `[]` if malformed) and resolves shipment-level defaults: `sourceType` (`Consignment` vs `Hospital`), `reference` (preferring `poNumber`, then `invoiceNo`, then a fallback receipt ID), `supplier`, and `inspector`. Initializes `totalQty` to tally all units received in the batch.",
-          "tourOrder": 4
-        },
-        {
-          "title": "Batch lens inventory creation",
-          "lineRange": [
-            23,
-            42
-          ],
-          "explanation": "Iterates through each received row, clamping `qty` to at least `1` and accumulating `totalQty`. Inserts a new `lensItem` with a generated SKU (`SKU-RCV-${item.lotNo}`), derived brand prefix from `supplier`, lot number, expiry date, and target OR `cabinet`.",
-          "tourOrder": 4
-        },
-        {
-          "title": "Receiving ledger entries and response",
-          "lineRange": [
-            44,
-            64
-          ],
-          "explanation": "Immediately logs a matching `stockMovement` row with `type: \"receive\"`, positive `quantity`, shipment `reference`, `supplier` as `referenceSub`, and the inspector's first name. After processing all items, returns `{ ok: true, totalQty }` with HTTP `201`; note that the loop writes sequentially rather than inside a Prisma transaction.",
-          "tourOrder": 4
-        }
-      ],
-      "tourOrder": 4
+      ]
     },
     "src/app/api/movements/route.ts": {
-      "overview": "Stock ledger API at `/api/movements` supporting both chronological history retrieval (`GET`) and barcode/UDI-scanned stock issues or receipts (`POST`). When recording a movement, it looks up a matching `LensItem` by lot number, updates its on-hand quantity safely, and writes an audit record to `StockMovement`. Covered in Step 4 of the tour.",
+      "overview": "This API route manages the IOL stock movement ledger (`StockMovement`), supporting both querying movement history and recording barcode/UDI-driven stock issues or receipts. When a movement is recorded, it also adjusts the matching lens lot's quantity in `LensItem` so stock levels stay synchronized with clinical activity. It belongs to Tour Step 5 (Core Inventory, OR & Procurement APIs).",
       "sections": [
         {
-          "title": "GET chronological movement ledger",
+          "title": "Imports",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Imports `NextRequest` and `NextResponse` for App Router handlers along with the shared `prisma` client singleton."
+        },
+        {
+          "title": "GET Movement Ledger",
           "lineRange": [
             4,
             14
           ],
-          "explanation": "Queries all `stockMovement` records ordered newest-first (`createdAt: \"desc\"`) and returns them wrapped in `{ movements }`, catching and logging any database failures as HTTP `500`.",
-          "tourOrder": 4
+          "explanation": "Fetches all `stockMovement` records ordered by `createdAt` descending so the most recent stock receipts and OR issues appear at the top of the activity log. Errors are logged and returned as a `500` JSON response.",
+          "tourOrder": 5
         },
         {
-          "title": "POST movement mode and lot parsing",
+          "title": "POST Input Normalization and Lot Update",
           "lineRange": [
             16,
-            25
+            39
           ],
-          "explanation": "Determines whether the scan is a `\"receive\"` or `\"issue\"` (defaulting to `\"issue\"`), enforces a minimum quantity of `1`, and computes `signedQty` (negative for issues, positive for receipts). Splits `lotInput` on `\"•\"` so combined UDI/dropdown strings like `LOT-2603P1 • Alcon` cleanly extract just the lot code.",
-          "tourOrder": 4
+          "explanation": "Normalizes the incoming movement request by classifying `mode` as either `\"receive\"` or `\"issue\"`, enforcing a minimum quantity of `1`, and computing `signedQty` (negative for issues, positive for receipts). Because barcode or dropdown inputs may include a `•` separator, `lotNo` is extracted from the first segment before `•`. It then looks up the first matching `lensItem` by `lotNo` and updates its `quantity`, using `Math.max(0, ...)` to prevent negative stock counts.",
+          "tourOrder": 5
         },
         {
-          "title": "Matching lens quantity synchronization",
-          "lineRange": [
-            27,
-            38
-          ],
-          "explanation": "Searches `prisma.lensItem.findFirst` by `lotNo`. If a matching lot exists in inventory, it adjusts `quantity` by `signedQty` and clamps the result with `Math.max(0, ...)` so stock counts never drop below zero.",
-          "tourOrder": 4
-        },
-        {
-          "title": "StockMovement record creation",
+          "title": "Create Movement Record and Respond",
           "lineRange": [
             40,
             59
           ],
-          "explanation": "Creates the `stockMovement` audit row, enriching `lensName`, `diopterSpec`, and `expiryLabel` from `existingLens` when found or falling back to scanned-lot labels when the lot is not yet cataloged. Returns the created movement with HTTP `201`.",
-          "tourOrder": 4
+          "explanation": "Inserts a `stockMovement` audit row that enriches the ledger with the matched lens's name, diopter/A-constant spec, and expiry date when `existingLens` was found, or sensible fallback labels for unrecognized scans. Note that the lot quantity update and ledger insert run as two sequential Prisma queries rather than an atomic transaction, and `recordedBy` currently uses a hardcoded default staff label.",
+          "tourOrder": 5
         }
-      ],
-      "tourOrder": 4
+      ]
     },
-    "src/app/api/or-cases/route.ts": {
-      "overview": "App Router REST endpoint at `/api/or-cases` for listing scheduled cataract surgeries and creating new operating-room cases. Each new case starts in `pending` status with primary and backup lens specifications ready for pre-op preparation. Step 5 of the tour introduces this endpoint alongside procurement and auth APIs.",
+    "src/app/api/receive/route.ts": {
+      "overview": "This API route handles batch shipment intake for hospital-owned and consignment IOL deliveries. For each lens item in a shipment payload, it creates a new `LensItem` inventory row and logs a corresponding `receive` entry in `StockMovement`. It is part of Tour Step 5 (Core Inventory, OR & Procurement APIs).",
       "sections": [
         {
-          "title": "GET ordered surgical cases",
+          "title": "Imports",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Imports Next.js App Router request/response types and the shared `prisma` client."
+        },
+        {
+          "title": "POST Shipment Metadata Parsing",
+          "lineRange": [
+            4,
+            21
+          ],
+          "explanation": "Reads the JSON request body and safely extracts `items` as an array (defaulting to empty if malformed). It normalizes shipment-level metadata—mapping `source` to `\"Consignment\"` or `\"Hospital\"`, choosing `poNumber` or `invoiceNo` as the `reference`, and applying default `supplier` and `inspector` values—while initializing `totalQty` to accumulate received units.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Batch Lens and Movement Creation Loop",
+          "lineRange": [
+            23,
+            57
+          ],
+          "explanation": "Iterates sequentially over every item in the shipment, clamping each item's `quantity` to at least `1` and adding it to `totalQty`. For each item, it creates a new `lensItem` (generating a `SKU-RCV-${item.lotNo}` code, deriving `brand` from the first word of `supplier`, and applying clinical defaults) and appends a matching `\"receive\"` row to `stockMovement` linked to the shipment reference and inspector.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Response and Error Handling",
+          "lineRange": [
+            59,
+            63
+          ],
+          "explanation": "Returns `{ ok: true, totalQty }` with HTTP `201` once all items are persisted, or logs the failure and returns HTTP `500` if any database operation throws."
+        }
+      ]
+    },
+    "src/app/api/or-cases/route.ts": {
+      "overview": "This API route manages ophthalmic operating-room (OR) surgery reservations in the `OrCase` table. It allows surgical staff to view scheduled cases in chronological order and book new cataract cases with primary and backup IOL lens selections. It is covered in Tour Step 5 (Core Inventory, OR & Procurement APIs).",
+      "sections": [
+        {
+          "title": "Imports",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Imports `NextRequest` and `NextResponse` from `next/server` and the shared `prisma` singleton."
+        },
+        {
+          "title": "GET Scheduled OR Cases",
           "lineRange": [
             4,
             14
           ],
-          "explanation": "Fetches all `orCase` rows ordered by `createdAt` ascending so surgeries appear in their scheduled creation sequence, returning `{ cases }` or a `500` error response on database failure.",
+          "explanation": "Retrieves all `orCase` records ordered by `createdAt` ascending so surgeries appear in the sequence they were scheduled. Returns `{ cases }` on success or a `500` JSON error on failure.",
           "tourOrder": 5
         },
         {
-          "title": "POST create new OR case",
+          "title": "POST Create OR Case Reservation",
           "lineRange": [
             16,
             40
           ],
-          "explanation": "Reads the JSON payload and creates a new `orCase` with string coercion and sensible clinical defaults for `caseTime`, `orRoom`, `eyeSide`, `surgeon`, primary/backup lenses, and lot/expiry placeholders (`\"รอเลือก Lot\"`, `\"FEFO แนะนำ\"`). Forces `status: \"pending\"` so every newly booked surgery enters the pre-op queue consistently, returning HTTP `201`.",
+          "explanation": "Accepts surgical case details from the request body and creates a new `orCase` row with HTTP `201`. Clinical fields—including `caseTime`, `orRoom`, `eyeSide`, `patientName`, `hn`, `surgeon`, `primaryLens`, `primaryLot`, `primaryExp`, `backupLens`, and `backupNote`—are coerced to strings with Thai hospital defaults, and every new reservation starts in `status: \"pending\"` until lenses are confirmed ready.",
           "tourOrder": 5
         }
-      ],
-      "tourOrder": 5
-    },
-    "src/app/api/or-cases/[id]/route.ts": {
-      "overview": "Dynamic App Router endpoint at `PATCH /api/or-cases/[id]` that transitions an OR surgery case through its lifecycle (`pending` -> `ready` -> `done`). Moving a case to `ready` auto-populates backup notes and a placeholder lot if unassigned, while completing a case (`done`) automatically records a stock-issue movement in `StockMovement`. Covered in Step 5 of the tour.",
-      "sections": [
-        {
-          "title": "Case lookup and validation",
-          "lineRange": [
-            4,
-            16
-          ],
-          "explanation": "Awaits `context.params` to obtain `id`, parses `body.status` as `nextStatus`, and loads the existing `orCase` via `findUnique`. Returns HTTP `404` if the case does not exist so downstream status checks and ledger writes always have a valid source record.",
-          "tourOrder": 5
-        },
-        {
-          "title": "Status transition and auto-fill rules",
-          "lineRange": [
-            18,
-            33
-          ],
-          "explanation": "Updates `status` and applies workflow side effects on the case itself: transitioning to `\"ready\"` sets `backupNote` to `\"จัดชุดสำรองครบ\"` (backup set prepared) and replaces the sentinel `\"รอเลือก Lot\"` with `\"LOT-2601A8\"`, while transitioning to `\"done\"` marks the backup lenses as returned to stock (`\"คืนคลังแล้ว\"`).",
-          "tourOrder": 5
-        },
-        {
-          "title": "Automatic post-op stock issuance",
-          "lineRange": [
-            35,
-            56
-          ],
-          "explanation": "Guards against duplicate ledger entries with `nextStatus === \"done\" && existing.status !== \"done\"`. On that exact transition, it creates a `stockMovement` of type `\"issue\"` with `quantity: -1`, referencing the case's OR room, patient HN, surgeon, and `updated.primaryLot`, then returns the updated `orCase` JSON.",
-          "tourOrder": 5
-        }
-      ],
-      "tourOrder": 5
+      ]
     },
     "src/app/api/purchase-orders/route.ts": {
-      "overview": "App Router API handler for hospital IOL procurement and consignment billing summaries. It serves both purchase orders and monthly consignment balances in a single read payload and creates new pending purchase orders with auto-generated sequential numbers. In Tour Step 5, this route represents the procurement backend supporting the purchasing and consignment UI.",
+      "overview": "This API route powers the procurement and consignment tracking page by serving both supplier purchase orders (`PurchaseOrder`) and monthly consignment summaries (`ConsignmentSummary`), as well as creating new purchase orders. It is part of Tour Step 5 (Core Inventory, OR & Procurement APIs).",
       "sections": [
         {
-          "title": "Route and Prisma imports",
+          "title": "Imports",
           "lineRange": [
             1,
             2
           ],
-          "explanation": "Imports Next.js App Router request/response primitives (`NextRequest`, `NextResponse`) and the shared singleton `prisma` client from `@/lib/prisma`. Reusing the shared client ensures database connections are pooled cleanly across route invocations.",
-          "tourOrder": 5
+          "explanation": "Imports Next.js route handler helpers and the shared `prisma` client."
         },
         {
-          "title": "Listing POs and consignment summaries",
+          "title": "GET Purchase Orders and Consignments",
           "lineRange": [
             4,
             15
           ],
-          "explanation": "The `GET` handler fetches `purchaseOrder` records (newest first) and `consignmentSummary` records (highest `pendingAmount` first) concurrently via `Promise.all`. Combining both queries into one response avoids a waterfall of separate client requests on the procurement page and surfaces the largest unpaid consignment balances at the top. Any database failure is logged server-side and returned as an HTTP 500 JSON error.",
+          "explanation": "Uses `Promise.all` to fetch `purchaseOrder` records (newest first) and `consignmentSummary` records (highest `pendingAmount` first) in parallel, minimizing database round-trip latency. Returns both collections in a single `{ purchaseOrders, consignments }` JSON payload.",
           "tourOrder": 5
         },
         {
-          "title": "Creating new purchase orders",
+          "title": "POST Create Purchase Order",
           "lineRange": [
             17,
             39
           ],
-          "explanation": "The `POST` handler parses the JSON body and generates a fallback Thai Buddhist-era PO number (`PO-2569-0...`) offset from the current `purchaseOrder.count()` when `body.poNumber` is omitted. Every field is coerced with `String(...)` or `Number(...)` and given realistic defaults, while `receivedQty` starts at `0` and `status` is forced to `\"pending\"` on creation. Note that deriving sequential numbers from `count()` is simple for demos but can collide under concurrent writes or deletions.",
+          "explanation": "Counts existing `purchaseOrder` rows to synthesize a fallback sequential `poNumber` (`PO-2569-0${143 + count}`) when none is provided by the client. Inserts the new PO with `receivedQty: 0`, `status: \"pending\"`, and normalized supplier, due date, quantity, and amount fields, returning HTTP `201`. Note that deriving `poNumber` from `count()` is simple for low concurrency but could collide under simultaneous requests.",
           "tourOrder": 5
         }
-      ],
-      "tourOrder": 5
+      ]
     },
-    "src/app/api/auth/request-otp/route.ts": {
-      "overview": "Authentication API endpoint that implements OptiStock's email-whitelist OTP request flow and writes an audit trail for every attempt. It checks whether the submitted email belongs to a whitelisted, non-suspended hospital staff member before activating the account and returning a demo OTP response. In Tour Step 5, this file pairs with the admin user API to enforce staff access control.",
+    "src/app/api/auth/login/route.ts": {
+      "overview": "This route handler authenticates hospital staff with email and password credentials, audits every login attempt in `AuthLog`, activates pending accounts on first login, and issues a signed HttpOnly session cookie. It connects the `scrypt` password verifier and Web Crypto session signer from Step 3 to the login UI, and is covered in Tour Step 6 (Auth & Admin APIs).",
       "sections": [
         {
-          "title": "Email normalization and user lookup",
+          "title": "Imports and Auth Utilities",
           "lineRange": [
             1,
-            9
+            8
           ],
-          "explanation": "Imports Next.js route helpers and the shared `prisma` client, then parses the incoming JSON body inside the `POST` handler. The submitted `email` is coerced to a string, trimmed, and lowercased before querying `prisma.user.findUnique` so case or whitespace differences do not cause false whitelist rejections.",
-          "tourOrder": 5
+          "explanation": "Imports Prisma, `verifyPassword` (constant-time `scrypt` verification from `@/lib/password`), and session token/cookie helpers (`createSessionToken`, `SESSION_COOKIE_NAME`, `SESSION_MAX_AGE_SECONDS`) from `@/lib/session`."
         },
         {
-          "title": "Whitelist and suspension access guards",
+          "title": "POST Input Validation",
           "lineRange": [
-            11,
-            37
+            10,
+            21
           ],
-          "explanation": "Two sequential guard clauses enforce access policy before any OTP is issued. If no matching `User` exists, the handler records a `blocked_whitelist` entry in `authLog` and returns HTTP 403; if the user's status is `\"suspended\"`, it records `blocked_suspended` and also returns HTTP 403. Logging denied attempts ensures administrators can review unauthorized or blocked login activity in the Admin Access console.",
-          "tourOrder": 5
+          "explanation": "Parses the JSON body, trims and lowercases `email` for case-insensitive matching, and rejects requests missing either email or password with HTTP `400` before touching the database.",
+          "tourOrder": 6
         },
         {
-          "title": "Login activation, audit logging, and response",
+          "title": "User Lookup, Status & Password Checks",
           "lineRange": [
-            39,
-            64
+            23,
+            65
           ],
-          "explanation": "For an allowed user, the handler updates the `User` record to `status: \"active\"` (promoting newly invited `pending` accounts) and stamps `lastLoginAt` with the current timestamp. It then appends a `success` record to `authLog` and responds with `{ ok: true, email, demoOtp }` using a hardcoded demo OTP mechanism rather than sending a real email. Unexpected failures are caught and mapped to an HTTP 500 JSON error.",
-          "tourOrder": 5
+          "explanation": "Looks up the user by unique `email` and enforces three sequential gates: unknown emails are logged as `blocked_whitelist` (HTTP `401`), suspended accounts are logged as `blocked_suspended` (HTTP `403`), and invalid or missing password hashes verified via `verifyPassword` are logged as `blocked_password` (HTTP `401`). Notice that both unknown emails and wrong passwords return the same generic error message to avoid leaking which emails exist, while still recording distinct audit reasons for administrators.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Account Activation and Success Audit",
+          "lineRange": [
+            67,
+            81
+          ],
+          "explanation": "Once credentials pass, updates the user's `status` to `\"active\"` (automatically transitioning newly provisioned `\"pending\"` staff accounts on first login) and stamps `lastLoginAt`. It then inserts a `\"success\"` entry into `authLog` for the admin audit trail.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Session Cookie Issuance and Error Handling",
+          "lineRange": [
+            83,
+            118
+          ],
+          "explanation": "Creates a signed HMAC-SHA256 session token containing the user's ID, email, name, role, and scope, then attaches it to the JSON response via `res.cookies.set` with `httpOnly: true`, `sameSite: \"lax\"`, `path: \"/\"`, `maxAge: SESSION_MAX_AGE_SECONDS`, and `secure` enabled in production. The JSON body returns only public user fields—never `passwordHash`—and unexpected exceptions fall back to HTTP `500`.",
+          "tourOrder": 6
         }
-      ],
-      "tourOrder": 5
+      ]
     },
-    "src/app/api/admin/users/route.ts": {
-      "overview": "Admin governance API route that exposes the hospital staff whitelist alongside the authentication audit log and allows administrators to invite new staff accounts. It backs the Admin Access console so roles, OR scopes, and login outcomes can be monitored in one place. In Tour Step 5, it complements the OTP request handler as the management side of access control.",
+    "src/app/api/auth/me/route.ts": {
+      "overview": "This lightweight session-inspection endpoint validates the caller's session cookie and returns the currently authenticated staff member's profile. Client components such as `AppShell.tsx` call `/api/auth/me` on mount to display the user's name, scope, and role-gated navigation links. It is part of Tour Step 6 (Auth & Admin APIs).",
       "sections": [
         {
-          "title": "Route and Prisma imports",
+          "title": "Imports",
           "lineRange": [
             1,
             2
           ],
-          "explanation": "Pulls in Next.js App Router request/response types and the singleton `prisma` client. Keeping database access behind `@/lib/prisma` matches the pattern used across all backend route handlers.",
-          "tourOrder": 5
+          "explanation": "Imports Next.js request/response types along with `SESSION_COOKIE_NAME` and `verifySessionToken` from `@/lib/session`."
         },
         {
-          "title": "Fetching staff list and audit logs",
+          "title": "Cookie Verification Guard",
           "lineRange": [
             4,
-            15
+            9
           ],
-          "explanation": "The `GET` handler runs two Prisma queries in parallel with `Promise.all`: `user.findMany` ordered oldest-first (`createdAt: \"asc\"`) for stable staff listing, and `authLog.findMany` ordered newest-first (`createdAt: \"desc\"`) so recent login attempts appear at the top. Both collections are returned together in a single JSON payload, with errors caught and returned as HTTP 500.",
-          "tourOrder": 5
+          "explanation": "Extracts the session cookie from `req.cookies` and cryptographically verifies its signature and expiration using `verifySessionToken`. If the cookie is missing, tampered with, or expired, it immediately responds with HTTP `401 Unauthorized`.",
+          "tourOrder": 6
         },
         {
-          "title": "Whitelisting a new staff user",
+          "title": "Session Profile Projection",
           "lineRange": [
-            17,
-            34
+            10,
+            19
           ],
-          "explanation": "The `POST` handler creates a new `User` row with trimmed `name`, normalized lowercase `email`, and defaults for `role` (`\"staff\"`) and `scope` (`\"OR-1\"`). New accounts are initialized with `status: \"pending\"` until the user completes their first OTP login, which flips them to `\"active\"`. Errors—most commonly a unique-constraint violation on duplicate email—return HTTP 400 with a descriptive message.",
-          "tourOrder": 5
+          "explanation": "Maps the verified stateless session claims (`userId`, `name`, `email`, `role`, `scope`) directly into a `{ user }` JSON response without needing a database round-trip.",
+          "tourOrder": 6
         }
-      ],
-      "tourOrder": 5
+      ]
     },
-    "src/components/AppShell.tsx": {
-      "overview": "Primary layout shell wrapping nearly every clinical and administrative page in OptiStock. It renders the sticky desktop navigation rail, responsive mobile drawer, global search input, quick goods-receiving action button, and a live inventory alert badge. In Tour Step 6, `AppShell` establishes the shared workspace chrome reused across all feature routes.",
+    "src/app/api/auth/logout/route.ts": {
+      "overview": "This route handler terminates an active user session by expiring the HttpOnly session cookie in the browser. Because the session cookie is `HttpOnly`, client-side JavaScript cannot delete it directly and must invoke this `POST` endpoint during logout. It is covered in Tour Step 6 (Auth & Admin APIs).",
       "sections": [
         {
-          "title": "Props contract and navigation items",
+          "title": "Imports",
           "lineRange": [
             1,
-            22
+            2
           ],
-          "explanation": "Marks the component as a Next.js Client Component (`\"use client\"`) because it manages drawer state, reads the active pathname, and fetches alert counts. `AppShellProps` exposes optional controlled search props (`searchValue`, `onSearchChange`, `searchPlaceholder`) and an optional `alertCount` override, while `NAV_ITEMS` centralizes the six top-level clinical routes, Material Symbols icon names, and which item displays the alert badge.",
-          "tourOrder": 6
+          "explanation": "Imports `NextResponse` and `SESSION_COOKIE_NAME` so the logout handler targets the exact cookie name issued during login."
         },
         {
-          "title": "State, live alert badge fetch, and active-route logic",
+          "title": "POST Clear Session Cookie",
           "lineRange": [
-            24,
-            54
+            4,
+            14
           ],
-          "explanation": "Tracks mobile drawer visibility (`mobileOpen`) and `badgeCount` (defaulting to `alertCount ?? 4`). When a parent page does not supply `alertCount`, `useEffect` fetches `/api/lenses` and sums `outOfStockCount + expiringCount` so the sidebar badge stays live on every page without duplicating fetch logic. The `isActive` helper maps sub-routes like `/lens-form` and `/lens-receive` back to their parent navigation items so the sidebar highlight remains accurate.",
-          "tourOrder": 6
-        },
-        {
-          "title": "Desktop sidebar rail and staff profile footer",
-          "lineRange": [
-            56,
-            147
-          ],
-          "explanation": "Renders a sticky `w-60` left sidebar (`hidden lg:flex`) containing the OptiStock brand header, primary `<nav>` links with `aria-current=\"page\"` and filled active icons, and the live red alert pill on the inventory link. The bottom section anchors a logout link to `/login` and a static staff profile card displaying the current operator's name and OR-1 location.",
-          "tourOrder": 6
-        },
-        {
-          "title": "Sticky top utility bar and global search",
-          "lineRange": [
-            149,
-            194
-          ],
-          "explanation": "Builds the main content column's sticky `<header>` (`z-20`) with a mobile menu toggle button (`lg:hidden`), a controlled search `<input>` wired to `onSearchChange`, and a primary call-to-action link to `/lens-receive`. Passing search state through `AppShell` lets each page customize the placeholder and filter its own dataset while keeping the search bar in a consistent location.",
-          "tourOrder": 6
-        },
-        {
-          "title": "Responsive mobile drawer and workspace slot",
-          "lineRange": [
-            196,
-            235
-          ],
-          "explanation": "Conditionally renders a mobile navigation drawer (`lg:hidden`) whenever `mobileOpen` is true, closing itself on link click so users return immediately to page content. The drawer mirrors `NAV_ITEMS` with inline alert counts and a logout link, followed by `{children}` to render the active page workspace.",
+          "explanation": "Returns `{ ok: true }` while overwriting `SESSION_COOKIE_NAME` with an empty value and `maxAge: 0`. Repeating the same `httpOnly`, `sameSite: \"lax\"`, `secure`, and `path: \"/\"` flags used at login ensures browsers properly match and clear the existing cookie.",
           "tourOrder": 6
         }
-      ],
-      "tourOrder": 6
+      ]
     },
-    "src/components/Toast.tsx": {
-      "overview": "Lightweight, reusable client component that renders transient confirmation notifications in the bottom-right corner of the viewport. Clinical pages mount `Toast` with local message state to confirm stock receipts, movement scans, and OR status transitions. In Tour Step 6, it pairs with `AppShell` as part of OptiStock's shared UI primitives.",
+    "src/app/api/admin/users/route.ts": {
+      "overview": "This admin-only API route lets administrators inspect all hospital staff accounts alongside the authentication audit log (`AuthLog`), and provision new staff accounts with hashed passwords. Even though Edge middleware also protects admin routes, this handler performs its own defense-in-depth session and role verification. It is part of Tour Step 6 (Auth & Admin APIs).",
       "sections": [
         {
-          "title": "Client directive and null-guard signature",
+          "title": "Imports and Safe User Projection",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Imports Prisma, `hashPassword` from `@/lib/password`, and session verification helpers. Defines `USER_PUBLIC_SELECT` as a reusable Prisma `select` object so `passwordHash` is explicitly excluded from every user query and API response."
+        },
+        {
+          "title": "Admin Authorization Helper",
+          "lineRange": [
+            17,
+            25
+          ],
+          "explanation": "Implements `requireAdmin`, which reads and verifies the session cookie and checks `session.role !== \"admin\"`. Returning a discriminated object (`{ error, status }` vs `{ session }`) keeps both `GET` and `POST` handlers concise while cleanly distinguishing unauthenticated (`401`) from unauthorized (`403`) requests.",
+          "tourOrder": 6
+        },
+        {
+          "title": "GET Users and Auth Audit Logs",
+          "lineRange": [
+            27,
+            46
+          ],
+          "explanation": "Guards access with `requireAdmin`, then uses `Promise.all` to fetch all users (projected through `USER_PUBLIC_SELECT`, ordered oldest first) and all `authLog` records (newest first) in parallel for the Admin Access page.",
+          "tourOrder": 6
+        },
+        {
+          "title": "POST Provision New Staff Account",
+          "lineRange": [
+            48,
+            91
+          ],
+          "explanation": "Enforces admin authorization, trims and lowercases the new user's email, and validates required `name`/`email` fields plus a minimum 6-character password. Hashes the password with `hashPassword`, creates the user in `status: \"pending\"` (awaiting first login), and returns the safe user projection with HTTP `201`; errors such as duplicate unique emails return HTTP `400`.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "src/app/api/admin/users/[id]/route.ts": {
+      "overview": "This dynamic admin API route updates an existing hospital staff account by ID, supporting role changes, account suspension/reactivation, department scope edits, and password resets. Like `/api/admin/users`, it verifies admin credentials directly and omits `passwordHash` from responses. It is covered in Tour Step 6 (Auth & Admin APIs).",
+      "sections": [
+        {
+          "title": "Imports and Safe User Projection",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Imports Prisma, `hashPassword`, and session verification utilities, and defines `USER_PUBLIC_SELECT` to ensure updated user responses never expose `passwordHash`."
+        },
+        {
+          "title": "PATCH Signature and Admin Guard",
+          "lineRange": [
+            17,
+            28
+          ],
+          "explanation": "Declares the `PATCH` handler using Next.js 15's asynchronous `context.params` (`Promise<{ id: string }>`). Verifies the session cookie and enforces `session.role === \"admin\"`, returning `401` for missing/invalid sessions and `403` for non-admin callers.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Partial Update Payload Construction",
+          "lineRange": [
+            30,
+            53
+          ],
+          "explanation": "Awaits `context.params` to extract `id` and builds a typed partial `data` object containing only the fields explicitly included in the request body (`role`, `status`, `scope`, and optional `password`). If a password reset is requested, it enforces the 6-character minimum before hashing with `hashPassword` and storing it in `data.passwordHash`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Persist Update and Respond",
+          "lineRange": [
+            55,
+            65
+          ],
+          "explanation": "Calls `prisma.user.update` targeting `where: { id }` with `select: USER_PUBLIC_SELECT` and returns the updated public user record, or logs and returns HTTP `500` on failure.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "src/components/AppShell.tsx": {
+      "overview": "This client component provides the shared application frame wrapped around every authenticated OptiStock page. It renders the responsive desktop sidebar and mobile drawer, fetches the logged-in user profile from `/api/auth/me` to gate admin navigation, surfaces live out-of-stock/expiring alert counts, and hosts the global search bar and logout action. It is the centerpiece of Tour Step 7 (Shared UI Shell & Styling).",
+      "sections": [
+        {
+          "title": "Client Directive, Imports & Types",
+          "lineRange": [
+            1,
+            21
+          ],
+          "explanation": "Marks the component with `\"use client\"` for hooks and navigation interactivity, imports Next.js `Link`, `usePathname`, and `useRouter`, and defines TypeScript interfaces for `AppShellProps` (optional controlled search and alert badge override) and `CurrentUser`."
+        },
+        {
+          "title": "Navigation Config and Initials Helper",
+          "lineRange": [
+            23,
+            38
+          ],
+          "explanation": "Declares `NAV_ITEMS` for all six hospital workflows, tagging the inventory route with `showBadge: true` and `/admin-access` with `adminOnly: true`. The `getInitials` helper derives a two-letter avatar monogram from the staff member's name, falling back to `\"OS\"` before user data loads.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Session, Alert Badge & Route Logic",
+          "lineRange": [
+            40,
+            91
+          ],
+          "explanation": "Manages mobile drawer state, `badgeCount`, and `currentUser`. Two `useEffect` hooks fetch the current user from `/api/auth/me` on mount and load the combined `outOfStockCount + expiringCount` badge from `/api/lenses` unless a parent page supplies `alertCount` directly. Also defines `handleLogout` (posting to `/api/auth/logout`, redirecting to `/login`, and refreshing router cache), filters `visibleNavItems` by admin role, and maps nested sub-pages (`/lens-form`, `/lens-receive`) to highlight their parent nav items in `isActive`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Desktop Sidebar Navigation Rail",
+          "lineRange": [
+            93,
+            185
+          ],
+          "explanation": "Renders the sticky left `<aside>` (visible on `lg` screens and up) containing the OptiStock brand header, the primary `<nav>` with `aria-current=\"page\"` active styling, filled Material Symbols icons for active links, and an accessible `role=\"status\"` error pill when `badgeCount > 0`. The bottom section pins the logout button and a user profile card showing initials, name, and department scope.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Top Utility Header Bar",
+          "lineRange": [
+            187,
+            232
+          ],
+          "explanation": "Renders the sticky `<header>` above the main workspace with a mobile hamburger toggle (`lg:hidden`), a controlled search input wired to `searchValue` and `onSearchChange`, and a quick-action CTA button linking directly to `/lens-receive` for receiving new IOL stock.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Mobile Drawer and Main Workspace",
+          "lineRange": [
+            234,
+            275
+          ],
+          "explanation": "Conditionally renders the collapsible mobile navigation menu when `mobileOpen` is true—displaying filtered `visibleNavItems` with inline badge counts and a logout button that closes the drawer—followed by `{children}` to render the active page content.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "src/components/Toast.tsx": {
+      "overview": "This lightweight client component renders a floating success notification banner used across clinical and admin pages to confirm completed actions such as stock movements, PO creation, and user updates. It is part of Tour Step 7 (Shared UI Shell & Styling).",
+      "sections": [
+        {
+          "title": "Client Directive and Empty Guard",
           "lineRange": [
             1,
             6
           ],
-          "explanation": "Declares `\"use client\"` and defines the `Toast` component accepting a nullable `message` and an optional `onClose` callback. Returning `null` early when `message` is falsy lets parent pages keep `<Toast message={toast} />` unconditionally in JSX without extra conditional wrappers.",
-          "tourOrder": 6
+          "explanation": "Declares `\"use client\"` so interactive close callbacks work in App Router pages, and short-circuits by returning `null` whenever `message` is `null` or empty, allowing parent pages to keep `<Toast>` mounted unconditionally."
         },
         {
-          "title": "Fixed-position notification banner and dismiss control",
+          "title": "Accessible Toast Banner UI",
           "lineRange": [
             7,
             28
           ],
-          "explanation": "Renders a `fixed bottom-6 right-6 z-50` container with `role=\"status\"` for assistive technology announcements, styled with inverted surface tokens and a green `check_circle` Material Symbol. When `onClose` is provided, an accessible close button (`aria-label=\"ปิดการแจ้งเตือน\"`) lets staff manually dismiss the banner before any parent auto-dismiss timer expires.",
-          "tourOrder": 6
+          "explanation": "Renders a fixed bottom-right banner (`z-50`) with `role=\"status\"` so screen readers announce feedback politely without stealing focus. Displays a Material Symbols `check_circle` icon, the status message, and an optional dismiss button when an `onClose` callback is provided.",
+          "tourOrder": 7
         }
-      ],
-      "tourOrder": 6
+      ]
     },
     "src/app/globals.css": {
-      "overview": "Global stylesheet imported by the root layout to initialize Tailwind CSS layers and normalize icon and visibility behavior across the app. It ensures Material Symbols icon glyphs occupy predictable square dimensions without layout shift or wrapping. In Tour Step 6, this file works alongside `tailwind.config.ts` to establish the visual foundation.",
+      "overview": "Global stylesheet imported at the application root to bootstrap Tailwind CSS and normalize icon and visibility behavior across every screen. As part of Tour Step 7 (Shared UI Shell & Styling), it pairs with `tailwind.config.ts` so all pages inside `AppShell` share consistent Material Symbols sizing and predictable hidden-element handling.",
       "sections": [
         {
-          "title": "Tailwind CSS base directives",
+          "title": "Tailwind CSS layer directives",
           "lineRange": [
             1,
             3
           ],
-          "explanation": "Injects Tailwind's `base`, `components`, and `utilities` layers so all custom design tokens defined in `tailwind.config.ts` are compiled into CSS utility classes.",
-          "tourOrder": 6
+          "explanation": "Injects Tailwind's `base`, `components`, and `utilities` layers into the compiled CSS bundle. Keeping these directives at the top ensures custom rules declared below can cleanly override base styles when necessary.",
+          "tourOrder": 7
         },
         {
-          "title": "Material Symbols icon box normalization",
+          "title": "Material Symbols icon normalization",
           "lineRange": [
             5,
             18
           ],
-          "explanation": "Targets all Material Symbols and Material Icons font classes to lock them to a `1em x 1em` inline-block box with `line-height: 1 !important`, `overflow: hidden`, and `white-space: nowrap`. This prevents icon ligature text from overflowing or causing jarring layout shifts before the icon webfont finishes loading.",
-          "tourOrder": 6
+          "explanation": "Constrains all Material Symbols and Material Icons classes to a fixed `1em` square box with `line-height: 1 !important`, `overflow: hidden`, and `vertical-align: middle`. This prevents ligature text from overflowing or causing layout shifts before the icon font loads, and keeps icons aligned alongside Thai IBM Plex typography.",
+          "tourOrder": 7
         },
         {
-          "title": "Forced hidden attribute override",
+          "title": "Hidden attribute enforcement",
           "lineRange": [
             20,
             22
           ],
-          "explanation": "Adds a `[hidden] { display: none !important; }` rule so elements using the HTML `hidden` attribute remain invisible even when utility display classes like `flex` or `grid` are applied alongside them.",
-          "tourOrder": 6
+          "explanation": "Forces elements with the HTML `[hidden]` attribute to remain `display: none !important`. Because Tailwind utility classes like `flex` or `inline-flex` can otherwise override the browser's default `[hidden]` rule, this safeguard guarantees toggled elements actually stay hidden.",
+          "tourOrder": 7
         }
-      ],
-      "tourOrder": 6
+      ]
     },
     "tailwind.config.ts": {
-      "overview": "Central Tailwind CSS configuration defining OptiStock's Material-inspired design system tokens for colors, spacing, radii, typography, and motion. Every UI component and clinical page references these semantic tokens (such as `light-primary`, `warning-container`, and `gutter-lg`) instead of raw hex values or arbitrary spacing. In Tour Step 6, this file serves as the single source of truth for visual styling.",
+      "overview": "Central Tailwind CSS configuration defining OptiStock's design system tokens—including Material-inspired light and dark color roles, gutter spacing, border radii, Thai IBM Plex typography, and motion curves. In Tour Step 7 (Shared UI Shell & Styling), this file serves as the single source of truth for visual consistency across `AppShell`, `Toast`, and every clinical or admin page.",
       "sections": [
         {
-          "title": "Dark mode and content scan paths",
+          "title": "Imports, dark mode, and content paths",
           "lineRange": [
             1,
             10
           ],
-          "explanation": "Imports Tailwind's `Config` type and the `@tailwindcss/forms` plugin, enables class-based dark mode (`darkMode: \"class\"`), and configures `content` globs across `src/pages`, `src/components`, and `src/app` so unused utilities are purged during builds.",
-          "tourOrder": 6
+          "explanation": "Imports the `Config` type and `@tailwindcss/forms` plugin, enables class-based `darkMode`, and declares the `content` globs under `src/pages`, `src/components`, and `src/app`. Scanning these directories allows Tailwind to tree-shake unused utility classes during production builds.",
+          "tourOrder": 7
         },
         {
-          "title": "Semantic light, dark, and status color tokens",
+          "title": "Semantic and Material color palette",
           "lineRange": [
             11,
             82
           ],
-          "explanation": "Defines clinical status colors (`success`, `warning`, and their container/on-container pairs) alongside full Material 3–style `light-*` and `dark-*` surface, outline, primary, secondary, and error palettes. Encoding contrast-paired tokens like `light-error-container` and `light-on-error-container` guarantees consistent visual hierarchy for urgent expiry and stockout alerts.",
-          "tourOrder": 6
+          "explanation": "Extends `theme.colors` with semantic status tokens (`success`, `warning`, and their container/on-container pairs) alongside full `light-*` and `dark-*` Material Design 3 surface, primary, secondary, error, and outline tokens. Using role-based color names instead of raw hex values keeps clinical alert states (out-of-stock errors, FEFO warnings, ready badges) uniform across all views.",
+          "tourOrder": 7
         },
         {
-          "title": "Border radius and layout spacing tokens",
+          "title": "Border radius and gutter spacing",
           "lineRange": [
             83,
             98
           ],
-          "explanation": "Standardizes corner rounding (`sm: 4px` through `lg: 12px` and `full`) and semantic spacing scales (`gutter-xs` to `gutter-xl`, `section`, and `page-margin`). Using named gutter tokens keeps table padding, card gaps, and form grids uniform across all clinical screens.",
-          "tourOrder": 6
+          "explanation": "Customizes `borderRadius` with tight clinical radii (`4px` to `12px`, plus `full`) and adds named spacing tokens (`gutter-xs` through `gutter-xl`, `section`, and `page-margin`). Components reference semantic spacing like `p-gutter-lg` and `gap-gutter-md` so layout density remains consistent across tables, cards, and forms.",
+          "tourOrder": 7
         },
         {
-          "title": "IBM Plex typography scale and font families",
+          "title": "Thai IBM Plex typography scale",
           "lineRange": [
             99,
             119
           ],
-          "explanation": "Maps semantic font roles (`display`, `headline`, `title`, `body`, `label`) to `\"IBM Plex Sans Thai\"` for crisp Thai/English clinical readability and `mono` to `\"IBM Plex Mono\"` for Lot numbers, Diopters, and timestamps. The custom `fontSize` tuples bundle exact size, line-height, letter-spacing, and font-weight so typographic hierarchy is applied with a single utility class.",
-          "tourOrder": 6
+          "explanation": "Maps semantic font families (`display`, `headline`, `title`, `body`, `label`) to `\"IBM Plex Sans Thai\"` and `mono` to `\"IBM Plex Mono\"`, paired with an explicit `fontSize` scale carrying line-height, letter-spacing, and weight tuples. Pairing Thai sans-serif text with a dedicated monospace scale ensures Lot numbers, diopters, and dates align cleanly with `tabular-nums`.",
+          "tourOrder": 7
         },
         {
-          "title": "Motion tokens and Tailwind forms plugin",
+          "title": "Motion tokens and forms plugin",
           "lineRange": [
             120,
             135
           ],
-          "explanation": "Configures short, purposeful transition durations (`state-change: 100ms`, `surface-enter: 200ms`, `surface-exit: 150ms`) and Material easing curves for snappy UI feedback. Registers the `@tailwindcss/forms` plugin to normalize native `<input>` and `<select>` styling across browsers before exporting the config.",
-          "tourOrder": 6
+          "explanation": "Defines short transition durations (`state-change`, `surface-enter`, `surface-exit`) and corresponding easing curves for responsive micro-interactions, then registers the `@tailwindcss/forms` plugin and exports the typed configuration. The forms plugin normalizes native `<input>` and `<select>` styling across browsers.",
+          "tourOrder": 7
         }
-      ],
-      "tourOrder": 6
+      ]
     },
     "src/app/lens-dashboard/page.tsx": {
-      "overview": "Landing clinical operations dashboard that gives hospital staff an immediate overview of IOL stock health, urgent FEFO expiry risks, out-of-stock diopters, and today's OR reservations. It aggregates live data from three backend endpoints and connects directly to inventory, procurement, and OR scheduling workflows. In Tour Step 7, this is the entry point for day-to-day clinical inventory monitoring.",
+      "overview": "Main clinical overview page for intraocular lens (IOL) inventory, surfacing urgent FEFO expiry alerts, out-of-stock diopter KPIs, active OR case queues, IOL category readiness bars, and recent stock movements. As the landing destination referenced in Tour Step 8 (Clinical & Admin UI Pages), it wraps its content in `AppShell` and aggregates live data from three backend endpoints in parallel.",
       "sections": [
         {
-          "title": "Client imports and dashboard data interfaces",
+          "title": "Client directive, imports, and types",
           "lineRange": [
             1,
             41
           ],
-          "explanation": "Sets up a Client Component importing `AppShell` and FEFO helpers (`getDaysUntilExpiry`, `formatThaiDate`) from `@/lib/helpers`. Declares lightweight TypeScript interfaces (`LensItem`, `MovementItem`, `OrCaseItem`) describing the exact fields needed from the three API responses.",
-          "tourOrder": 7
+          "explanation": "Marks the page as a React Client Component and imports `AppShell` along with `getDaysUntilExpiry` and `formatThaiDate` from `src/lib/helpers.ts`. Defines lightweight TypeScript interfaces (`LensItem`, `MovementItem`, `OrCaseItem`) matching the JSON shapes returned by the inventory, movements, and OR schedule APIs.",
+          "tourOrder": 8
         },
         {
-          "title": "Parallel API loading and FEFO/stock aggregations",
+          "title": "State and parallel API fetching",
           "lineRange": [
             43,
-            78
+            62
           ],
-          "explanation": "Uses `Promise.all` inside `useEffect` to load `/api/lenses`, `/api/movements` (sliced to the 3 most recent entries), and `/api/or-cases` simultaneously on mount. Derives `outOfStock` items (`quantity <= 0`), `expiringLots` (in-stock items expiring within 45 days via `getDaysUntilExpiry`), `totalReadyQty`, `activeOrCases` (excluding `\"done\"`), and per-IOL-type quantity totals (`Monofocal`, `Toric`, `Multifocal`, `EDOF`). Note that `search` state is passed to `AppShell` but not currently applied to filter the dashboard tables.",
-          "tourOrder": 7
+          "explanation": "Initializes local state for lenses, recent movements, OR cases, the active alert tab (`fefo`, `out`, or `or`), and the shell search query. Inside `useEffect`, `Promise.all` fetches `/api/lenses`, `/api/movements`, and `/api/or-cases` concurrently so the dashboard populates in a single round-trip wave, slicing movements to the 3 most recent entries.",
+          "tourOrder": 8
         },
         {
-          "title": "Page header and urgent clinical alert banner",
+          "title": "FEFO and stock metric derivations",
+          "lineRange": [
+            64,
+            77
+          ],
+          "explanation": "Computes operational slices directly from fetched state: `outOfStock` items (`quantity <= 0`), `expiringLots` with positive stock expiring within 45 days via `getDaysUntilExpiry`, `totalReadyQty`, `activeOrCases` excluding completed surgeries, and `typeCounts` grouped across Monofocal, Toric, Multifocal, and EDOF lenses. Deriving these values on render avoids stale secondary state.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Shell wrapper, header, and alert banner",
           "lineRange": [
             79,
             141
           ],
-          "explanation": "Wraps the page in `AppShell` with a computed `alertCount` (`outOfStock.length + expiringLots.length`) so the sidebar badge matches the dashboard immediately. Renders the page title, last-updated timestamp, and a prominent `light-error-container` alert banner summarizing expiring lots, stockouts, and pending cataract OR cases with a direct link to `/lens-inventory`.",
-          "tourOrder": 7
+          "explanation": "Renders `AppShell` with a live `alertCount` equal to out-of-stock plus expiring lots, followed by the page header and an accessible urgent alert banner (`aria-label`). The banner summarizes expiring FEFO lots, depleted diopters, and waiting cataract cases, providing a direct `<Link>` to `/lens-inventory` for immediate action.",
+          "tourOrder": 8
         },
         {
-          "title": "Three top-level inventory KPI cards",
+          "title": "Three KPI summary cards",
           "lineRange": [
             143,
             213
           ],
-          "explanation": "Displays a responsive 3-column grid of KPI cards highlighting out-of-stock diopter count, FEFO expiring lot count, and total ready-to-use IOL units (including consignment). Uses `tabular-nums` on display counters and color-coded status pills (`error`, `warning`, `success`) so clinical staff can scan critical thresholds at a glance.",
-          "tourOrder": 7
+          "explanation": "Displays a responsive three-column grid of KPI cards highlighting out-of-stock diopter counts, FEFO expiring lots, and total ready IOL units (including consignment stock). Each card pairs a `tabular-nums` display metric with a semantic status pill (`role=\"status\"`) styled via the error, warning, and success container tokens.",
+          "tourOrder": 8
         },
         {
-          "title": "Tabbed urgent queues for FEFO, stockouts, and OR cases",
+          "title": "Tabbed urgent watchlist queues",
           "lineRange": [
             215,
             427
           ],
-          "explanation": "Occupies the left 7 columns of a 12-column split layout with an accessible `role=\"tablist\"` switching between three operational tables: `fefo` (expiring lots with red highlighting under 30 days and links to `/or-schedule`), `out` (zero-stock diopters with links to `/purchase-orders`), and `or` (active surgical reservations showing HN, OR room, and locked Lot No.). Switching tabs avoids vertical page overload while keeping actionable links one click away.",
-          "tourOrder": 7
+          "explanation": "Implements the left 7-column panel containing an accessible `tablist` switching between three operational tables: FEFO lots nearing expiry (color-coded red at `<= 30` days and linking to `/or-schedule`), out-of-stock diopters (linking to `/purchase-orders`), and active OR surgery reservations showing HN, room, time, and locked Lot numbers.",
+          "tourOrder": 8
         },
         {
-          "title": "IOL readiness bars and recent movement feed",
+          "title": "IOL readiness bars and movement feed",
           "lineRange": [
             429,
             517
           ],
-          "explanation": "Fills the right 5 columns with two summary cards: a readiness breakdown by IOL category (combining live `typeCounts` quantities with static target percentages) and a 3-item feed of recent stock movements. Each movement row selects an icon and semantic color based on `m.type` (`issue`, `receive`, or reservation lock) and formats signed quantities with `tabular-nums`.",
-          "tourOrder": 7
+          "explanation": "Renders the right 5-column stack with two cards: a per-category IOL stock readiness breakdown displaying live quantities alongside target percentage bars, and a compact feed of the latest 3 OR stock movements color-coded by `issue`, `receive`, or lock type with signed quantity deltas and a link to `/lens-movements`.",
+          "tourOrder": 8
         }
-      ],
-      "tourOrder": 7
+      ]
     },
     "src/app/lens-inventory/page.tsx": {
-      "overview": "Filterable intraocular lens catalog page allowing clinical and warehouse staff to inspect every lot, diopter power, expiry countdown, storage cabinet, and ownership type (Hospital vs. Consignment). It computes FEFO status on the client using shared clinical rules and provides direct links to edit items or initiate replenishment. In Tour Step 7, this page is the main drill-down view from the dashboard.",
+      "overview": "Full intraocular lens catalog and inventory management page allowing hospital staff to inspect every Lot number, diopter, expiry date, and stock ownership type (Hospital vs. Consignment). Part of Tour Step 8 (Clinical & Admin UI Pages), it reuses the shared FEFO classification helpers from `src/lib/helpers.ts` so client-side status badges match server-side inventory rules.",
       "sections": [
         {
-          "title": "Client imports and inventory item interface",
+          "title": "Imports and LensItem interface",
           "lineRange": [
             1,
             21
           ],
-          "explanation": "Imports `AppShell` along with `getLensStatus`, `getDaysUntilExpiry`, and `formatThaiDate` from `@/lib/helpers` so inventory classification matches backend logic. Defines the `LensItem` interface covering identification (`sku`, `name`, `brand`), clinical specs (`iolType`, `diopter`), traceability (`lotNo`, `expiryDate`), and stock location (`quantity`, `minStock`, `cabinet`).",
-          "tourOrder": 7
+          "explanation": "Declares a Client Component that imports `AppShell` and the shared FEFO helpers (`getLensStatus`, `getDaysUntilExpiry`, `formatThaiDate`). The `LensItem` interface captures catalog attributes including `brand`, `iolType`, `stockType`, `diopter`, `lotNo`, `expiryDate`, `quantity`, `minStock`, and storage `cabinet`.",
+          "tourOrder": 8
         },
         {
-          "title": "Data fetch, FEFO status enrichment, and multi-axis filtering",
+          "title": "State, FEFO enrichment, and filtering",
           "lineRange": [
             23,
             62
           ],
-          "explanation": "Fetches `/api/lenses` on mount and enriches each record with `computedStatus` (`out`, `low`, or `normal`) and `daysLeft` until expiry. Computes badge counts per status across the full dataset, then filters rows across four combined criteria: status chip, ownership `stockType`, `iolType` category, and a case-insensitive search query matching name, SKU, Lot No., or diopter.",
-          "tourOrder": 7
+          "explanation": "Loads the full lens catalog from `/api/lenses` on mount and enriches every row with `computedStatus` (`out`, `low`, or `normal`) and `daysLeft`. It then computes per-status chip counts and applies combined filtering across status, ownership (`Hospital` / `Consignment`), IOL type, and a case-insensitive search matching name, SKU, Lot number, or diopter.",
+          "tourOrder": 8
         },
         {
-          "title": "Shell integration and catalog page header",
+          "title": "AppShell wrapper and page header",
           "lineRange": [
             64,
             92
           ],
-          "explanation": "Connects the top-bar search input in `AppShell` directly to local `search` state and passes `counts.out + counts.low` as `alertCount`. Renders the page heading and an action button linking to `/lens-form?mode=add` for registering new IOL catalog entries.",
-          "tourOrder": 7
+          "explanation": "Connects the top-bar search input in `AppShell` to local `search` state and passes `counts.out + counts.low` as the live notification badge count. The header introduces the inventory workspace and provides a `<Link>` to `/lens-form?mode=add` for registering new IOL items.",
+          "tourOrder": 8
         },
         {
-          "title": "Status filter chips and dropdown controls",
+          "title": "Status chips and dropdown filters",
           "lineRange": [
             94,
             150
           ],
-          "explanation": "Provides a dedicated filter bar containing toggleable status pills with `aria-pressed` state (`all`, `out`, `low`, `normal`) and two native `<select>` dropdowns for ownership type (`Hospital` vs. `Consignment`) and optical category (`Monofocal`, `Toric`, `Multifocal`, `EDOF`). Separating status chips from secondary dropdowns makes high-priority triage fast.",
-          "tourOrder": 7
+          "explanation": "Renders the filter bar with toggleable pill buttons (`aria-pressed`) for all, out-of-stock, low/expiring, and ready statuses alongside `<select>` dropdowns for stock ownership type and IOL category. Grouping filter controls in one responsive bar lets staff quickly isolate consignment or Toric lenses.",
+          "tourOrder": 8
         },
         {
-          "title": "Inventory data table, status badges, and row actions",
+          "title": "Inventory table, badges, and actions",
           "lineRange": [
             152,
             284
           ],
-          "explanation": "Renders the full-width responsive table showing model/Lot/cabinet, IOL and stock type, monospace diopter, Thai-formatted expiry date (annotated with remaining days when `<= 45` and highlighted red when `<= 30`), quantity, and semantic status badges. The action column adapts by state: out-of-stock rows route to `/purchase-orders` (labeled for vendor consignment restock or hospital PO), whereas stocked rows link to `/lens-form?id=...` for editing, with a footer summarizing filtered vs. total item counts.",
-          "tourOrder": 7
+          "explanation": "Displays the horizontally scrollable inventory table with Lot/cabinet metadata, Thai-formatted expiry dates (highlighting `<= 30` days in red and showing remaining days when `<= 45`), semantic status badges, and context-aware row actions—linking out-of-stock rows to `/purchase-orders` and stocked rows to `/lens-form?id=...`—plus a footer showing filtered vs. total item counts.",
+          "tourOrder": 8
         }
-      ],
-      "tourOrder": 7
-    },
-    "src/app/lens-receive/page.tsx": {
-      "overview": "Multi-row goods receiving workflow for checking incoming IOL shipments into either hospital-owned inventory (against a PO) or consignment cabinets. Staff can toggle the receiving source, edit lot numbers, sterility expiry dates, cabinets, and quantities per row, and submit the entire batch to `/api/receive`. In Tour Step 7, this page connects supplier deliveries to the live stock ledger.",
-      "sections": [
-        {
-          "title": "Imports and receive-row data shape",
-          "lineRange": [
-            1,
-            16
-          ],
-          "explanation": "Imports `AppShell` and `Toast` and defines the `ReceiveRow` interface representing a single incoming IOL line item (`id`, `name`, `diopter`, `lotNo`, `expiryDate`, `cabinet`, `quantity`). Keeping each row self-contained makes dynamic row addition and field-level updates straightforward.",
-          "tourOrder": 7
-        },
-        {
-          "title": "Form state, initial shipment rows, and total quantity",
-          "lineRange": [
-            18,
-            63
-          ],
-          "explanation": "Initializes header metadata state (`source`, `poNumber`, `supplier`, `invoiceNo`, `receiveDate`, `inspector`, `note`, `udiScan`, and `toast`) along with three pre-populated AcrySof IQ Monofocal rows for rapid demonstration. Derives `totalQty` by summing non-negative row quantities and provides a `showToast` helper that auto-clears notifications after 3 seconds.",
-          "tourOrder": 7
-        },
-        {
-          "title": "Row mutation helpers and /api/receive submission",
-          "lineRange": [
-            65,
-            105
-          ],
-          "explanation": "`addRow` appends a new line item with an incremented diopter, sequential lot number, and default cabinet based on whether `source` is `\"consignment\"` or `\"po\"`, while `updateRow` performs an immutable field update by row ID. `handleSubmit` prevents default form submission, posts the shipment header and `items: rows` array as JSON to `/api/receive`, and displays a confirmation toast with the total unit count when the request succeeds.",
-          "tourOrder": 7
-        },
-        {
-          "title": "Header and PO vs. consignment shipment metadata",
-          "lineRange": [
-            107,
-            228
-          ],
-          "explanation": "Renders a back-navigation link to `/lens-movements`, the receipt document number, and Section 1 of the form. A segmented toggle switches `source` between PO receiving and Consignment receiving (dynamically updating the reference field label), alongside four inputs for PO/contract reference, supplier, invoice number, and receive date.",
-          "tourOrder": 7
-        },
-        {
-          "title": "UDI scan bar and editable multi-row receiving table",
-          "lineRange": [
-            230,
-            349
-          ],
-          "explanation": "Section 2 pairs a UDI/GS1 barcode scan input (`udiScan`) and an \"Add Row\" button with an editable table of incoming lenses. Each row provides inline inputs for `lotNo`, `expiryDate`, `cabinet` selection, and `quantity` (clamped to `>= 1`), plus a static sterile seal status badge (`ซีลปกติ`). Note that `udiScan` currently stores the scanned input without an auto-parse handler.",
-          "tourOrder": 7
-        },
-        {
-          "title": "Inspector notes, summary total, and submit footer",
-          "lineRange": [
-            351,
-            415
-          ],
-          "explanation": "Section 3 captures the inspecting staff member and optional sterility/packaging notes, displays the live computed `totalQty` in prominent typography, and offers Cancel and Confirm submit buttons. Mounts `<Toast>` inside `AppShell` to confirm successful batch check-ins.",
-          "tourOrder": 7
-        }
-      ],
-      "tourOrder": 7
+      ]
     },
     "src/app/lens-movements/page.tsx": {
-      "overview": "Stock movement console combining a quick UDI/Lot barcode scan form with a filterable audit ledger of all IOL issues, receipts, and OR returns. Staff switch between post-op OR issuance and warehouse receiving to update inventory and immediately refresh the movement history. In Tour Step 7, this page serves as the operational ledger tying warehouse check-ins to surgical consumption.",
+      "overview": "Barcode/UDI-driven stock movement workspace where staff scan Lot numbers to issue lenses for OR surgical cases or receive incoming shipments, and audit the complete movement ledger. Part of Tour Step 8 (Clinical & Admin UI Pages), it pairs an inline quick-scan form with a filterable history table backed by `/api/movements` and `Toast` notifications.",
       "sections": [
         {
-          "title": "Client imports and movement ledger interface",
+          "title": "Imports and Movement interface",
           "lineRange": [
             1,
             20
           ],
-          "explanation": "Imports `AppShell`, `Toast`, and `formatThaiDateTime` from `@/lib/helpers`, and defines the `Movement` TypeScript interface matching rows returned by `/api/movements` (including `type`, `lensName`, `diopterSpec`, `lotNo`, `expiryLabel`, `reference`, `referenceSub`, signed `quantity`, `recordedBy`, and `createdAt`).",
-          "tourOrder": 7
+          "explanation": "Marks the page as a Client Component and imports `AppShell`, `Toast`, and `formatThaiDateTime`. The `Movement` interface models each ledger row returned by `/api/movements`, including transaction `type`, lens/diopter metadata, Lot and expiry labels, OR/PO references, signed `quantity`, `recordedBy`, and timestamp.",
+          "tourOrder": 8
         },
         {
-          "title": "State, API loading, mode switching, and ledger filtering",
+          "title": "State, data loading, and scan submission",
           "lineRange": [
             22,
-            87
+            68
           ],
-          "explanation": "Manages quick-scan form state (`mode`, `lotInput`, `reference`, `quantity`), table filter state (`filter`, `search`), and `movements` fetched via `loadMovements` on mount. `handleModeChange` automatically swaps the default `reference` between a patient HN/OR room (`issue`) and a PO/supplier (`receive`), while `handleSubmit` posts to `/api/movements`, displays a mode-specific toast, and reloads the ledger. Below, `filtered` and `counts` compute type-based chip totals and match search queries against lens name, Lot No., or reference.",
-          "tourOrder": 7
+          "explanation": "Manages the movement list, scan form fields (`mode`, `lotInput`, `reference`, `quantity`), filter state, and toast feedback. `handleModeChange` switches between `issue` and `receive` while updating the default reference placeholder, and `handleSubmit` posts to `/api/movements`, shows a 3-second confirmation toast on success, and reloads the ledger via `loadMovements`.",
+          "tourOrder": 8
         },
         {
-          "title": "Quick UDI/Lot scan form for issue and receive",
+          "title": "Ledger filtering and type counters",
           "lineRange": [
-            89,
+            70,
+            86
+          ],
+          "explanation": "Filters loaded movements by transaction type (`all`, `issue`, `receive`, `return`) and free-text search across lens name, Lot number, and reference string. Pre-computes per-type counts so each filter chip displays accurate totals.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Header and UDI/Lot quick-scan form",
+          "lineRange": [
+            88,
             200
           ],
-          "explanation": "Wraps the view in `AppShell` with search bound to `search` and renders a 5-column quick-entry card topped by a segmented toggle for `issue` (OR deduction) vs. `receive` (stock-in). The form dynamically adjusts the reference label and submit button text based on `mode`, enforces `quantity >= 1`, and submits directly to the movement API.",
-          "tourOrder": 7
+          "explanation": "Wraps the page in `AppShell` with a customized search placeholder and renders the quick-scan card. A segmented toggle switches between OR case issue and stock receipt, dynamically updating the reference field label and submit button copy while enforcing `min={1}` on the numeric quantity input.",
+          "tourOrder": 8
         },
         {
-          "title": "Filterable movement history ledger table",
+          "title": "Movement history table and Toast",
           "lineRange": [
             202,
             322
           ],
-          "explanation": "Displays type filter chips (`all`, `issue`, `receive`, `return`) with live counts and a 7-column transaction table showing Thai-formatted timestamps, color-coded type badges, IOL model/diopter, Lot/expiry, OR or PO reference, signed quantity (`text-light-error` for negatives, `text-success` for positives), and operator name. Mounts `<Toast>` at the bottom for action feedback.",
-          "tourOrder": 7
+          "explanation": "Renders filter chips above a 7-column audit table displaying Thai timestamps, color-coded type badges (`issue`, `receive`, `return`), lens/diopter and Lot/expiry pairs, OR or PO references, signed quantity deltas (`+N` in green, `-N` in red), and the recording staff member, with `<Toast>` mounted at the bottom of the shell.",
+          "tourOrder": 8
         }
-      ],
-      "tourOrder": 7
+      ]
     },
     "src/app/or-schedule/page.tsx": {
-      "overview": "Operating room surgical scheduling and IOL reservation board for cataract cases across OR-1 through OR-3. Staff can filter cases by room, status, or patient/surgeon search, create new lens reservations, and advance each case through preparation (`pending` -> `ready`) and post-op stock issuance (`ready` -> `done`). In Tour Step 7, this page connects reserved primary and backup (±0.5 D) lenses directly to surgical execution.",
+      "overview": "Operating-room cataract surgery schedule page that tracks primary and backup (`±0.5 D`) IOL reservations per patient HN, surgeon, and OR room. As part of Tour Step 8 (Clinical & Admin UI Pages), it lets nursing and inventory staff create new case bookings and advance each case's lens readiness workflow (`pending` -> `ready` -> `done`) via `/api/or-cases`.",
       "sections": [
         {
-          "title": "Client imports and surgical case interface",
+          "title": "Imports and OrCase interface",
           "lineRange": [
             1,
             21
           ],
-          "explanation": "Imports `AppShell` and `Toast` and defines the `OrCase` interface capturing schedule time, OR room, eye side (`OD`/`OS`), patient name and HN, surgeon, primary lens/lot/expiry, backup lens (`±0.5 D`) notes, and workflow `status`.",
-          "tourOrder": 7
+          "explanation": "Declares a Client Component using `AppShell` and `Toast`, and defines the `OrCase` interface covering surgical slot details (`caseTime`, `orRoom`, `eyeSide`), patient/surgeon identifiers (`patientName`, `hn`, `surgeon`), primary and backup lens fields, and workflow `status`.",
+          "tourOrder": 8
         },
         {
-          "title": "Case fetching, workflow transitions, and filtering",
+          "title": "Case loading, status progression, and booking",
           "lineRange": [
             23,
+            81
+          ],
+          "explanation": "Fetches scheduled cases from `/api/or-cases` on mount via `loadCases`. `handleAdvanceStatus` sends a `PATCH` request to `/api/or-cases/${c.id}` to transition `pending` cases to `ready` or `ready` cases to `done`, while `handleNewCase` posts a sample surgical booking to `/api/or-cases` and refreshes the list with toast confirmation.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Room, status, and search filtering",
+          "lineRange": [
+            83,
             101
           ],
-          "explanation": "Loads surgical cases from `/api/or-cases` via `loadCases` on mount and provides two mutation handlers: `handleAdvanceStatus` sends a `PATCH` request to `/api/or-cases/${c.id}` advancing `pending` -> `ready` or `ready` -> `done` (triggering backend stock issuance on completion), and `handleNewCase` posts a sample cataract reservation to `/api/or-cases`. Also computes room/status/search-filtered rows and per-status `counts`.",
-          "tourOrder": 7
+          "explanation": "Applies three simultaneous filters—OR room (`all`, `OR-1`..`OR-3`), workflow status (`all`, `pending`, `ready`, `done`), and a search query across patient name, HN, surgeon, and primary lens—and tallies `counts` for the KPI strip and status chips.",
+          "tourOrder": 8
         },
         {
-          "title": "Header, room selector, and quick case creation",
+          "title": "Header controls and readiness KPI strip",
           "lineRange": [
             103,
-            142
-          ],
-          "explanation": "Mounts `AppShell` with a surgical-context search placeholder (`HN`, surgeon, IOL model) and renders the page title alongside an OR room dropdown (`all`, `OR-1`, `OR-2`, `OR-3`) and a `+ จองเลนส์เคสใหม่` button wired to `handleNewCase`.",
-          "tourOrder": 7
-        },
-        {
-          "title": "Daily OR readiness KPI cards",
-          "lineRange": [
-            144,
             183
           ],
-          "explanation": "Presents three KPI summary cards tracking total scheduled surgeries (`counts.all`), cases with primary and backup lenses prepared or completed (`counts.ready + counts.done`), and cases still awaiting lens verification (`counts.pending`). Color-coded counters (`success` vs. `warning`) highlight preparation bottlenecks before afternoon surgeries.",
-          "tourOrder": 7
+          "explanation": "Renders the page header with an OR room selector and a `+ จองเลนส์เคสใหม่` quick-booking button, followed by three KPI cards summarizing total cases for the day, cases with primary and backup lenses prepared (`ready + done`), and `pending` cases still awaiting Lot confirmation.",
+          "tourOrder": 8
         },
         {
-          "title": "Status filter bar and surgical lens reservation table",
+          "title": "Status chips and OR schedule table",
           "lineRange": [
             185,
             312
           ],
-          "explanation": "Combines status filter chips (`all`, `pending`, `ready`, `done`) with a 6-column schedule table listing case time/room/eye side, patient HN/surgeon, primary lens with warning-highlighted Lot when pending, backup `±0.5 D` lens, status pill, and a contextual action button. Clicking the action button invokes `handleAdvanceStatus` to confirm preparation or record post-op issuance, while completed cases display a static finished label; `<Toast>` renders confirmation messages.",
-          "tourOrder": 7
-        }
-      ],
-      "tourOrder": 7
-    },
-    "src/app/lens-form/page.tsx": {
-      "overview": "This client page provides the create and edit form for intraocular lens (IOL) master records in OptiStock. It manages three clinical data groups—IOL identity, optical/surgical biometry specs, and lot/expiry traceability—and persists changes via POST or PATCH to `/api/lenses`. In Tour Step 8 (Forms, Procurement & Admin UI), this file represents the item maintenance workflow that keeps catalog specifications and FEFO reorder thresholds accurate.",
-      "sections": [
-        {
-          "title": "Imports and initial form state",
-          "lineRange": [
-            1,
-            34
-          ],
-          "explanation": "Declares a Next.js client component and reads `id` and `mode` from `useSearchParams()` to decide whether the form opens in add or edit mode. Local state tracks `isAddMode`, submission progress (`submitting`), a confirmation banner message (`savedMsg`), and a controlled `form` object pre-populated with realistic Alcon AcrySof IQ default values so the page renders a valid specimen even without query parameters.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Hydrating edit or add mode",
-          "lineRange": [
-            36,
-            85
-          ],
-          "explanation": "A `useEffect` hook synchronizes the form whenever `editId` or `searchParams` changes. When an `id` query parameter is present, it fetches `/api/lenses/${editId}` and maps every field with safe fallback defaults (using `??` for numeric and boolean fields so zero quantities or `false` flags are preserved). When `mode=add` is explicitly requested, it resets identity fields like `sku`, `name`, and `lotNo` to empty strings while keeping sensible optical and stock defaults.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Form submission handler",
-          "lineRange": [
-            87,
-            104
-          ],
-          "explanation": "`handleSubmit` prevents full-page reload, disables the submit button via `submitting`, and dynamically selects `PATCH /api/lenses/${editId}` when editing an existing record or `POST /api/lenses` when adding a new one. On a successful response, it sets `savedMsg` to display an inline confirmation banner naming the saved lot or SKU, and always clears `submitting` in a `finally` block.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Page header and mode toggle",
-          "lineRange": [
-            106,
-            177
-          ],
-          "explanation": "Renders a back-navigation link to `/lens-inventory`, a dynamic page title reflecting add versus edit mode, and a two-button segmented control that lets staff toggle between edit and add modes directly from the header. Below the header, a conditional `role=\"status\"` success banner appears after saving, giving users a direct link back to the stock catalog.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Section 1: IOL identity fields",
-          "lineRange": [
-            179,
-            272
-          ],
-          "explanation": "The first `<section>` of the `<form>` captures core product identity: required SKU/UDI code, manufacturer select (covering five major ophthalmic vendors), required model name, optical lens category (`Monofocal`, `Toric`, `Multifocal`, `EDOF`), and inventory ownership (`Hospital` vs. `Consignment`). Every input updates the controlled `form` state via object spread.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Section 2: Optical and surgical specs",
-          "lineRange": [
-            274,
-            335
-          ],
-          "explanation": "Arranges the four clinical biometry parameters—Diopter (`D`), Toric/Cylinder, A-Constant, and Optic/Overall dimensions—in a responsive 4-column grid. All inputs use monospace typography and `tabular-nums` so numeric optical values align cleanly for pre-operative review.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Section 3: Traceability and inventory controls",
-          "lineRange": [
-            337,
-            447
-          ],
-          "explanation": "Collects implant traceability and stock-control fields: required Lot/Serial No., required sterile expiry date (`type=\"date\"`), current quantity, minimum stock reorder threshold, OR cabinet location, and unit reimbursement price. Numeric fields coerce input values with `Number(e.target.value)` and enforce `min={0}`, while a bottom checkbox toggles `isActive` to control whether the lens remains active in the OR catalog.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Form actions and Suspense wrapper",
-          "lineRange": [
-            449,
-            480
-          ],
-          "explanation": "Concludes the form with a Cancel link to `/lens-inventory` and a primary Submit button whose label switches between add and save-edit copy while respecting `disabled={submitting}`. The default export `LensFormPage` wraps `LensFormContent` in `<AppShell>` and React `<Suspense>`, which Next.js App Router requires around client components calling `useSearchParams()`.",
+          "explanation": "Displays status filter pills above the surgical schedule table, showing time/room/eye side, patient HN and surgeon, primary lens with warning-highlighted Lot info when still pending, backup `±0.5 D` lens notes, status pills, and an inline action button to confirm lens preparation or record post-op issue.",
           "tourOrder": 8
         }
-      ],
-      "tourOrder": 8
-    },
-    "src/app/purchase-orders/page.tsx": {
-      "overview": "This client page manages hospital IOL purchase orders (POs) and monthly consignment billing summaries in a single tabbed workspace. It loads both datasets from `/api/purchase-orders`, supports live search and one-click demo PO creation, and links open orders directly to the receiving workflow. In Tour Step 8 (Forms, Procurement & Admin UI), this page delivers the vendor purchasing and consignment reconciliation UI.",
-      "sections": [
-        {
-          "title": "Imports and procurement interfaces",
-          "lineRange": [
-            1,
-            27
-          ],
-          "explanation": "Imports React hooks, Next.js `Link`, and the shared `AppShell` and `Toast` components. Defines the `PurchaseOrder` and `Consignment` TypeScript interfaces to type-check the two arrays returned together by `/api/purchase-orders`.",
-          "tourOrder": 8
-        },
-        {
-          "title": "State loading and PO creation",
-          "lineRange": [
-            29,
-            71
-          ],
-          "explanation": "Sets up state for `pos`, `consignments`, the active `tab` (`\"po\" | \"consignment\"`), `search`, and `toast`. `loadData` fetches `/api/purchase-orders` on mount and populates both lists, while `handleCreatePo` posts a preset Alcon purchase order payload to `/api/purchase-orders`, shows a 3-second toast confirmation, and reloads the tables.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Derived metrics and search filtering",
-          "lineRange": [
-            73,
-            85
-          ],
-          "explanation": "Computes summary KPI totals on the client: `pendingPoQty` sums quantities for all non-completed POs, while `totalConsUsed` and `totalConsAmount` aggregate monthly consignment usage and pending billing across all consignors. `filteredPos` applies case-insensitive substring matching across `poNumber`, `supplier`, and `itemsSummary`.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Page header and KPI strip",
-          "lineRange": [
-            87,
-            156
-          ],
-          "explanation": "Wraps the workspace in `<AppShell>` with the top search bar bound to `search` and `setSearch`, and renders the page title alongside the 'Create PO' action button. Below it, a three-card KPI strip highlights pending PO counts/units, consignment units/baht awaiting billing, and low-stock diopters (note that the third card currently renders a static `2 ค่า` alert value).",
-          "tourOrder": 8
-        },
-        {
-          "title": "Tablist navigation bar",
-          "lineRange": [
-            158,
-            187
-          ],
-          "explanation": "Implements an accessible `role=\"tablist\"` header with `role=\"tab\"` and `aria-selected` attributes to toggle between hospital purchase orders and consignment billing summaries. Each tab displays a live count derived from `pos.length` and `consignments.length`.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Hospital purchase orders table",
-          "lineRange": [
-            189,
-            272
-          ],
-          "explanation": "When `tab === \"po\"`, renders `filteredPos` with PO number, supplier and IOL summary, delivery due date, quantity and formatted Thai Baht amount, and color-coded status pills (`pending`, `partial` showing `receivedQty/totalQty`, and `completed`). Open POs link directly to `/lens-receive` so staff can check in arriving stock, whereas completed POs display a static closed label.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Consignment billing table and toast",
-          "lineRange": [
-            274,
-            333
-          ],
-          "explanation": "When `tab === \"consignment\"`, renders vendor consignment rows showing consignor name, billing cycle, current stock in the OR, monthly units consumed, and pending billing amount. Clicking the billing action button triggers a confirmation toast for that consignor, rendered via the shared `<Toast>` component at the end of `<AppShell>`.",
-          "tourOrder": 8
-        }
-      ],
-      "tourOrder": 8
-    },
-    "src/app/login/page.tsx": {
-      "overview": "This standalone client page implements OptiStock's two-step hospital staff authentication flow using email whitelist validation and a 6-digit OTP entry screen. Unlike clinical pages, it renders outside `AppShell` in a centered card layout and provides a direct link to the Admin Access console. In Tour Step 8 (Forms, Procurement & Admin UI), this file pairs with `/api/auth/request-otp` and `/admin-access` to demonstrate access governance.",
-      "sections": [
-        {
-          "title": "Imports and authentication state",
-          "lineRange": [
-            1,
-            21
-          ],
-          "explanation": "Imports React state/ref hooks, `Link`, `useRouter`, and `Toast`. Initializes the two-step flow (`step`: `\"email\" | \"otp\"`), a prefilled demo hospital email and 6-digit `otp` array for quick testing, `errorMsg`, `loading`, `toast`, and an `inputRefs` array to control focus across the six OTP inputs.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Requesting an email OTP",
-          "lineRange": [
-            23,
-            46
-          ],
-          "explanation": "`handleRequestOtp` posts the entered email to `/api/auth/request-otp`, which checks the user whitelist and suspension status on the server. If the API rejects the request or fails to connect, it displays an inline Thai error message; on success, it switches to the `\"otp\"` step, reveals `data.demoOtp` in a toast for demo convenience, and focuses the first OTP input box after a brief delay.",
-          "tourOrder": 8
-        },
-        {
-          "title": "OTP input navigation and verification",
-          "lineRange": [
-            48,
-            67
-          ],
-          "explanation": "`handleOtpChange` strips non-numeric characters, keeps the last typed digit, updates the `otp` array, and automatically advances focus to the next input box. `handleOtpKeyDown` moves focus back one box when pressing `Backspace` on an empty cell, and `handleVerifyOtp` navigates directly to `/lens-dashboard` via `router.push` (a prototype flow without a separate server-side OTP verify call).",
-          "tourOrder": 8
-        },
-        {
-          "title": "Centered layout and brand header",
-          "lineRange": [
-            69,
-            91
-          ],
-          "explanation": "Renders a full-height centered `<main>` container without `AppShell` so unauthenticated users see a focused login card. Includes the OptiStock icon badge, product title, and Thai ophthalmic OR subtitle above the `aria-label`-annotated auth card `<section>`.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Step 1: Hospital email form",
-          "lineRange": [
-            92,
-            147
-          ],
-          "explanation": "Displays the email entry step with a conditional `role=\"alert\"` error banner for whitelist or network errors. The form contains a required email input with a leading mail icon and a full-width submit button that disables itself and updates its label while `loading` is true.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Step 2: Six-digit OTP verification",
-          "lineRange": [
-            148,
-            218
-          ],
-          "explanation": "Displays the OTP entry step showing the target email alongside a button to return to Step 1 and change the address. Renders six `inputMode=\"numeric\"` single-character inputs bound to `inputRefs`, a static expiry countdown indicator, a resend button that triggers a toast, and the final verification submit button.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Admin access shortcut and footer",
-          "lineRange": [
-            220,
-            251
-          ],
-          "explanation": "Adds a footer divider inside the card linking directly to `/admin-access` for administrators managing staff permissions, followed by a restricted-access security notice and the `<Toast>` component for demo OTP and resend feedback.",
-          "tourOrder": 8
-        }
-      ],
-      "tourOrder": 8
+      ]
     },
     "src/app/admin-access/page.tsx": {
-      "overview": "This client page serves as OptiStock's Admin Access governance console for managing whitelisted hospital staff, roles, account statuses, and Email OTP authentication audit logs. It communicates with `/api/admin/users` and `/api/admin/users/[id]` to invite new staff, adjust clinical roles, and suspend or reactivate accounts. In Tour Step 8 (Forms, Procurement & Admin UI), this page closes the security loop alongside the Email OTP login screen.",
+      "overview": "Administrator access-governance console for managing hospital staff accounts, assigning roles, resetting passwords, suspending or restoring access, and auditing authentication logs. Covered in Tour Step 8 (Clinical & Admin UI Pages), it connects directly to the admin-only `/api/admin/users` and `/api/admin/users/[id]` endpoints introduced in Tour Step 6.",
       "sections": [
         {
-          "title": "Imports and admin data types",
+          "title": "Imports and admin interfaces",
           "lineRange": [
             1,
             24
           ],
-          "explanation": "Imports React hooks, `AppShell`, `Toast`, and `formatThaiDateTime` from `@/lib/helpers` for consistent Thai-locale timestamp display. Declares `UserItem` and `AuthLogItem` interfaces describing the staff directory and auth audit log records returned by `/api/admin/users`.",
+          "explanation": "Sets up a Client Component importing `AppShell`, `Toast`, and `formatThaiDateTime`, along with `UserItem` (account identity, role, department scope, status, and last login timestamp) and `AuthLogItem` (email, outcome `result`, device/note, and timestamp) interfaces.",
           "tourOrder": 8
         },
         {
-          "title": "State and initial data fetch",
+          "title": "State setup and initial data fetch",
           "lineRange": [
             26,
-            53
+            61
           ],
-          "explanation": "Maintains state for `users`, `logs`, active `tab` (`\"users\" | \"logs\"`), `roleFilter`, `search`, collapsible `showInvite` panel, `inviteForm`, and `toast`. On mount, `loadData` fetches `/api/admin/users` and hydrates both `users` and `logs`, while `showToast` displays transient 3-second notifications.",
+          "explanation": "Holds lists for `users` and `logs`, active tab (`users` vs. `logs`), role filter, search query, collapsible invite-user form state, password-reset target state, and toast feedback. `loadData` fetches both users and auth logs together from `/api/admin/users` on mount and after every mutation.",
           "tourOrder": 8
         },
         {
-          "title": "User invitation and mutation handlers",
+          "title": "User management mutation handlers",
           "lineRange": [
-            55,
-            99
+            63,
+            132
           ],
-          "explanation": "Defines three REST mutation handlers: `handleInvite` (`POST /api/admin/users`) adds a staff email to the whitelist and resets the invite form; `handleToggleStatus` (`PATCH /api/admin/users/${u.id}`) flips a user between `\"active\"` and `\"suspended\"`; and `handleRoleChange` (`PATCH`) updates a user's assigned role. Each handler reloads the latest server state and triggers localized toast feedback.",
+          "explanation": "Implements four administrative actions: `handleInvite` (`POST /api/admin/users`) to provision a new staff account with an initial password, `handleResetPassword` (`PATCH /api/admin/users/${id}`) to set a new password, `handleToggleStatus` to flip between `active` and `suspended`, and `handleRoleChange` to update a staff member's role. Each handler surfaces server errors or Thai success toasts and reloads fresh data.",
           "tourOrder": 8
         },
         {
-          "title": "KPI counts and user filtering",
+          "title": "Governance metrics and user filtering",
           "lineRange": [
-            101,
-            115
+            134,
+            148
           ],
-          "explanation": "Derives three summary metrics—`activeCount`, `pendingCount`, and `blockedCount` (counting every log where `result !== \"success\"`)—directly from fetched state. `filteredUsers` combines the selected role/status chip (grouping `surgeon` and `nurse` under the `\"clinical\"` chip) with case-insensitive search across user names and emails.",
+          "explanation": "Calculates `activeCount`, `pendingCount` (accounts awaiting first login), and `blockedCount` (non-`success` auth log events). Filters `users` by category—including a composite `clinical` bucket combining `surgeon` and `nurse` roles and a `suspended` status filter—plus name or email search.",
           "tourOrder": 8
         },
         {
-          "title": "Page header and security KPI strip",
+          "title": "Page header and KPI summary cards",
           "lineRange": [
-            117,
-            184
+            150,
+            217
           ],
-          "explanation": "Wraps the page in `<AppShell>` wired to the live `search` input, renders the Admin header with a toggle button for the invite panel, and displays a 3-card KPI strip tracking active accounts, accounts awaiting first-time OTP confirmation, and blocked non-whitelist login attempts.",
+          "explanation": "Wraps the console in `AppShell` with an admin-oriented search placeholder, a header button that toggles the invite-user panel, and a three-card KPI strip summarizing active accounts, pending first-time logins, and rejected authentication attempts.",
           "tourOrder": 8
         },
         {
-          "title": "Collapsible whitelist invite panel",
+          "title": "Create-user and password-reset panels",
           "lineRange": [
-            186,
-            261
+            219,
+            368
           ],
-          "explanation": "When `showInvite` is true, renders a highlighted form card where administrators input a staff member's full name, hospital email, and initial role (`staff`, `nurse`, `surgeon`, or `admin`). Submitting the form invokes `handleInvite`, and a top-right button lets the admin dismiss the panel.",
+          "explanation": "Conditionally renders two inline action panels highlighted with a primary border: a 6-column user creation form enforcing HTML validation (`required`, `type=\"email\"`, `minLength={6}` on passwords) and role/scope selection, and a targeted password-reset form bound to `resetTarget` that clears sensitive state on submit or cancel.",
           "tourOrder": 8
         },
         {
-          "title": "Tab bar and role filter chips",
+          "title": "Users tab table and inline controls",
           "lineRange": [
-            263,
-            317
+            370,
+            531
           ],
-          "explanation": "Provides an accessible `role=\"tablist\"` switching between the user permissions directory and the Email Auth audit log, showing live counts on each tab. Inside the users tab, renders pill-style filter buttons for All, Admin, OR Stock Staff, Clinical (Nurse/Surgeon), and Suspended accounts.",
+          "explanation": "Renders the accessible tab bar (`users` / `logs`) and, when `users` is active, displays role filter chips above the staff table. Notably, existing `admin` accounts are protected in the UI: their role renders as static text rather than an editable `<select>`, and the suspend button is hidden when `u.role === \"admin\"` to prevent accidental admin lockout.",
           "tourOrder": 8
         },
         {
-          "title": "Staff access management table",
+          "title": "Authentication audit log table",
           "lineRange": [
-            319,
-            424
+            532,
+            589
           ],
-          "explanation": "Renders `filteredUsers` with staff identity, role, OR scope, `formatThaiDateTime(u.lastLoginAt)`, color-coded status badges, and contextual row actions. Notably, existing `admin` accounts are protected in the UI: their role is rendered as static text instead of an editable `<select>` and their action column shows a static primary-admin label rather than a suspend button.",
-          "tourOrder": 8
-        },
-        {
-          "title": "Email Auth audit logs table",
-          "lineRange": [
-            425,
-            480
-          ],
-          "explanation": "When `tab === \"logs\"`, displays authentication attempts from `logs` with Thai-formatted timestamps, requested email addresses, status badges distinguishing successful OTP verification from `blocked_suspended` or non-whitelist rejections, and device/note context. Closes the page with the `<Toast>` component inside `<AppShell>`.",
+          "explanation": "When the `logs` tab is selected, renders a chronological audit table of login attempts with Thai timestamps, email addresses, color-coded outcome badges distinguishing `success`, `blocked_suspended`, `blocked_password`, and non-whitelist rejections, and device/note context, followed by the `<Toast>` component.",
           "tourOrder": 8
         }
-      ],
-      "tourOrder": 8
+      ]
     },
-    "package.json": {
-      "overview": "This manifest defines the OptiStock project metadata, npm workflow scripts, and full-stack Next.js 15 / React 19 / Prisma / Tailwind CSS dependencies. It serves as the starting point in Tour Step 1 (Project Overview & Entry Point), establishing the runtime stack and database management commands used throughout development.",
+    ".github/workflows/ci.yml": {
+      "overview": "GitHub Actions continuous integration pipeline that automatically validates Prisma schema integrity, TypeScript types, ESLint rules, and the Next.js production build on every push or pull request to `dev` and `main`. As the centerpiece of Tour Step 9 (CI/CD Pipeline & Environment), it ensures regressions are caught before code is merged or deployed.",
       "sections": [
         {
-          "title": "Package identity and privacy",
+          "title": "Triggers, permissions, and concurrency",
           "lineRange": [
             1,
-            4
+            14
           ],
-          "explanation": "Declares the project name (`opti-stock`), semantic version (`1.0.0`), and `\"private\": true` so the hospital application cannot be accidentally published to a public npm registry.",
-          "tourOrder": 1
+          "explanation": "Runs the `CI` workflow on `push` and `pull_request` events targeting `dev` and `main`. Applies least-privilege `contents: read` permissions and configures a per-branch `concurrency` group with `cancel-in-progress: true` so superseded commits on the same branch do not waste runner minutes.",
+          "tourOrder": 9
         },
         {
-          "title": "App and database npm scripts",
+          "title": "Check job and CI-only environment",
           "lineRange": [
-            5,
+            16,
+            27
+          ],
+          "explanation": "Defines the `check` job on `ubuntu-latest` with a 15-minute timeout and injects dummy, non-production `DATABASE_URL`, `DIRECT_URL`, and `SESSION_SECRET` values plus `NEXT_TELEMETRY_DISABLED: \"1\"`. These placeholder variables allow Prisma validation and Next.js compilation to succeed in CI without exposing real credentials.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Install, validate, type-check, lint, build",
+          "lineRange": [
+            28,
+            51
+          ],
+          "explanation": "Checks out the repository, sets up Node.js 22 with npm caching, and runs a clean `npm ci` install. It then executes four sequential quality gates—`npx prisma validate`, `npx tsc --noEmit`, `npm run lint`, and `npm run build`—failing fast if schema, types, lint rules, or Next.js bundling break.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    ".env.example": {
+      "overview": "Environment variable template documenting every runtime configuration value required to run, migrate, and seed OptiStock locally or in deployment. Referenced in Tour Step 9 (CI/CD Pipeline & Environment), it clarifies the separation between pooled runtime database connections, direct migration URLs, and HMAC session signing secrets without storing real credentials.",
+      "sections": [
+        {
+          "title": "Pooled and direct database URLs",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Declares `DATABASE_URL` for pooled application queries and `DIRECT_URL` for Prisma schema migrations, with comments explaining that local PostgreSQL uses the same URL for both whereas hosted poolers like Neon, Supabase, or Vercel require a direct non-pgbouncer connection for migrations.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Session secret and seed default",
+          "lineRange": [
+            9,
             13
           ],
-          "explanation": "Exposes standard Next.js lifecycle scripts (`dev`, `build`, `start`, `lint`) alongside three Prisma database helpers: `db:push` syncs `prisma/schema.prisma` to SQLite, `db:seed` executes `prisma/seed.ts` via `tsx`, and `db:reset` combines a destructive force-reset with reseeding for clean development demos.",
-          "tourOrder": 1
-        },
-        {
-          "title": "Runtime framework and ORM dependencies",
-          "lineRange": [
-            14,
-            19
-          ],
-          "explanation": "Pins exact production versions for Next.js (`15.1.6`), React and React DOM (`19.0.0`), and `@prisma/client` (`5.22.0`). Pinning exact versions avoids unexpected breaking changes between Prisma's generated client and the App Router runtime.",
-          "tourOrder": 1
-        },
-        {
-          "title": "Styling, Prisma CLI, and TypeScript tooling",
-          "lineRange": [
-            20,
-            32
-          ],
-          "explanation": "Configures development tooling including Tailwind CSS 3 (`tailwindcss`, `@tailwindcss/forms`, `postcss`, `autoprefixer`), the `prisma` CLI matched to `@prisma/client` `5.22.0`, `tsx` for running TypeScript seed scripts directly, and TypeScript `5.7.2` with Node and React 19 type definitions.",
-          "tourOrder": 1
+          "explanation": "Documents `SESSION_SECRET`—used by `src/lib/session.ts` to sign HttpOnly HMAC-SHA256 cookies, with a note to generate at least 32 random characters via `openssl rand -hex 32`—and an optional commented-out `SEED_DEFAULT_PASSWORD` override for `npm run db:seed`.",
+          "tourOrder": 9
         }
-      ],
-      "tourOrder": 1
-    },
-    "src/app/api/admin/users/[id]/route.ts": {
-      "overview": "Next.js API route handler for updating an individual user's role and account status by ID.",
-      "sections": []
-    },
-    ".env": {
-      "overview": "Defines runtime environment variables, specifically DATABASE_URL, to configure database connectivity for the Prisma client and schema.",
-      "sections": []
+      ]
     },
     "tsconfig.json": {
-      "overview": "TypeScript compiler configuration enabling strict mode, bundler module resolution, the Next.js plugin, and the @/* path alias pointing to ./src/*.",
+      "overview": "TypeScript compiler configuration governing type-checking across both the Next.js App Router frontend and backend route handlers, as well as the `npx tsc --noEmit` CI gate in Tour Step 9 (CI/CD Pipeline & Environment). It enables strict type safety, modern bundler module resolution, and the `@/*` path alias used throughout `src/`.",
+      "sections": [
+        {
+          "title": "Compiler target and strictness options",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Targets `ES2017` with DOM and ESNext libraries, enables `strict: true` for full nullability and type safety, and sets `noEmit: true` because Next.js handles transpilation while `tsc` is used strictly for type-checking. `moduleResolution: \"bundler\"`, `isolatedModules: true`, `jsx: \"preserve\"`, and `incremental: true` match Next.js 15's SWC/bundler pipeline.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Next.js plugin and path aliases",
+          "lineRange": [
+            16,
+            23
+          ],
+          "explanation": "Registers the official `next` TypeScript language-service plugin for App Router route/metadata diagnostics and maps `@/*` to `./src/*`. This alias lets pages and API routes import shared modules like `@/components/AppShell` and `@/lib/helpers` cleanly without brittle relative paths.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Include and exclude boundaries",
+          "lineRange": [
+            25,
+            27
+          ],
+          "explanation": "Includes `next-env.d.ts`, all `.ts`/`.tsx` source files, and Next.js's generated `.next/types/**/*.ts` route types while excluding `node_modules`. Including `.next/types` ensures typed App Router metadata and route handler signatures are checked during CI.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "next.config.ts": {
+      "overview": "Typed Next.js runtime and build configuration file loaded during development and `npm run build` in Tour Step 9 (CI/CD Pipeline & Environment). It stays minimal by relying on Next.js 15 App Router defaults while explicitly enabling React Strict Mode.",
+      "sections": [
+        {
+          "title": "NextConfig type import",
+          "lineRange": [
+            1,
+            1
+          ],
+          "explanation": "Imports the `NextConfig` TypeScript type from `next` so any future Next.js configuration options (such as image domains, headers, or redirects) are statically type-checked.",
+          "tourOrder": 9
+        },
+        {
+          "title": "React Strict Mode and export",
+          "lineRange": [
+            3,
+            7
+          ],
+          "explanation": "Creates `nextConfig` with `reactStrictMode: true` and exports it as the default configuration. Enabling Strict Mode surfaces impure render logic, missing `useEffect` cleanups, and deprecated React APIs early in development.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "src/app/lens-form/page.tsx": {
+      "overview": "IOL lens creation and editing page supporting both add and edit modes via URL query parameters, submitting updates to `/api/lenses`.",
+      "sections": []
+    },
+    "src/app/lens-receive/page.tsx": {
+      "overview": "Batch lens receiving page for recording incoming IOL shipments from purchase orders or consignment deliveries with dynamic line items.",
+      "sections": []
+    },
+    "src/app/login/page.tsx": {
+      "overview": "Staff authentication page implementing email and password login against `/api/auth/login` with password visibility toggle and safe post-login redirect handling.",
+      "sections": []
+    },
+    "src/app/purchase-orders/page.tsx": {
+      "overview": "Procurement and consignment management page displaying purchase order tracking, monthly consignment usage summaries, and quick PO creation.",
+      "sections": []
+    },
+    "src/app/api/lenses/[id]/route.ts": {
+      "overview": "Next.js App Router dynamic API route handler for fetching, updating, and deleting individual intraocular lens (IOL) inventory items by ID.",
+      "sections": []
+    },
+    "src/app/api/or-cases/[id]/route.ts": {
+      "overview": "Next.js dynamic API route handler for updating an operating room (OR) surgical case status and logging IOL stock issuance when a case completes.",
       "sections": []
     },
     "next-env.d.ts": {
-      "overview": "Auto-generated Next.js TypeScript ambient type declarations referencing Next.js core and image types.",
-      "sections": []
-    },
-    "next.config.ts": {
-      "overview": "Next.js framework configuration enabling React Strict Mode for the OptiStock application.",
+      "overview": "Auto-generated Next.js TypeScript ambient type reference file enabling Next.js and image module types.",
       "sections": []
     },
     "postcss.config.mjs": {
-      "overview": "PostCSS configuration registering the Tailwind CSS and Autoprefixer plugins for stylesheet processing.",
+      "overview": "PostCSS build pipeline configuration registering the Tailwind CSS and Autoprefixer plugins.",
+      "sections": []
+    },
+    "prisma/migrations/migration_lock.toml": {
+      "overview": "Prisma Migrate lockfile pinning the database provider to PostgreSQL across migration history.",
+      "sections": []
+    },
+    "src/app/api/auth/request-otp/route.ts": {
+      "overview": "Deprecated OTP request API endpoint returning HTTP 410 Gone to indicate migration to email-and-password authentication.",
       "sections": []
     }
   }
