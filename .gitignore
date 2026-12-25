@@ -7,3 +7,5 @@ prisma/dev.db-journal
 *.log
 .ua/intermediate/
 .ua/diff-overlay.json
+.ua/.trash-*/
+.ua/cache/
