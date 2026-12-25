@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String    @id @default(cuid())
+  name        String
+  email       String    @unique
+  role        String    @default("staff") // admin | staff | nurse | surgeon
+  scope       String    @default("OR-1")
+  status      String    @default("active") // active | pending | suspended
+  lastLoginAt DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model AuthLog {
+  id        String   @id @default(cuid())
+  email     String
+  result    String   // success | blocked_whitelist | blocked_suspended
+  note      String
+  createdAt DateTime @default(now())
+}
+
+model LensItem {
+  id         String   @id @default(cuid())
+  sku        String
+  name       String
+  brand      String
+  iolType    String   // Monofocal | Toric | Multifocal | EDOF
+  stockType  String   // Hospital | Consignment
+  diopter    String
+  cylinder   String   @default("-")
+  aConstant  String   @default("118.7")
+  dimensions String   @default("6.0 / 13.0 mm")
+  lotNo      String   @default("-")
+  expiryDate String?  // YYYY-MM-DD
+  quantity   Int      @default(0)
+  minStock   Int      @default(5)
+  cabinet    String   @default("ตู้ OR-A01")
+  unitPrice  Int      @default(4500)
+  isActive   Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+  createdAt  DateTime @default(now())
+}
+
+model StockMovement {
+  id           String   @id @default(cuid())
+  type         String   // issue | receive | return
+  lensName     String
+  diopterSpec  String
+  lotNo        String
+  expiryLabel  String
+  reference    String
+  referenceSub String
+  quantity     Int
+  recordedBy   String
+  createdAt    DateTime @default(now())
+}
+
+model PurchaseOrder {
+  id           String   @id @default(cuid())
+  poNumber     String   @unique
+  supplier     String
+  itemsSummary String
+  dueDate      String
+  totalQty     Int
+  receivedQty  Int      @default(0)
+  totalAmount  Int
+  status       String   @default("pending") // pending | partial | completed
+  createdAt    DateTime @default(now())
+}
+
+model ConsignmentSummary {
+  id            String   @id @default(cuid())
+  consignor     String   @unique
+  billingCycle  String
+  stockInOr     Int
+  usedThisMonth Int
+  pendingAmount Int
+  updatedAt     DateTime @updatedAt
+}
+
+model OrCase {
+  id          String   @id @default(cuid())
+  caseTime    String
+  orRoom      String
+  eyeSide     String
+  patientName String
+  hn          String
+  surgeon     String
+  primaryLens String
+  primaryLot  String
+  primaryExp  String
+  backupLens  String
+  backupNote  String
+  status      String   @default("pending") // pending | ready | done
+  createdAt   DateTime @default(now())
+}
