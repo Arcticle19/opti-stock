@@ -9,8 +9,6 @@
 
 # --- From .gitignore (uncomment to exclude) ---
 
-# prisma/dev.db
-# prisma/dev.db-journal
 # .env*.local
 
 # --- Test file patterns (uncomment to exclude) ---

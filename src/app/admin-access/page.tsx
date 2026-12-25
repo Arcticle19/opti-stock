@@ -30,7 +30,15 @@ export default function AdminAccessPage() {
   const [roleFilter, setRoleFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [showInvite, setShowInvite] = useState(false);
-  const [inviteForm, setInviteForm] = useState({ name: "", email: "", role: "staff" });
+  const [inviteForm, setInviteForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+    role: "staff",
+    scope: "คลัง / จัดซื้อ",
+  });
+  const [resetTarget, setResetTarget] = useState<UserItem | null>(null);
+  const [newPassword, setNewPassword] = useState("");
   const [toast, setToast] = useState<string | null>(null);
 
   const loadData = () => {
@@ -59,13 +67,38 @@ export default function AdminAccessPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(inviteForm),
     });
+    const data = await res.json().catch(() => ({}));
     if (res.ok) {
       setShowInvite(false);
-      setInviteForm({ name: "", email: "", role: "staff" });
-      showToast("เพิ่มอีเมลเข้าสู่ Whitelist และส่งรหัสเชิญเรียบร้อยแล้ว");
+      setInviteForm({
+        name: "",
+        email: "",
+        password: "",
+        role: "staff",
+        scope: "คลัง / จัดซื้อ",
+      });
+      showToast("เพิ่มผู้ใช้งานและตั้งรหัสผ่านเรียบร้อยแล้ว");
       loadData();
     } else {
-      showToast("ไม่สามารถเพิ่มอีเมลได้ (อาจมีอยู่ในระบบแล้ว)");
+      showToast(data.error || "ไม่สามารถเพิ่มผู้ใช้งานได้");
+    }
+  };
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!resetTarget) return;
+    const res = await fetch(`/api/admin/users/${resetTarget.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: newPassword }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      showToast(`รีเซ็ตรหัสผ่านของ ${resetTarget.name} เรียบร้อยแล้ว`);
+      setResetTarget(null);
+      setNewPassword("");
+    } else {
+      showToast(data.error || "ไม่สามารถรีเซ็ตรหัสผ่านได้");
     }
   };
 
@@ -127,7 +160,7 @@ export default function AdminAccessPage() {
               จัดการสิทธิ์และการเข้าถึงระบบ (Admin)
             </h1>
             <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-              กำหนดอีเมลบุคลากรที่อนุญาตให้เข้าสู่ระบบผ่าน Email OTP จัดการบทบาท และตรวจสอบประวัติการเข้าใช้งาน
+              เพิ่มบัญชีบุคลากร ตั้งและรีเซ็ตรหัสผ่าน จัดการบทบาท และตรวจสอบประวัติการเข้าใช้งาน
             </p>
           </div>
           <button
@@ -160,35 +193,35 @@ export default function AdminAccessPage() {
 
           <div className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
             <span className="font-label text-label-sm text-light-on-surface-variant">
-              รอยืนยันอีเมลครั้งแรก
+              รอเข้าสู่ระบบครั้งแรก
             </span>
             <div className="flex items-center justify-between gap-gutter-sm">
               <span className="font-display text-display-lg-mobile lg:text-display-lg text-warning tabular-nums">
                 {pendingCount} บัญชี
               </span>
-              <span className="font-label text-label-sm text-warning">ส่งคำเชิญแล้ว</span>
+              <span className="font-label text-label-sm text-warning">ยังไม่เคยเข้าใช้งาน</span>
             </div>
           </div>
 
           <div className="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
             <span className="font-label text-label-sm text-light-on-surface-variant">
-              การเข้าถึงที่ถูกบล็อก (7 วัน)
+              การเข้าถึงที่ถูกปฏิเสธ
             </span>
             <div className="flex items-center justify-between gap-gutter-sm">
               <span className="font-display text-display-lg-mobile lg:text-display-lg text-light-error tabular-nums">
                 {blockedCount} ครั้ง
               </span>
-              <span className="font-label text-label-sm text-light-error">อีเมลนอก Whitelist</span>
+              <span className="font-label text-label-sm text-light-error">รหัสผิด / ถูกระงับ</span>
             </div>
           </div>
         </section>
 
-        {/* Invite Panel */}
+        {/* Create User Panel */}
         {showInvite && (
           <section className="bg-light-surface-container-lowest border border-light-primary rounded p-gutter-lg flex flex-col gap-gutter-md">
             <div className="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
               <h2 className="font-headline text-headline-md text-light-on-surface">
-                เพิ่มอีเมลบุคลากรที่ได้รับสิทธิ์เข้าใช้งาน
+                เพิ่มบัญชีบุคลากรที่ได้รับสิทธิ์เข้าใช้งาน
               </h2>
               <button
                 type="button"
@@ -199,7 +232,7 @@ export default function AdminAccessPage() {
               </button>
             </div>
 
-            <form onSubmit={handleInvite} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-end">
+            <form onSubmit={handleInvite} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-md items-end">
               <div className="flex flex-col gap-gutter-xs">
                 <label htmlFor="new-name" className="font-label text-label-sm text-light-on-surface">
                   ชื่อ-นามสกุล
@@ -210,14 +243,14 @@ export default function AdminAccessPage() {
                   required
                   value={inviteForm.name}
                   onChange={(e) => setInviteForm({ ...inviteForm, name: e.target.value })}
-                  placeholder="เช่น พญ. วรัญญา สุขใจ"
+                  placeholder="เช่น คุณสมหญิง ใจดี"
                   className="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-sm text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                 />
               </div>
 
-              <div className="flex flex-col gap-gutter-xs lg:col-span-2">
+              <div className="flex flex-col gap-gutter-xs">
                 <label htmlFor="new-email" className="font-label text-label-sm text-light-on-surface">
-                  อีเมลโรงพยาบาล (สำหรับรับ OTP)
+                  อีเมลเข้าสู่ระบบ
                 </label>
                 <input
                   id="new-email"
@@ -225,8 +258,24 @@ export default function AdminAccessPage() {
                   required
                   value={inviteForm.email}
                   onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })}
-                  placeholder="name@eye-hospital.go.th"
+                  placeholder="name@hospital.go.th"
                   className="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded font-mono text-mono-sm text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                />
+              </div>
+
+              <div className="flex flex-col gap-gutter-xs">
+                <label htmlFor="new-password" className="font-label text-label-sm text-light-on-surface">
+                  รหัสผ่านเริ่มต้น (อย่างน้อย 6 ตัว)
+                </label>
+                <input
+                  id="new-password"
+                  type="password"
+                  required
+                  minLength={6}
+                  value={inviteForm.password}
+                  onChange={(e) => setInviteForm({ ...inviteForm, password: e.target.value })}
+                  placeholder="ตั้งรหัสผ่าน"
+                  className="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-sm text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                 />
               </div>
 
@@ -240,11 +289,25 @@ export default function AdminAccessPage() {
                   onChange={(e) => setInviteForm({ ...inviteForm, role: e.target.value })}
                   className="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-sm text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                 >
-                  <option value="staff">เจ้าหน้าที่คลัง OR</option>
+                  <option value="staff">เจ้าหน้าที่คลัง / จัดซื้อ</option>
                   <option value="nurse">พยาบาลห้องผ่าตัด</option>
                   <option value="surgeon">ศัลยแพทย์จักษุ (ดูสต็อก/จอง)</option>
                   <option value="admin">Admin คลัง IOL</option>
                 </select>
+              </div>
+
+              <div className="flex flex-col gap-gutter-xs">
+                <label htmlFor="new-scope" className="font-label text-label-sm text-light-on-surface">
+                  แผนก / ขอบเขต
+                </label>
+                <input
+                  id="new-scope"
+                  type="text"
+                  value={inviteForm.scope}
+                  onChange={(e) => setInviteForm({ ...inviteForm, scope: e.target.value })}
+                  placeholder="เช่น แผนกจัดซื้อ, คลัง OR"
+                  className="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-sm text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                />
               </div>
 
               <button
@@ -252,9 +315,53 @@ export default function AdminAccessPage() {
                 className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded border border-light-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
               >
                 <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
-                  send
+                  person_add
                 </span>
-                <span>บันทึกและส่งสิทธิ์</span>
+                <span>สร้างบัญชี</span>
+              </button>
+            </form>
+          </section>
+        )}
+
+        {/* Reset Password Panel */}
+        {resetTarget && (
+          <section className="bg-light-surface-container-lowest border border-light-primary rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div className="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 className="font-headline text-headline-md text-light-on-surface">
+                รีเซ็ตรหัสผ่าน: {resetTarget.name} ({resetTarget.email})
+              </h2>
+              <button
+                type="button"
+                onClick={() => {
+                  setResetTarget(null);
+                  setNewPassword("");
+                }}
+                className="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface"
+              >
+                ยกเลิก
+              </button>
+            </div>
+            <form onSubmit={handleResetPassword} className="flex flex-col sm:flex-row gap-gutter-md items-end">
+              <div className="flex-1 flex flex-col gap-gutter-xs w-full">
+                <label htmlFor="reset-password" className="font-label text-label-sm text-light-on-surface">
+                  รหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร)
+                </label>
+                <input
+                  id="reset-password"
+                  type="password"
+                  required
+                  minLength={6}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="กรอกรหัสผ่านใหม่"
+                  className="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-sm text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded border border-light-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0"
+              >
+                บันทึกรหัสผ่านใหม่
               </button>
             </form>
           </section>
@@ -287,7 +394,7 @@ export default function AdminAccessPage() {
                   : "border-transparent text-light-on-surface-variant hover:text-light-on-surface"
               }`}
             >
-              ประวัติการยืนยัน Email Auth ({logs.length})
+              ประวัติการเข้าสู่ระบบ ({logs.length})
             </button>
           </div>
 
@@ -297,7 +404,7 @@ export default function AdminAccessPage() {
                 {[
                   { key: "all", label: `ทั้งหมด (${users.length})` },
                   { key: "admin", label: "Admin" },
-                  { key: "staff", label: "เจ้าหน้าที่คลัง OR" },
+                  { key: "staff", label: "เจ้าหน้าที่คลัง / จัดซื้อ" },
                   { key: "clinical", label: "พยาบาล / ศัลยแพทย์" },
                   { key: "suspended", label: "ระงับสิทธิ์" },
                 ].map((chip) => (
@@ -321,13 +428,13 @@ export default function AdminAccessPage() {
                   <thead>
                     <tr className="bg-light-surface-container-low border-b border-light-outline-variant">
                       <th className="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant">
-                        บุคลากร / อีเมล (Email Auth)
+                        บุคลากร / อีเมล
                       </th>
                       <th className="px-gutter-md py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
                         บทบาทหน้าที่
                       </th>
                       <th className="px-gutter-md py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
-                        ขอบเขตคลัง / OR
+                        แผนก / ขอบเขต
                       </th>
                       <th className="px-gutter-md py-gutter-md font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
                         เข้าสู่ระบบล่าสุด
@@ -361,7 +468,7 @@ export default function AdminAccessPage() {
                               onChange={(e) => handleRoleChange(u, e.target.value)}
                               className="px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                             >
-                              <option value="staff">เจ้าหน้าที่คลัง OR</option>
+                              <option value="staff">เจ้าหน้าที่คลัง / จัดซื้อ</option>
                               <option value="nurse">พยาบาลห้องผ่าตัด</option>
                               <option value="surgeon">ศัลยแพทย์จักษุ (ดูสต็อก/จอง)</option>
                               <option value="admin">Admin คลัง IOL</option>
@@ -382,7 +489,7 @@ export default function AdminAccessPage() {
                           )}
                           {u.status === "pending" && (
                             <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">
-                              รอยืนยัน OTP
+                              รอเข้าใช้งานครั้งแรก
                             </span>
                           )}
                           {u.status === "suspended" && (
@@ -392,29 +499,29 @@ export default function AdminAccessPage() {
                           )}
                         </td>
                         <td className="px-gutter-lg py-gutter-md text-right whitespace-nowrap">
-                          {u.role === "admin" ? (
-                            <span className="font-label text-label-sm text-light-on-surface-variant">
-                              ผู้ดูแลหลัก
-                            </span>
-                          ) : u.status === "pending" ? (
+                          <div className="inline-flex items-center gap-gutter-md">
                             <button
                               type="button"
-                              onClick={() => showToast(`ส่งอีเมลเชิญยืนยัน OTP ซ้ำไปที่ ${u.email} แล้ว`)}
+                              onClick={() => {
+                                setResetTarget(u);
+                                setNewPassword("");
+                              }}
                               className="font-label text-label-sm text-light-primary hover:underline"
                             >
-                              ส่งลิงก์เชิญซ้ำ
+                              รีเซ็ตรหัสผ่าน
                             </button>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => handleToggleStatus(u)}
-                              className={`font-label text-label-sm hover:underline ${
-                                u.status === "suspended" ? "text-light-primary" : "text-light-error"
-                              }`}
-                            >
-                              {u.status === "suspended" ? "เปิดสิทธิ์" : "ระงับสิทธิ์"}
-                            </button>
-                          )}
+                            {u.role !== "admin" && (
+                              <button
+                                type="button"
+                                onClick={() => handleToggleStatus(u)}
+                                className={`font-label text-label-sm hover:underline ${
+                                  u.status === "suspended" ? "text-light-primary" : "text-light-error"
+                                }`}
+                              >
+                                {u.status === "suspended" ? "เปิดสิทธิ์" : "ระงับสิทธิ์"}
+                              </button>
+                            )}
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -453,12 +560,14 @@ export default function AdminAccessPage() {
                       <td className="px-gutter-md py-gutter-md whitespace-nowrap">
                         {log.result === "success" ? (
                           <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
-                            ยืนยัน OTP สำเร็จ
+                            เข้าสู่ระบบสำเร็จ
                           </span>
                         ) : (
                           <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm">
                             {log.result === "blocked_suspended"
                               ? "ปฏิเสธ (บัญชีถูกระงับ)"
+                              : log.result === "blocked_password"
+                              ? "ปฏิเสธ (รหัสผ่านผิด)"
                               : "ปฏิเสธ (นอก Whitelist)"}
                           </span>
                         )}

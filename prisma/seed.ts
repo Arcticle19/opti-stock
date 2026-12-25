@@ -1,8 +1,12 @@
 import { PrismaClient } from "@prisma/client";
+import { hashPassword } from "../src/lib/password";
 
 const prisma = new PrismaClient();
 
 async function main() {
+  const defaultPassword = process.env.SEED_DEFAULT_PASSWORD || "OptiStock@2026";
+  const defaultPasswordHash = hashPassword(defaultPassword);
+
   // Clear existing data
   await prisma.authLog.deleteMany();
   await prisma.user.deleteMany();
@@ -18,6 +22,7 @@ async function main() {
       {
         name: "ธนพล วงศ์สุวรรณ",
         email: "thanaphon.w@eye-hospital.go.th",
+        passwordHash: defaultPasswordHash,
         role: "admin",
         scope: "ทุกห้องผ่าตัด (OR 1–3)",
         status: "active",
@@ -26,6 +31,7 @@ async function main() {
       {
         name: "สุภาวดี มณีรัตน์",
         email: "suphawadee.m@eye-hospital.go.th",
+        passwordHash: defaultPasswordHash,
         role: "staff",
         scope: "OR-1, OR-2",
         status: "active",
@@ -34,6 +40,7 @@ async function main() {
       {
         name: "พญ. ศิริพร รัตนกุล",
         email: "siriporn.r@eye-hospital.go.th",
+        passwordHash: defaultPasswordHash,
         role: "surgeon",
         scope: "OR-1",
         status: "active",
@@ -42,6 +49,7 @@ async function main() {
       {
         name: "นพ. กิตติพงษ์ ชัยชนะ",
         email: "kittipong.c@eye-hospital.go.th",
+        passwordHash: defaultPasswordHash,
         role: "surgeon",
         scope: "OR-2",
         status: "pending",
@@ -50,6 +58,7 @@ async function main() {
       {
         name: "กัญญาภัทร ทองดี",
         email: "kanyaphat.t@eye-hospital.go.th",
+        passwordHash: defaultPasswordHash,
         role: "staff",
         scope: "OR-3 & Consignment",
         status: "active",
@@ -58,6 +67,7 @@ async function main() {
       {
         name: "ธีรภัทร อินทร์แก้ว",
         email: "teeraphat.i@eye-hospital.go.th",
+        passwordHash: defaultPasswordHash,
         role: "nurse",
         scope: "OR-2 (ย้ายแผนก)",
         status: "suspended",

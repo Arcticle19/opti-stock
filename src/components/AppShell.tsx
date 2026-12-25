@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -12,14 +12,30 @@ interface AppShellProps {
   alertCount?: number;
 }
 
+interface CurrentUser {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  scope: string;
+}
+
 const NAV_ITEMS = [
   { href: "/lens-dashboard", label: "ภาพรวมคลัง IOL", icon: "dashboard" },
   { href: "/lens-inventory", label: "จัดการสต็อกเลนส์ IOL", icon: "inventory_2", showBadge: true },
   { href: "/lens-movements", label: "รับเข้า / ตัดจ่ายเคส OR", icon: "swap_horiz" },
   { href: "/purchase-orders", label: "สั่งซื้อ / Consignment", icon: "receipt_long" },
   { href: "/or-schedule", label: "จองเลนส์ผ่าตัด (OR)", icon: "surgical" },
-  { href: "/admin-access", label: "จัดการสิทธิ์ (Admin)", icon: "admin_panel_settings" },
+  { href: "/admin-access", label: "จัดการสิทธิ์ (Admin)", icon: "admin_panel_settings", adminOnly: true },
 ];
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length >= 2) {
+    return `${parts[0].charAt(0)}${parts[1].charAt(0)}`.toUpperCase();
+  }
+  return name.slice(0, 2).toUpperCase() || "OS";
+}
 
 export function AppShell({
   children,
@@ -29,8 +45,19 @@ export function AppShell({
   alertCount,
 }: AppShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [badgeCount, setBadgeCount] = useState<number>(alertCount ?? 4);
+  const [badgeCount, setBadgeCount] = useState<number>(alertCount ?? 0);
+  const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.user) setCurrentUser(data.user);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (alertCount !== undefined) {
@@ -46,6 +73,16 @@ export function AppShell({
       })
       .catch(() => {});
   }, [alertCount]);
+
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    router.push("/login");
+    router.refresh();
+  };
+
+  const visibleNavItems = NAV_ITEMS.filter(
+    (item) => !item.adminOnly || currentUser?.role === "admin"
+  );
 
   const isActive = (href: string) => {
     if (href === "/lens-inventory" && pathname.startsWith("/lens-form")) return true;
@@ -78,7 +115,7 @@ export function AppShell({
 
           {/* Primary Navigation */}
           <nav aria-label="เมนูหลัก" className="p-gutter-md flex flex-col gap-gutter-xs">
-            {NAV_ITEMS.map((item) => {
+            {visibleNavItems.map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
@@ -118,27 +155,28 @@ export function AppShell({
         {/* Bottom Logout & Location Info */}
         <div className="flex flex-col">
           <div className="px-gutter-md pb-gutter-sm">
-            <Link
-              href="/login"
-              className="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-lg transition-colors duration-state-change"
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container font-label text-label-lg transition-colors duration-state-change"
             >
               <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
                 logout
               </span>
               <span>ออกจากระบบ</span>
-            </Link>
+            </button>
           </div>
           <div className="p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low">
             <div className="flex items-center gap-gutter-sm">
               <div className="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-sm shrink-0">
-                ธว
+                {currentUser ? getInitials(currentUser.name) : "OS"}
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="font-label text-label-sm text-light-on-surface truncate">
-                  ธนพล วงศ์สุวรรณ
+                  {currentUser?.name || "กำลังโหลด..."}
                 </span>
                 <span className="font-body text-body-sm text-light-on-surface-variant truncate">
-                  คลังห้องผ่าตัดจักษุ • OR 1
+                  {currentUser?.scope || "คลัง IOL"}
                 </span>
               </div>
             </div>
@@ -197,7 +235,7 @@ export function AppShell({
         {mobileOpen && (
           <div className="lg:hidden bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md">
             <nav aria-label="เมนูมือถือ" className="flex flex-col gap-gutter-xs">
-              {NAV_ITEMS.map((item) => {
+              {visibleNavItems.map((item) => {
                 const active = isActive(item.href);
                 return (
                   <Link
@@ -216,13 +254,16 @@ export function AppShell({
                   </Link>
                 );
               })}
-              <Link
-                href="/login"
-                onClick={() => setMobileOpen(false)}
-                className="px-gutter-md py-gutter-sm rounded text-light-error font-label text-label-lg"
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  handleLogout();
+                }}
+                className="text-left px-gutter-md py-gutter-sm rounded text-light-error font-label text-label-lg"
               >
                 ออกจากระบบ
-              </Link>
+              </button>
             </nav>
           </div>
         )}

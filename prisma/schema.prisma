@@ -3,19 +3,21 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
-  id          String    @id @default(cuid())
-  name        String
-  email       String    @unique
-  role        String    @default("staff") // admin | staff | nurse | surgeon
-  scope       String    @default("OR-1")
-  status      String    @default("active") // active | pending | suspended
-  lastLoginAt DateTime?
-  createdAt   DateTime  @default(now())
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String?
+  role         String    @default("staff") // admin | staff | nurse | surgeon
+  scope        String    @default("OR-1")
+  status       String    @default("active") // active | pending | suspended
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
 }
 
 model AuthLog {
@@ -24,6 +26,9 @@ model AuthLog {
   result    String   // success | blocked_whitelist | blocked_suspended
   note      String
   createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([email])
 }
 
 model LensItem {
@@ -46,6 +51,11 @@ model LensItem {
   isActive   Boolean  @default(true)
   updatedAt  DateTime @updatedAt
   createdAt  DateTime @default(now())
+
+  @@index([sku])
+  @@index([lotNo])
+  @@index([expiryDate])
+  @@index([quantity, createdAt])
 }
 
 model StockMovement {
@@ -60,6 +70,8 @@ model StockMovement {
   quantity     Int
   recordedBy   String
   createdAt    DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model PurchaseOrder {
@@ -73,6 +85,9 @@ model PurchaseOrder {
   totalAmount  Int
   status       String   @default("pending") // pending | partial | completed
   createdAt    DateTime @default(now())
+
+  @@index([status])
+  @@index([createdAt])
 }
 
 model ConsignmentSummary {
@@ -100,4 +115,7 @@ model OrCase {
   backupNote  String
   status      String   @default("pending") // pending | ready | done
   createdAt   DateTime @default(now())
+
+  @@index([status])
+  @@index([createdAt])
 }
