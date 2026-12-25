@@ -1,0 +1,2598 @@
+{
+  "version": "1.0.0",
+  "analysis": {
+    "version": 1,
+    "runId": "01e2eed0-58aa-45c5-8501-5fd324277afa",
+    "status": "complete",
+    "expectedFiles": [
+      ".env",
+      "next-env.d.ts",
+      "next.config.ts",
+      "package.json",
+      "postcss.config.mjs",
+      "prisma/schema.prisma",
+      "prisma/seed.ts",
+      "src/app/admin-access/page.tsx",
+      "src/app/api/admin/users/[id]/route.ts",
+      "src/app/api/admin/users/route.ts",
+      "src/app/api/auth/request-otp/route.ts",
+      "src/app/api/lenses/[id]/route.ts",
+      "src/app/api/lenses/route.ts",
+      "src/app/api/movements/route.ts",
+      "src/app/api/or-cases/[id]/route.ts",
+      "src/app/api/or-cases/route.ts",
+      "src/app/api/purchase-orders/route.ts",
+      "src/app/api/receive/route.ts",
+      "src/app/globals.css",
+      "src/app/layout.tsx",
+      "src/app/lens-dashboard/page.tsx",
+      "src/app/lens-form/page.tsx",
+      "src/app/lens-inventory/page.tsx",
+      "src/app/lens-movements/page.tsx",
+      "src/app/lens-receive/page.tsx",
+      "src/app/login/page.tsx",
+      "src/app/or-schedule/page.tsx",
+      "src/app/page.tsx",
+      "src/app/purchase-orders/page.tsx",
+      "src/components/AppShell.tsx",
+      "src/components/Toast.tsx",
+      "src/lib/helpers.ts",
+      "src/lib/prisma.ts",
+      "tailwind.config.ts",
+      "tsconfig.json"
+    ],
+    "completedFiles": [
+      ".env",
+      "next-env.d.ts",
+      "next.config.ts",
+      "package.json",
+      "postcss.config.mjs",
+      "prisma/schema.prisma",
+      "prisma/seed.ts",
+      "src/app/admin-access/page.tsx",
+      "src/app/api/admin/users/[id]/route.ts",
+      "src/app/api/admin/users/route.ts",
+      "src/app/api/auth/request-otp/route.ts",
+      "src/app/api/lenses/[id]/route.ts",
+      "src/app/api/lenses/route.ts",
+      "src/app/api/movements/route.ts",
+      "src/app/api/or-cases/[id]/route.ts",
+      "src/app/api/or-cases/route.ts",
+      "src/app/api/purchase-orders/route.ts",
+      "src/app/api/receive/route.ts",
+      "src/app/globals.css",
+      "src/app/layout.tsx",
+      "src/app/lens-dashboard/page.tsx",
+      "src/app/lens-form/page.tsx",
+      "src/app/lens-inventory/page.tsx",
+      "src/app/lens-movements/page.tsx",
+      "src/app/lens-receive/page.tsx",
+      "src/app/login/page.tsx",
+      "src/app/or-schedule/page.tsx",
+      "src/app/page.tsx",
+      "src/app/purchase-orders/page.tsx",
+      "src/components/AppShell.tsx",
+      "src/components/Toast.tsx",
+      "src/lib/helpers.ts",
+      "src/lib/prisma.ts",
+      "tailwind.config.ts",
+      "tsconfig.json"
+    ],
+    "failures": []
+  },
+  "project": {
+    "name": "opti-stock",
+    "languages": [
+      "css",
+      "javascript",
+      "json",
+      "prisma",
+      "typescript"
+    ],
+    "frameworks": [
+      "Next.js",
+      "React",
+      "Prisma",
+      "Tailwind CSS"
+    ],
+    "description": "No description available",
+    "analyzedAt": "2026-12-25T03:23:44.536Z",
+    "gitCommitHash": "54e70342b9806b2ad4eeae21ea843b68397ce2db"
+  },
+  "nodes": [
+    {
+      "id": "file:src/app/api/admin/users/[id]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/admin/users/[id]/route.ts",
+      "summary": "Next.js API route handler for updating an individual user's role and account status by ID.",
+      "tags": [
+        "api-handler",
+        "admin",
+        "users",
+        "prisma"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/admin/users/[id]/route.ts:PATCH",
+      "type": "function",
+      "name": "PATCH",
+      "filePath": "src/app/api/admin/users/[id]/route.ts",
+      "lineRange": [
+        4,
+        23
+      ],
+      "summary": "Updates a user's role and status in Prisma by route parameter ID and returns the updated user record.",
+      "tags": [
+        "api-handler",
+        "mutation",
+        "users"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/admin/users/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/admin/users/route.ts",
+      "summary": "Next.js API route handler for listing whitelisted users with authentication logs and creating new user accounts.",
+      "tags": [
+        "api-handler",
+        "admin",
+        "users",
+        "prisma"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/admin/users/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/admin/users/route.ts",
+      "lineRange": [
+        4,
+        15
+      ],
+      "summary": "Fetches all users ordered by creation time alongside recent authentication logs in parallel.",
+      "tags": [
+        "api-handler",
+        "query",
+        "users"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/admin/users/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/admin/users/route.ts",
+      "lineRange": [
+        17,
+        34
+      ],
+      "summary": "Creates a new pending user with normalized name, lowercase email, role, and OR scope.",
+      "tags": [
+        "api-handler",
+        "mutation",
+        "users"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/auth/request-otp/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/auth/request-otp/route.ts",
+      "summary": "Next.js API route handler that validates email whitelist and suspension status before issuing a demo OTP and recording auth logs.",
+      "tags": [
+        "api-handler",
+        "authentication",
+        "otp",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/auth/request-otp/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/auth/request-otp/route.ts",
+      "lineRange": [
+        4,
+        64
+      ],
+      "summary": "Checks user whitelist and suspension state, logs the authentication attempt, activates the user on success, and returns a demo OTP.",
+      "tags": [
+        "api-handler",
+        "authentication",
+        "otp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/lenses/[id]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/lenses/[id]/route.ts",
+      "summary": "Next.js API route handler providing GET, PATCH, and DELETE operations for individual IOL lens inventory items.",
+      "tags": [
+        "api-handler",
+        "inventory",
+        "lenses",
+        "crud"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/lenses/[id]/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/lenses/[id]/route.ts",
+      "lineRange": [
+        4,
+        19
+      ],
+      "summary": "Retrieves a single lens inventory item by ID or returns a 404 response if not found.",
+      "tags": [
+        "api-handler",
+        "query",
+        "lenses"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/lenses/[id]/route.ts:PATCH",
+      "type": "function",
+      "name": "PATCH",
+      "filePath": "src/app/api/lenses/[id]/route.ts",
+      "lineRange": [
+        21,
+        54
+      ],
+      "summary": "Partially updates optical specifications, lot metadata, stock counts, cabinet location, and pricing for a lens item.",
+      "tags": [
+        "api-handler",
+        "mutation",
+        "lenses"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/lenses/[id]/route.ts:DELETE",
+      "type": "function",
+      "name": "DELETE",
+      "filePath": "src/app/api/lenses/[id]/route.ts",
+      "lineRange": [
+        56,
+        68
+      ],
+      "summary": "Deletes a lens inventory item by ID from the database.",
+      "tags": [
+        "api-handler",
+        "mutation",
+        "lenses"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/movements/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/movements/route.ts",
+      "summary": "Next.js API route handler for querying stock movement history and recording lens issue or receive transactions.",
+      "tags": [
+        "api-handler",
+        "inventory",
+        "stock-movements",
+        "prisma"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/movements/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/movements/route.ts",
+      "lineRange": [
+        4,
+        14
+      ],
+      "summary": "Returns all stock movement records ordered from newest to oldest.",
+      "tags": [
+        "api-handler",
+        "query",
+        "stock-movements"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/movements/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/movements/route.ts",
+      "lineRange": [
+        16,
+        59
+      ],
+      "summary": "Records an issue or receive stock movement by lot number and adjusts the matching lens item's on-hand quantity.",
+      "tags": [
+        "api-handler",
+        "mutation",
+        "stock-movements"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/or-cases/[id]/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/or-cases/[id]/route.ts",
+      "summary": "Next.js API route handler for updating an operating-room surgical case status and auto-issuing stock upon completion.",
+      "tags": [
+        "api-handler",
+        "or-cases",
+        "surgery",
+        "stock-movements"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/or-cases/[id]/route.ts:PATCH",
+      "type": "function",
+      "name": "PATCH",
+      "filePath": "src/app/api/or-cases/[id]/route.ts",
+      "lineRange": [
+        4,
+        56
+      ],
+      "summary": "Updates an OR case's status, backup note, and primary lot, and logs an issue stock movement when transitioning to done.",
+      "tags": [
+        "api-handler",
+        "mutation",
+        "or-cases"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/or-cases/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/or-cases/route.ts",
+      "summary": "Next.js API route handler for listing scheduled operating-room cases and creating new surgical lens reservations.",
+      "tags": [
+        "api-handler",
+        "or-cases",
+        "surgery",
+        "prisma"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/or-cases/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/or-cases/route.ts",
+      "lineRange": [
+        4,
+        14
+      ],
+      "summary": "Fetches all operating-room cases ordered by creation time.",
+      "tags": [
+        "api-handler",
+        "query",
+        "or-cases"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/or-cases/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/or-cases/route.ts",
+      "lineRange": [
+        16,
+        40
+      ],
+      "summary": "Creates a new pending OR case with patient, surgeon, room, and primary/backup lens specifications.",
+      "tags": [
+        "api-handler",
+        "mutation",
+        "or-cases"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/purchase-orders/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/purchase-orders/route.ts",
+      "summary": "Next.js API route handler for retrieving purchase orders with consignment summaries and creating new purchase orders.",
+      "tags": [
+        "api-handler",
+        "procurement",
+        "purchase-orders",
+        "prisma"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/purchase-orders/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/purchase-orders/route.ts",
+      "lineRange": [
+        4,
+        15
+      ],
+      "summary": "Fetches purchase orders and consignment summaries concurrently sorted by recency and pending amount.",
+      "tags": [
+        "api-handler",
+        "query",
+        "purchase-orders"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/purchase-orders/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/purchase-orders/route.ts",
+      "lineRange": [
+        17,
+        39
+      ],
+      "summary": "Generates a sequential purchase order number if omitted and creates a new pending purchase order record.",
+      "tags": [
+        "api-handler",
+        "mutation",
+        "purchase-orders"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/receive/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/receive/route.ts",
+      "summary": "Next.js API route handler for batch-receiving incoming hospital or consignment lenses into inventory and logging movements.",
+      "tags": [
+        "api-handler",
+        "inventory",
+        "receiving",
+        "stock-movements"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/receive/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/receive/route.ts",
+      "lineRange": [
+        4,
+        64
+      ],
+      "summary": "Iterates over received lens items, creates new lens inventory records, logs corresponding receive stock movements, and returns total quantity.",
+      "tags": [
+        "api-handler",
+        "mutation",
+        "receiving"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/prisma.ts",
+      "type": "file",
+      "name": "prisma.ts",
+      "filePath": "src/lib/prisma.ts",
+      "summary": "Exports a singleton PrismaClient instance cached on globalThis in non-production environments to prevent connection exhaustion during Next.js hot reloads.",
+      "tags": [
+        "singleton",
+        "database",
+        "prisma",
+        "utility"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses globalThis caching pattern standard for Prisma in Next.js development mode."
+    },
+    {
+      "id": "file:src/app/lens-dashboard/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/lens-dashboard/page.tsx",
+      "summary": "Client-side IOL inventory overview dashboard displaying urgent FEFO expiry alerts, out-of-stock diopter counts, active OR case queues, IOL type readiness bars, and recent stock movements.",
+      "tags": [
+        "page",
+        "dashboard",
+        "component",
+        "inventory",
+        "fefo"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/lens-dashboard/page.tsx:LensDashboardPage",
+      "type": "function",
+      "name": "LensDashboardPage",
+      "filePath": "src/app/lens-dashboard/page.tsx",
+      "lineRange": [
+        43,
+        517
+      ],
+      "summary": "Fetches lenses, movements, and OR cases in parallel on mount, computes FEFO expiry and out-of-stock KPIs, and renders tabbed urgent alert tables alongside IOL readiness metrics.",
+      "tags": [
+        "component",
+        "dashboard",
+        "data-fetching",
+        "ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/lens-form/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/lens-form/page.tsx",
+      "summary": "Client-side form page for creating new intraocular lens (IOL) inventory records or editing existing ones by query parameter ID, covering identity, optical specs, and lot traceability.",
+      "tags": [
+        "page",
+        "form",
+        "component",
+        "inventory",
+        "crud"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/lens-form/page.tsx:LensFormContent",
+      "type": "function",
+      "name": "LensFormContent",
+      "filePath": "src/app/lens-form/page.tsx",
+      "lineRange": [
+        8,
+        470
+      ],
+      "summary": "Reads URL search parameters to toggle add or edit mode, loads an existing lens record when editing, manages form state across three clinical/inventory sections, and submits POST or PATCH requests to the lenses API.",
+      "tags": [
+        "component",
+        "form",
+        "state-management",
+        "crud"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/lens-form/page.tsx:LensFormPage",
+      "type": "function",
+      "name": "LensFormPage",
+      "filePath": "src/app/lens-form/page.tsx",
+      "lineRange": [
+        472,
+        480
+      ],
+      "summary": "Top-level page wrapper that renders LensFormContent inside AppShell with a React Suspense boundary for search parameter hydration.",
+      "tags": [
+        "component",
+        "page",
+        "wrapper",
+        "suspense"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/lens-movements/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/lens-movements/page.tsx",
+      "summary": "Client-side stock movement page supporting quick UDI/Lot barcode scan submission for OR case issues or stock receipts, plus a filterable and searchable movement history ledger.",
+      "tags": [
+        "page",
+        "component",
+        "movements",
+        "inventory",
+        "barcode-scan"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/lens-movements/page.tsx:LensMovementsPage",
+      "type": "function",
+      "name": "LensMovementsPage",
+      "filePath": "src/app/lens-movements/page.tsx",
+      "lineRange": [
+        22,
+        322
+      ],
+      "summary": "Loads movement history from /api/movements, handles issue/receive form submissions with toast feedback, and filters movement rows by transaction type and search query.",
+      "tags": [
+        "component",
+        "movements",
+        "data-fetching",
+        "filtering"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/lens-receive/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/lens-receive/page.tsx",
+      "summary": "Client-side multi-row goods receiving page for checking in IOL shipments against purchase orders or consignment agreements with lot numbers, sterile expiry dates, and OR cabinet assignments.",
+      "tags": [
+        "page",
+        "component",
+        "receiving",
+        "inventory",
+        "form"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/lens-receive/page.tsx:LensReceivePage",
+      "type": "function",
+      "name": "LensReceivePage",
+      "filePath": "src/app/lens-receive/page.tsx",
+      "lineRange": [
+        18,
+        415
+      ],
+      "summary": "Manages receiving metadata and dynamic editable lens rows, calculates total received quantity, and posts the batch receipt payload to /api/receive with toast confirmation.",
+      "tags": [
+        "component",
+        "form",
+        "receiving",
+        "state-management"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/login/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/login/page.tsx",
+      "summary": "Two-step hospital staff authentication page using email-based 6-digit OTP verification and redirecting authenticated users to the IOL dashboard.",
+      "tags": [
+        "page",
+        "component",
+        "authentication",
+        "otp",
+        "login"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/login/page.tsx:LoginPage",
+      "type": "function",
+      "name": "LoginPage",
+      "filePath": "src/app/login/page.tsx",
+      "lineRange": [
+        8,
+        251
+      ],
+      "summary": "Handles staff email submission to /api/auth/request-otp, manages focus and keyboard navigation across six OTP digit inputs, and navigates to /lens-dashboard on verification.",
+      "tags": [
+        "component",
+        "authentication",
+        "otp",
+        "form"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/or-schedule/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/or-schedule/page.tsx",
+      "summary": "Operating room surgery schedule page for reserving primary and backup IOLs per cataract case, filtering by OR room and preparation status, and advancing cases through preparation and post-op issue.",
+      "tags": [
+        "page",
+        "component",
+        "or-schedule",
+        "surgery",
+        "inventory"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/or-schedule/page.tsx:OrSchedulePage",
+      "type": "function",
+      "name": "OrSchedulePage",
+      "filePath": "src/app/or-schedule/page.tsx",
+      "lineRange": [
+        23,
+        312
+      ],
+      "summary": "Fetches OR surgical cases, supports room/status/text filtering, creates new case reservations via POST /api/or-cases, and advances case status via PATCH /api/or-cases/[id].",
+      "tags": [
+        "component",
+        "or-schedule",
+        "data-fetching",
+        "workflow"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/purchase-orders/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/purchase-orders/page.tsx",
+      "summary": "Procurement and consignment management page displaying KPI summaries, a searchable hospital purchase order table, and a monthly consignment billing summary tab.",
+      "tags": [
+        "page",
+        "component",
+        "purchase-orders",
+        "consignment",
+        "procurement"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/purchase-orders/page.tsx:PurchaseOrdersPage",
+      "type": "function",
+      "name": "PurchaseOrdersPage",
+      "filePath": "src/app/purchase-orders/page.tsx",
+      "lineRange": [
+        29,
+        333
+      ],
+      "summary": "Loads purchase orders and consignment records from /api/purchase-orders, computes pending PO and consignment billing totals, creates new POs, and switches between PO and consignment tabs.",
+      "tags": [
+        "component",
+        "procurement",
+        "data-fetching",
+        "consignment"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/components/AppShell.tsx",
+      "type": "file",
+      "name": "AppShell.tsx",
+      "filePath": "src/components/AppShell.tsx",
+      "summary": "Shared application layout shell providing the desktop navigation rail, responsive mobile drawer, top search bar, quick receive CTA, and live inventory alert badge.",
+      "tags": [
+        "component",
+        "layout",
+        "navigation",
+        "shared-ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/AppShell.tsx:AppShell",
+      "type": "function",
+      "name": "AppShell",
+      "filePath": "src/components/AppShell.tsx",
+      "lineRange": [
+        24,
+        235
+      ],
+      "summary": "Renders the persistent OptiStock sidebar and utility header around page content, highlights active routes using usePathname, and fetches alert counts from /api/lenses when not supplied via props.",
+      "tags": [
+        "component",
+        "layout",
+        "navigation",
+        "header"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/Toast.tsx",
+      "type": "file",
+      "name": "Toast.tsx",
+      "filePath": "src/components/Toast.tsx",
+      "summary": "Reusable fixed-position status toast notification component with a success icon and optional dismiss button.",
+      "tags": [
+        "component",
+        "notification",
+        "shared-ui",
+        "toast"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Toast.tsx:Toast",
+      "type": "function",
+      "name": "Toast",
+      "filePath": "src/components/Toast.tsx",
+      "lineRange": [
+        5,
+        28
+      ],
+      "summary": "Displays a bottom-right status notification banner when a non-null message is provided and invokes onClose when dismissed.",
+      "tags": [
+        "component",
+        "notification",
+        "toast",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/admin-access/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/admin-access/page.tsx",
+      "summary": "Client-side Admin Access management page for managing hospital staff Email OTP whitelist users, role assignments, account status toggles, and authentication audit logs.",
+      "tags": [
+        "component",
+        "admin",
+        "access-control",
+        "email-otp",
+        "audit-log"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/admin-access/page.tsx:AdminAccessPage",
+      "type": "function",
+      "name": "AdminAccessPage",
+      "filePath": "src/app/admin-access/page.tsx",
+      "lineRange": [
+        26,
+        480
+      ],
+      "summary": "Renders the tabbed admin access dashboard with KPI counters, user invite form, role and status filtering, inline role/status updates via /api/admin/users, and authentication log table.",
+      "tags": [
+        "component",
+        "admin",
+        "user-management",
+        "page",
+        "client-component"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/api/lenses/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/lenses/route.ts",
+      "summary": "Next.js App Router API route handler for listing intraocular lens (IOL) inventory with computed stock/expiry summaries and creating new lens records in Prisma.",
+      "tags": [
+        "api-handler",
+        "inventory",
+        "prisma",
+        "rest-api",
+        "iol"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/lenses/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/lenses/route.ts",
+      "lineRange": [
+        5,
+        31
+      ],
+      "summary": "Fetches all lens items ordered by quantity and creation date, computes out-of-stock, expiring-soon (<= 45 days), and total ready counts, and returns them as JSON.",
+      "tags": [
+        "api-handler",
+        "query",
+        "inventory",
+        "summary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/lenses/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/lenses/route.ts",
+      "lineRange": [
+        33,
+        61
+      ],
+      "summary": "Parses a JSON request body, normalizes lens attributes with sensible hospital defaults, creates a new lensItem record via Prisma, and responds with HTTP 201.",
+      "tags": [
+        "api-handler",
+        "mutation",
+        "inventory",
+        "prisma"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/lens-inventory/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/lens-inventory/page.tsx",
+      "summary": "Client-side IOL inventory page displaying hospital and consignment lenses with status, stock-type, IOL-type, and text search filters plus quick links to edit or reorder.",
+      "tags": [
+        "component",
+        "inventory",
+        "iol",
+        "filtering",
+        "client-component"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/lens-inventory/page.tsx:LensInventoryPage",
+      "type": "function",
+      "name": "LensInventoryPage",
+      "filePath": "src/app/lens-inventory/page.tsx",
+      "lineRange": [
+        23,
+        284
+      ],
+      "summary": "Loads lens inventory from /api/lenses, enriches each item with computed stock/expiry status and days remaining, and renders filter controls and the IOL inventory table.",
+      "tags": [
+        "component",
+        "page",
+        "inventory",
+        "filtering",
+        "iol"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/lib/helpers.ts",
+      "type": "file",
+      "name": "helpers.ts",
+      "filePath": "src/lib/helpers.ts",
+      "summary": "Shared utility module providing lens expiry countdown calculations, stock/expiry status classification, and Thai-locale date and date-time formatting helpers.",
+      "tags": [
+        "utility",
+        "date-formatting",
+        "inventory",
+        "expiry"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses a fixed reference date (2026-12-24T00:00:00+07:00) in getDaysUntilExpiry for deterministic expiry calculations."
+    },
+    {
+      "id": "function:src/lib/helpers.ts:getDaysUntilExpiry",
+      "type": "function",
+      "name": "getDaysUntilExpiry",
+      "filePath": "src/lib/helpers.ts",
+      "lineRange": [
+        1,
+        8
+      ],
+      "summary": "Calculates the ceiling number of days remaining between a fixed reference date and a given expiry date string, returning null when the input is missing or invalid.",
+      "tags": [
+        "utility",
+        "date",
+        "expiry",
+        "calculation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/helpers.ts:getLensStatus",
+      "type": "function",
+      "name": "getLensStatus",
+      "filePath": "src/lib/helpers.ts",
+      "lineRange": [
+        10,
+        16
+      ],
+      "summary": "Classifies a lens item as 'out', 'low', or 'normal' based on zero/negative quantity, expiry within 45 days, or quantity below minimum stock.",
+      "tags": [
+        "utility",
+        "inventory",
+        "status",
+        "business-logic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/helpers.ts:formatThaiDate",
+      "type": "function",
+      "name": "formatThaiDate",
+      "filePath": "src/lib/helpers.ts",
+      "lineRange": [
+        18,
+        26
+      ],
+      "summary": "Formats an ISO string or Date object as DD/MM/YYYY, returning '-' for empty values and falling back to the raw string if unparseable.",
+      "tags": [
+        "utility",
+        "date-formatting",
+        "display"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/helpers.ts:formatThaiDateTime",
+      "type": "function",
+      "name": "formatThaiDateTime",
+      "filePath": "src/lib/helpers.ts",
+      "lineRange": [
+        28,
+        38
+      ],
+      "summary": "Formats an ISO string or Date object as DD/MM/YYYY HH:mm, returning a Thai 'never logged in' label when the value is null or undefined.",
+      "tags": [
+        "utility",
+        "date-formatting",
+        "display",
+        "auth"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.env",
+      "type": "config",
+      "name": ".env",
+      "filePath": ".env",
+      "summary": "Defines runtime environment variables, specifically DATABASE_URL, to configure database connectivity for the Prisma client and schema.",
+      "tags": [
+        "configuration",
+        "environment",
+        "database",
+        "prisma"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Project manifest for opti-stock declaring Next.js 15, React 19, Prisma, and Tailwind CSS dependencies along with development, build, lint, and Prisma database scripts.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "dependencies",
+        "nextjs",
+        "prisma"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tsconfig.json",
+      "summary": "TypeScript compiler configuration enabling strict mode, bundler module resolution, the Next.js plugin, and the @/* path alias pointing to ./src/*.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "build-system",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:next-env.d.ts",
+      "type": "file",
+      "name": "next-env.d.ts",
+      "filePath": "next-env.d.ts",
+      "summary": "Auto-generated Next.js TypeScript ambient type declarations referencing Next.js core and image types.",
+      "tags": [
+        "type-definition",
+        "nextjs",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:next.config.ts",
+      "type": "file",
+      "name": "next.config.ts",
+      "filePath": "next.config.ts",
+      "summary": "Next.js framework configuration enabling React Strict Mode for the OptiStock application.",
+      "tags": [
+        "config",
+        "nextjs",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:postcss.config.mjs",
+      "type": "file",
+      "name": "postcss.config.mjs",
+      "filePath": "postcss.config.mjs",
+      "summary": "PostCSS configuration registering the Tailwind CSS and Autoprefixer plugins for stylesheet processing.",
+      "tags": [
+        "config",
+        "postcss",
+        "css",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "schema:prisma/schema.prisma",
+      "type": "schema",
+      "name": "schema.prisma",
+      "filePath": "prisma/schema.prisma",
+      "summary": "Prisma SQLite schema defining the seven core OptiStock database models: User, AuthLog, LensItem, StockMovement, PurchaseOrder, ConsignmentSummary, and OrCase.",
+      "tags": [
+        "database",
+        "schema-definition",
+        "prisma",
+        "data-model"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses SQLite datasource with CUID primary keys and string-encoded status fields across seven operational tables."
+    },
+    {
+      "id": "file:prisma/seed.ts",
+      "type": "file",
+      "name": "seed.ts",
+      "filePath": "prisma/seed.ts",
+      "summary": "Database seeding script that clears existing records and populates realistic Thai hospital IOL inventory, users, auth logs, stock movements, purchase orders, consignment summaries, and OR cases.",
+      "tags": [
+        "database",
+        "seed",
+        "utility",
+        "prisma"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:prisma/seed.ts:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "prisma/seed.ts",
+      "lineRange": [
+        5,
+        486
+      ],
+      "summary": "Clears all seven Prisma tables and bulk-inserts initial seed records for users, authentication logs, intraocular lens items, stock movements, purchase orders, consignment summaries, and operating room cases.",
+      "tags": [
+        "database",
+        "seed",
+        "prisma",
+        "entry-point"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/globals.css",
+      "type": "file",
+      "name": "globals.css",
+      "filePath": "src/app/globals.css",
+      "summary": "Global stylesheet importing Tailwind CSS base, components, and utilities layers along with Material Symbols icon alignment and hidden-attribute display rules.",
+      "tags": [
+        "styling",
+        "css",
+        "tailwind",
+        "global"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/layout.tsx",
+      "type": "file",
+      "name": "layout.tsx",
+      "filePath": "src/app/layout.tsx",
+      "summary": "Next.js App Router root layout configuring Thai HTML metadata, IBM Plex Sans Thai and Material Symbols Google Fonts, and global stylesheet loading.",
+      "tags": [
+        "entry-point",
+        "component",
+        "layout",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/layout.tsx:RootLayout",
+      "type": "function",
+      "name": "RootLayout",
+      "filePath": "src/app/layout.tsx",
+      "lineRange": [
+        9,
+        35
+      ],
+      "summary": "Root React layout component wrapping all pages in a Thai-locale HTML document with configured fonts and light surface body styling.",
+      "tags": [
+        "component",
+        "layout",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/page.tsx",
+      "summary": "Root landing route that immediately redirects visitors to the lens inventory dashboard at /lens-dashboard.",
+      "tags": [
+        "entry-point",
+        "component",
+        "routing",
+        "nextjs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/page.tsx:HomePage",
+      "type": "function",
+      "name": "HomePage",
+      "filePath": "src/app/page.tsx",
+      "lineRange": [
+        3,
+        5
+      ],
+      "summary": "Default Next.js page component that server-side redirects the root URL to /lens-dashboard.",
+      "tags": [
+        "entry-point",
+        "component",
+        "routing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tailwind.config.ts",
+      "type": "file",
+      "name": "tailwind.config.ts",
+      "filePath": "tailwind.config.ts",
+      "summary": "Tailwind CSS design-system configuration defining class-based dark mode, light and dark color palettes, IBM Plex typography scales, spacing gutters, transitions, and the forms plugin.",
+      "tags": [
+        "config",
+        "tailwind",
+        "design-system",
+        "styling"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/api/admin/users/[id]/route.ts",
+      "target": "function:src/app/api/admin/users/[id]/route.ts:PATCH",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/admin/users/route.ts",
+      "target": "function:src/app/api/admin/users/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/admin/users/route.ts",
+      "target": "function:src/app/api/admin/users/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/auth/request-otp/route.ts",
+      "target": "function:src/app/api/auth/request-otp/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/lenses/[id]/route.ts",
+      "target": "function:src/app/api/lenses/[id]/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/lenses/[id]/route.ts",
+      "target": "function:src/app/api/lenses/[id]/route.ts:PATCH",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/lenses/[id]/route.ts",
+      "target": "function:src/app/api/lenses/[id]/route.ts:DELETE",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/movements/route.ts",
+      "target": "function:src/app/api/movements/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/movements/route.ts",
+      "target": "function:src/app/api/movements/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/or-cases/[id]/route.ts",
+      "target": "function:src/app/api/or-cases/[id]/route.ts:PATCH",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/or-cases/route.ts",
+      "target": "function:src/app/api/or-cases/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/or-cases/route.ts",
+      "target": "function:src/app/api/or-cases/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/purchase-orders/route.ts",
+      "target": "function:src/app/api/purchase-orders/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/purchase-orders/route.ts",
+      "target": "function:src/app/api/purchase-orders/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/receive/route.ts",
+      "target": "function:src/app/api/receive/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/admin/users/[id]/route.ts",
+      "target": "function:src/app/api/admin/users/[id]/route.ts:PATCH",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/admin/users/route.ts",
+      "target": "function:src/app/api/admin/users/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/admin/users/route.ts",
+      "target": "function:src/app/api/admin/users/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/auth/request-otp/route.ts",
+      "target": "function:src/app/api/auth/request-otp/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/lenses/[id]/route.ts",
+      "target": "function:src/app/api/lenses/[id]/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/lenses/[id]/route.ts",
+      "target": "function:src/app/api/lenses/[id]/route.ts:PATCH",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/lenses/[id]/route.ts",
+      "target": "function:src/app/api/lenses/[id]/route.ts:DELETE",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/movements/route.ts",
+      "target": "function:src/app/api/movements/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/movements/route.ts",
+      "target": "function:src/app/api/movements/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/or-cases/[id]/route.ts",
+      "target": "function:src/app/api/or-cases/[id]/route.ts:PATCH",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/or-cases/route.ts",
+      "target": "function:src/app/api/or-cases/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/or-cases/route.ts",
+      "target": "function:src/app/api/or-cases/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/purchase-orders/route.ts",
+      "target": "function:src/app/api/purchase-orders/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/purchase-orders/route.ts",
+      "target": "function:src/app/api/purchase-orders/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/receive/route.ts",
+      "target": "function:src/app/api/receive/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/lens-dashboard/page.tsx",
+      "target": "function:src/app/lens-dashboard/page.tsx:LensDashboardPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/lens-form/page.tsx",
+      "target": "function:src/app/lens-form/page.tsx:LensFormPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/lens-movements/page.tsx",
+      "target": "function:src/app/lens-movements/page.tsx:LensMovementsPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/lens-receive/page.tsx",
+      "target": "function:src/app/lens-receive/page.tsx:LensReceivePage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/login/page.tsx",
+      "target": "function:src/app/login/page.tsx:LoginPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/or-schedule/page.tsx",
+      "target": "function:src/app/or-schedule/page.tsx:OrSchedulePage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/purchase-orders/page.tsx",
+      "target": "function:src/app/purchase-orders/page.tsx:PurchaseOrdersPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/AppShell.tsx",
+      "target": "function:src/components/AppShell.tsx:AppShell",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Toast.tsx",
+      "target": "function:src/components/Toast.tsx:Toast",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/lens-form/page.tsx:LensFormPage",
+      "target": "function:src/app/lens-form/page.tsx:LensFormContent",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-dashboard/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-form/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-movements/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-movements/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-receive/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-receive/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/login/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/or-schedule/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/or-schedule/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/purchase-orders/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/purchase-orders/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:src/app/lens-dashboard/page.tsx:LensDashboardPage",
+      "target": "function:src/lib/helpers.ts:getDaysUntilExpiry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/lens-dashboard/page.tsx:LensDashboardPage",
+      "target": "function:src/lib/helpers.ts:formatThaiDate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/lens-movements/page.tsx:LensMovementsPage",
+      "target": "function:src/lib/helpers.ts:formatThaiDateTime",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/lens-dashboard/page.tsx",
+      "target": "file:src/app/api/lenses/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-dashboard/page.tsx",
+      "target": "file:src/app/api/movements/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-dashboard/page.tsx",
+      "target": "file:src/app/api/or-cases/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-form/page.tsx",
+      "target": "file:src/app/api/lenses/[id]/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-form/page.tsx",
+      "target": "file:src/app/api/lenses/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-movements/page.tsx",
+      "target": "file:src/app/api/movements/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-receive/page.tsx",
+      "target": "file:src/app/api/receive/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/login/page.tsx",
+      "target": "file:src/app/api/auth/request-otp/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/or-schedule/page.tsx",
+      "target": "file:src/app/api/or-cases/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/or-schedule/page.tsx",
+      "target": "file:src/app/api/or-cases/[id]/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/purchase-orders/page.tsx",
+      "target": "file:src/app/api/purchase-orders/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/components/AppShell.tsx",
+      "target": "file:src/app/api/lenses/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-dashboard/page.tsx",
+      "target": "function:src/app/lens-dashboard/page.tsx:LensDashboardPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/lens-form/page.tsx",
+      "target": "function:src/app/lens-form/page.tsx:LensFormContent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/lens-form/page.tsx",
+      "target": "function:src/app/lens-form/page.tsx:LensFormPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/lens-movements/page.tsx",
+      "target": "function:src/app/lens-movements/page.tsx:LensMovementsPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/lens-receive/page.tsx",
+      "target": "function:src/app/lens-receive/page.tsx:LensReceivePage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/login/page.tsx",
+      "target": "function:src/app/login/page.tsx:LoginPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/or-schedule/page.tsx",
+      "target": "function:src/app/or-schedule/page.tsx:OrSchedulePage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/purchase-orders/page.tsx",
+      "target": "function:src/app/purchase-orders/page.tsx:PurchaseOrdersPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/AppShell.tsx",
+      "target": "function:src/components/AppShell.tsx:AppShell",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Toast.tsx",
+      "target": "function:src/components/Toast.tsx:Toast",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/admin-access/page.tsx",
+      "target": "function:src/app/admin-access/page.tsx:AdminAccessPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/lenses/route.ts",
+      "target": "function:src/app/api/lenses/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/lenses/route.ts",
+      "target": "function:src/app/api/lenses/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/lens-inventory/page.tsx",
+      "target": "function:src/app/lens-inventory/page.tsx:LensInventoryPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/helpers.ts",
+      "target": "function:src/lib/helpers.ts:getDaysUntilExpiry",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/helpers.ts",
+      "target": "function:src/lib/helpers.ts:getLensStatus",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/helpers.ts",
+      "target": "function:src/lib/helpers.ts:formatThaiDate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/helpers.ts",
+      "target": "function:src/lib/helpers.ts:formatThaiDateTime",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/admin-access/page.tsx:AdminAccessPage",
+      "target": "function:src/lib/helpers.ts:formatThaiDateTime",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/lenses/route.ts:GET",
+      "target": "function:src/lib/helpers.ts:getDaysUntilExpiry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/lens-inventory/page.tsx:LensInventoryPage",
+      "target": "function:src/lib/helpers.ts:getLensStatus",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/lens-inventory/page.tsx:LensInventoryPage",
+      "target": "function:src/lib/helpers.ts:getDaysUntilExpiry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/lens-inventory/page.tsx:LensInventoryPage",
+      "target": "function:src/lib/helpers.ts:formatThaiDate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/helpers.ts:getLensStatus",
+      "target": "function:src/lib/helpers.ts:getDaysUntilExpiry",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/admin-access/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/admin-access/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/admin-access/page.tsx",
+      "target": "file:src/app/api/admin/users/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/admin-access/page.tsx",
+      "target": "file:src/app/api/admin/users/[id]/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-inventory/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/lens-inventory/page.tsx",
+      "target": "file:src/app/api/lenses/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/admin-access/page.tsx",
+      "target": "function:src/app/admin-access/page.tsx:AdminAccessPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/lenses/route.ts",
+      "target": "function:src/app/api/lenses/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/lenses/route.ts",
+      "target": "function:src/app/api/lenses/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/lens-inventory/page.tsx",
+      "target": "function:src/app/lens-inventory/page.tsx:LensInventoryPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/helpers.ts",
+      "target": "function:src/lib/helpers.ts:getDaysUntilExpiry",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/helpers.ts",
+      "target": "function:src/lib/helpers.ts:getLensStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/helpers.ts",
+      "target": "function:src/lib/helpers.ts:formatThaiDate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/helpers.ts",
+      "target": "function:src/lib/helpers.ts:formatThaiDateTime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "config:.env",
+      "target": "schema:prisma/schema.prisma",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.env",
+      "target": "file:src/lib/prisma.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:next.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:src/app/layout.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:prisma/seed.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "schema:prisma/schema.prisma",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:next-env.d.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:src/app/layout.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:src/app/page.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "file:prisma/seed.ts",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "schema:prisma/schema.prisma",
+      "target": "file:src/lib/prisma.ts",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:next.config.ts",
+      "target": "file:src/app/layout.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tailwind.config.ts",
+      "target": "file:src/app/globals.css",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tailwind.config.ts",
+      "target": "file:src/app/layout.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:postcss.config.mjs",
+      "target": "file:src/app/globals.css",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:postcss.config.mjs",
+      "target": "file:tailwind.config.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "file:src/app/globals.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "file:src/app/lens-dashboard/page.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:prisma/seed.ts",
+      "target": "function:prisma/seed.ts:main",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "function:src/app/layout.tsx:RootLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "function:src/app/page.tsx:HomePage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:prisma/seed.ts",
+      "target": "function:prisma/seed.ts:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "function:src/app/layout.tsx:RootLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/page.tsx",
+      "target": "function:src/app/page.tsx:HomePage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/admin-access/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/admin-access/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/admin-access/page.tsx",
+      "target": "file:src/lib/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/admin/users/[id]/route.ts",
+      "target": "file:src/lib/prisma.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/admin/users/route.ts",
+      "target": "file:src/lib/prisma.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/auth/request-otp/route.ts",
+      "target": "file:src/lib/prisma.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/lenses/[id]/route.ts",
+      "target": "file:src/lib/prisma.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/lenses/route.ts",
+      "target": "file:src/lib/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/lenses/route.ts",
+      "target": "file:src/lib/prisma.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/movements/route.ts",
+      "target": "file:src/lib/prisma.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/or-cases/[id]/route.ts",
+      "target": "file:src/lib/prisma.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/or-cases/route.ts",
+      "target": "file:src/lib/prisma.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/purchase-orders/route.ts",
+      "target": "file:src/lib/prisma.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/receive/route.ts",
+      "target": "file:src/lib/prisma.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/layout.tsx",
+      "target": "file:src/app/globals.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/lens-dashboard/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/lens-dashboard/page.tsx",
+      "target": "file:src/lib/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/lens-form/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/lens-inventory/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/lens-inventory/page.tsx",
+      "target": "file:src/lib/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/lens-movements/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/lens-movements/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/lens-movements/page.tsx",
+      "target": "file:src/lib/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/lens-receive/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/lens-receive/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/login/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/or-schedule/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/or-schedule/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/purchase-orders/page.tsx",
+      "target": "file:src/components/AppShell.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/purchase-orders/page.tsx",
+      "target": "file:src/components/Toast.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:pages",
+      "name": "Pages & UI",
+      "description": "Next.js App Router pages and root layout delivering hospital IOL inventory dashboards, receiving, barcode movements, OR surgery scheduling, procurement, and admin OTP access interfaces.",
+      "nodeIds": [
+        "file:src/app/layout.tsx",
+        "file:src/app/page.tsx",
+        "file:src/app/login/page.tsx",
+        "file:src/app/lens-dashboard/page.tsx",
+        "file:src/app/lens-inventory/page.tsx",
+        "file:src/app/lens-form/page.tsx",
+        "file:src/app/lens-receive/page.tsx",
+        "file:src/app/lens-movements/page.tsx",
+        "file:src/app/or-schedule/page.tsx",
+        "file:src/app/purchase-orders/page.tsx",
+        "file:src/app/admin-access/page.tsx"
+      ],
+      "containerLabels": [
+        {
+          "name": "App entry & layout",
+          "nodeIds": [
+            "file:src/app/layout.tsx",
+            "file:src/app/page.tsx"
+          ]
+        },
+        {
+          "name": "IOL inventory management",
+          "nodeIds": [
+            "file:src/app/lens-dashboard/page.tsx",
+            "file:src/app/lens-inventory/page.tsx",
+            "file:src/app/lens-form/page.tsx"
+          ]
+        },
+        {
+          "name": "Receiving & procurement",
+          "nodeIds": [
+            "file:src/app/lens-receive/page.tsx",
+            "file:src/app/purchase-orders/page.tsx"
+          ]
+        },
+        {
+          "name": "OR surgery & movements",
+          "nodeIds": [
+            "file:src/app/or-schedule/page.tsx",
+            "file:src/app/lens-movements/page.tsx"
+          ]
+        },
+        {
+          "name": "Staff auth & access",
+          "nodeIds": [
+            "file:src/app/login/page.tsx",
+            "file:src/app/admin-access/page.tsx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:components",
+      "name": "Shared Components",
+      "description": "Reusable UI shell and feedback components providing the hospital navigation rail, live inventory alert badge, and toast notifications shared across App Router pages.",
+      "nodeIds": [
+        "file:src/components/AppShell.tsx",
+        "file:src/components/Toast.tsx"
+      ],
+      "containerLabels": []
+    },
+    {
+      "id": "layer:api",
+      "name": "API Routes",
+      "description": "Next.js App Router REST endpoints handling IOL inventory CRUD, batch receiving, stock movements, OR case reservations and post-op issuance, purchase orders, OTP authentication, and admin user management.",
+      "nodeIds": [
+        "file:src/app/api/admin/users/route.ts",
+        "file:src/app/api/admin/users/[id]/route.ts",
+        "file:src/app/api/auth/request-otp/route.ts",
+        "file:src/app/api/lenses/route.ts",
+        "file:src/app/api/lenses/[id]/route.ts",
+        "file:src/app/api/movements/route.ts",
+        "file:src/app/api/or-cases/route.ts",
+        "file:src/app/api/or-cases/[id]/route.ts",
+        "file:src/app/api/purchase-orders/route.ts",
+        "file:src/app/api/receive/route.ts"
+      ],
+      "containerLabels": [
+        {
+          "name": "Auth & user access",
+          "nodeIds": [
+            "file:src/app/api/auth/request-otp/route.ts",
+            "file:src/app/api/admin/users/route.ts",
+            "file:src/app/api/admin/users/[id]/route.ts"
+          ]
+        },
+        {
+          "name": "Lens inventory CRUD",
+          "nodeIds": [
+            "file:src/app/api/lenses/route.ts",
+            "file:src/app/api/lenses/[id]/route.ts"
+          ]
+        },
+        {
+          "name": "OR surgery cases",
+          "nodeIds": [
+            "file:src/app/api/or-cases/route.ts",
+            "file:src/app/api/or-cases/[id]/route.ts"
+          ]
+        },
+        {
+          "name": "Stock flow & procurement",
+          "nodeIds": [
+            "file:src/app/api/receive/route.ts",
+            "file:src/app/api/movements/route.ts",
+            "file:src/app/api/purchase-orders/route.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:lib",
+      "name": "Data Access & Utilities",
+      "description": "Core runtime library providing the singleton Prisma database client and shared FEFO expiry calculation, status classification, and Thai-locale date formatting helpers.",
+      "nodeIds": [
+        "file:src/lib/prisma.ts",
+        "file:src/lib/helpers.ts"
+      ],
+      "containerLabels": []
+    },
+    {
+      "id": "layer:database",
+      "name": "Database Schema & Seed",
+      "description": "Prisma SQLite schema defining the seven OptiStock domain models and the database seeding script populating realistic hospital IOL inventory, OR cases, and procurement data.",
+      "nodeIds": [
+        "schema:prisma/schema.prisma",
+        "file:prisma/seed.ts"
+      ],
+      "containerLabels": []
+    },
+    {
+      "id": "layer:config",
+      "name": "Configuration",
+      "description": "Root project manifest, environment variables, TypeScript compiler and Next.js ambient declarations, and Next.js, Tailwind CSS, and PostCSS build configurations.",
+      "nodeIds": [
+        "config:.env",
+        "config:package.json",
+        "config:tsconfig.json",
+        "file:next-env.d.ts",
+        "file:next.config.ts",
+        "file:postcss.config.mjs",
+        "file:tailwind.config.ts"
+      ],
+      "containerLabels": []
+    },
+    {
+      "id": "layer:styling",
+      "name": "Styling",
+      "description": "Global stylesheet loading Tailwind CSS layers, Material Symbols icon alignment, and base display rules for the OptiStock interface.",
+      "nodeIds": [
+        "file:src/app/globals.css"
+      ],
+      "containerLabels": []
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Project Overview & Entry Point",
+      "description": "OptiStock is a hospital operating-room and intraocular lens (IOL) inventory management application built with Next.js 15, React 19, Prisma, and Tailwind CSS, as declared in package.json. The App Router root layout sets up Thai HTML metadata, IBM Plex Sans Thai and Material Symbols fonts, and global styles for every route. Visiting the root landing page immediately redirects staff to /lens-dashboard so clinical users enter the live inventory overview directly.",
+      "nodeIds": [
+        "config:package.json",
+        "file:src/app/layout.tsx",
+        "file:src/app/page.tsx"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Database Schema & Seeding",
+      "description": "Building on the project setup from Step 1, the Prisma SQLite schema defines the seven core OptiStock domain models: User, AuthLog, LensItem, StockMovement, PurchaseOrder, ConsignmentSummary, and OrCase. Runtime database connectivity is configured via DATABASE_URL in .env, while prisma/seed.ts resets and populates realistic Thai hospital IOL stock, OR cases, and procurement records for development and demos. Understanding these models first establishes the shared data vocabulary used across every API route and page.",
+      "nodeIds": [
+        "schema:prisma/schema.prisma",
+        "file:prisma/seed.ts",
+        "config:.env"
+      ],
+      "languageLesson": "Prisma schemas serve as a declarative single source of truth for database tables and relations, generating a strongly typed client for application queries."
+    },
+    {
+      "order": 3,
+      "title": "Data Access & FEFO Utilities",
+      "description": "With the database schema in place, src/lib/prisma.ts provides the high-fan-in singleton PrismaClient imported across all backend route handlers. Caching the client on globalThis in non-production environments prevents database connection exhaustion during Next.js hot reloads. Alongside it, src/lib/helpers.ts centralizes First-Expired, First-Out (FEFO) expiry countdown calculations, stock and expiry status classification, and Thai-locale date formatting so both APIs and UI pages apply consistent clinical rules.",
+      "nodeIds": [
+        "file:src/lib/prisma.ts",
+        "file:src/lib/helpers.ts"
+      ],
+      "languageLesson": "Storing a singleton PrismaClient on globalThis in development avoids opening redundant database connections every time Next.js reloads server modules."
+    },
+    {
+      "order": 4,
+      "title": "Core Inventory & Movement APIs",
+      "description": "Using the singleton Prisma client and FEFO helpers from Step 3, these App Router REST handlers manage the full lifecycle of intraocular lens stock. The lenses endpoints support listing inventory with computed stock and expiry summaries as well as creating, updating, and deleting individual items by ID. Dedicated receiving and movement endpoints handle batch check-ins for hospital or consignment shipments and record every issue or receipt transaction in the stock ledger.",
+      "nodeIds": [
+        "file:src/app/api/lenses/route.ts",
+        "file:src/app/api/lenses/[id]/route.ts",
+        "file:src/app/api/receive/route.ts",
+        "file:src/app/api/movements/route.ts"
+      ],
+      "languageLesson": "Next.js App Router API routes map folder structures and dynamic segments like [id]/route.ts directly to exported HTTP method handlers (GET, POST, PATCH, DELETE)."
+    },
+    {
+      "order": 5,
+      "title": "OR Scheduling, Procurement & Auth APIs",
+      "description": "Extending the core stock endpoints from Step 4, these domain API routes coordinate surgical workflows, purchasing, and hospital staff access control. The OR case endpoints manage primary and backup lens reservations for cataract surgeries and automatically issue stock upon case completion, while purchase-orders serves procurement records alongside monthly consignment summaries. For security, request-otp validates email whitelist and suspension status before issuing a demo OTP and logging auth attempts, paired with admin user management endpoints.",
+      "nodeIds": [
+        "file:src/app/api/or-cases/route.ts",
+        "file:src/app/api/or-cases/[id]/route.ts",
+        "file:src/app/api/purchase-orders/route.ts",
+        "file:src/app/api/auth/request-otp/route.ts",
+        "file:src/app/api/admin/users/route.ts"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Shared UI Shell & Styling",
+      "description": "Moving to the frontend, AppShell.tsx and Toast.tsx are the most widely imported UI components in the codebase, wrapping nearly every clinical page in a consistent workspace. AppShell provides the desktop navigation rail, responsive mobile drawer, global search bar, quick receive call-to-action, and live inventory alert badge, while Toast renders reusable fixed-position feedback notifications. Their visual design system is configured through tailwind.config.ts (light/dark palettes and IBM Plex typography) and globals.css.",
+      "nodeIds": [
+        "file:src/components/AppShell.tsx",
+        "file:src/components/Toast.tsx",
+        "file:src/app/globals.css",
+        "file:tailwind.config.ts"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Clinical & Inventory UI Pages",
+      "description": "Built inside the shared AppShell from Step 6 and backed by the APIs from Steps 4 and 5, these core pages deliver day-to-day hospital IOL operations. Staff start on the lens dashboard to monitor urgent FEFO expiry alerts, out-of-stock diopters, and OR readiness, then drill into the filterable lens inventory catalog. Multi-row goods receiving, UDI/Lot barcode scan movements, and the OR surgery schedule connect warehouse check-ins directly to cataract operating room preparation and post-op stock issuance.",
+      "nodeIds": [
+        "file:src/app/lens-dashboard/page.tsx",
+        "file:src/app/lens-inventory/page.tsx",
+        "file:src/app/lens-receive/page.tsx",
+        "file:src/app/lens-movements/page.tsx",
+        "file:src/app/or-schedule/page.tsx"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Forms, Procurement & Admin UI",
+      "description": "Completing the application, these supporting pages handle item maintenance, vendor purchasing, and staff access governance. lens-form provides create and edit workflows for optical specifications and lot traceability, while purchase-orders tracks hospital POs and monthly consignment billing summaries. Finally, the two-step email OTP login page and the Admin Access console let administrators manage whitelisted staff roles, account statuses, and authentication audit logs.",
+      "nodeIds": [
+        "file:src/app/lens-form/page.tsx",
+        "file:src/app/purchase-orders/page.tsx",
+        "file:src/app/login/page.tsx",
+        "file:src/app/admin-access/page.tsx"
+      ]
+    }
+  ]
+}

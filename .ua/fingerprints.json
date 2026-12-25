@@ -1,0 +1,1181 @@
+{
+  "version": "1.0.0",
+  "analysisPolicy": "raw-bytes-v3",
+  "gitCommitHash": "54e70342b9806b2ad4eeae21ea843b68397ce2db",
+  "generatedAt": "2026-12-25T03:23:44.399Z",
+  "files": {
+    ".env": {
+      "filePath": ".env",
+      "contentHash": "e05651e589b75b230597bc49a26d6e03d58c4d0487b40249fc484a94fb812928",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "next-env.d.ts": {
+      "filePath": "next-env.d.ts",
+      "contentHash": "9a964c445118d72402f630b029a9f48cb1b5682c49df14ec08e66513096929ec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "next.config.ts": {
+      "filePath": "next.config.ts",
+      "contentHash": "1ad12e077c5699718fea70711f595f1bdfec6ba3050e6ff299bbb7661fb6873f",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "NextConfig"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "4e483eaaacb3c30c58cffe81735d9b5fca9d119316e9901c92c1560717caf653",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "postcss.config.mjs": {
+      "filePath": "postcss.config.mjs",
+      "contentHash": "2f6c0dbf91ffd04b282b3b75010352ef17889858c7d435abd8f98555890bdaab",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "prisma/schema.prisma": {
+      "filePath": "prisma/schema.prisma",
+      "contentHash": "96baf76b0b0919f841314682ab40dd43d64ba212f849c1036f48e2236b824fec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 104,
+      "hasStructuralAnalysis": false
+    },
+    "prisma/seed.ts": {
+      "filePath": "prisma/seed.ts",
+      "contentHash": "eed8b642f636e022f2641e69ec994ddcb524f9b9974c1c9a2b98e101514613b6",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 482
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@prisma/client",
+          "specifiers": [
+            "PrismaClient"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 496,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/admin-access/page.tsx": {
+      "filePath": "src/app/admin-access/page.tsx",
+      "contentHash": "9b1dea8e7b71bd4fc51a8cf1b173e04a84fbf19ac10455a99c7e84f01b7bbb57",
+      "functions": [
+        {
+          "name": "AdminAccessPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 455
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "@/components/AppShell",
+          "specifiers": [
+            "AppShell"
+          ]
+        },
+        {
+          "source": "@/components/Toast",
+          "specifiers": [
+            "Toast"
+          ]
+        },
+        {
+          "source": "@/lib/helpers",
+          "specifiers": [
+            "formatThaiDateTime"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminAccessPage"
+      ],
+      "totalLines": 481,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/admin/users/[id]/route.ts": {
+      "filePath": "src/app/api/admin/users/[id]/route.ts",
+      "contentHash": "6e2d8d69bbe877df2d902ac36fab59b15edcb4e6bd577a8b2a3f16ac5ea7b310",
+      "functions": [
+        {
+          "name": "PATCH",
+          "params": [
+            "req",
+            "context"
+          ],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        }
+      ],
+      "exports": [
+        "PATCH"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/admin/users/route.ts": {
+      "filePath": "src/app/api/admin/users/route.ts",
+      "contentHash": "cca5a19f1efc78f5f10cdc424ed60d58c85adeee782424225677a96eef6ad1dc",
+      "functions": [
+        {
+          "name": "GET",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "POST",
+          "params": [
+            "req"
+          ],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        }
+      ],
+      "exports": [
+        "GET",
+        "POST"
+      ],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/auth/request-otp/route.ts": {
+      "filePath": "src/app/api/auth/request-otp/route.ts",
+      "contentHash": "ce2280b43b6573d2966db606150e82d5a4160199ed8ac585e3f303e5bb86844e",
+      "functions": [
+        {
+          "name": "POST",
+          "params": [
+            "req"
+          ],
+          "exported": true,
+          "lineCount": 61
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        }
+      ],
+      "exports": [
+        "POST"
+      ],
+      "totalLines": 65,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/lenses/[id]/route.ts": {
+      "filePath": "src/app/api/lenses/[id]/route.ts",
+      "contentHash": "ca9c275cb7f9f5c21ff6b3cc087cb8efda1fbd816c6d2c9a7fc7eb0b0219883c",
+      "functions": [
+        {
+          "name": "GET",
+          "params": [
+            "_req",
+            "context"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "PATCH",
+          "params": [
+            "req",
+            "context"
+          ],
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "DELETE",
+          "params": [
+            "_req",
+            "context"
+          ],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        }
+      ],
+      "exports": [
+        "GET",
+        "PATCH",
+        "DELETE"
+      ],
+      "totalLines": 69,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/lenses/route.ts": {
+      "filePath": "src/app/api/lenses/route.ts",
+      "contentHash": "69a8e208935ed7c7b71c6fed0c953c2d02cc67553b1ca258391087e325e514fd",
+      "functions": [
+        {
+          "name": "GET",
+          "params": [],
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "POST",
+          "params": [
+            "req"
+          ],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        },
+        {
+          "source": "@/lib/helpers",
+          "specifiers": [
+            "getDaysUntilExpiry"
+          ]
+        }
+      ],
+      "exports": [
+        "GET",
+        "POST"
+      ],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/movements/route.ts": {
+      "filePath": "src/app/api/movements/route.ts",
+      "contentHash": "916ab2f8a191f3c12fdcd58b265fe12f42898bee300b6dea719349b02291b0b4",
+      "functions": [
+        {
+          "name": "GET",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "POST",
+          "params": [
+            "req"
+          ],
+          "exported": true,
+          "lineCount": 44
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        }
+      ],
+      "exports": [
+        "GET",
+        "POST"
+      ],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/or-cases/[id]/route.ts": {
+      "filePath": "src/app/api/or-cases/[id]/route.ts",
+      "contentHash": "29ebcabf88027e241e60a31c77c5d10af911d210fbaa5edf54333ad6ca67bdd8",
+      "functions": [
+        {
+          "name": "PATCH",
+          "params": [
+            "req",
+            "context"
+          ],
+          "exported": true,
+          "lineCount": 53
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        }
+      ],
+      "exports": [
+        "PATCH"
+      ],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/or-cases/route.ts": {
+      "filePath": "src/app/api/or-cases/route.ts",
+      "contentHash": "c9ae4644f97b19e985af1ff3bbad5106b7119165356ab831be0d66ce4a4da0e7",
+      "functions": [
+        {
+          "name": "GET",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "POST",
+          "params": [
+            "req"
+          ],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        }
+      ],
+      "exports": [
+        "GET",
+        "POST"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/purchase-orders/route.ts": {
+      "filePath": "src/app/api/purchase-orders/route.ts",
+      "contentHash": "beda2cffc456aea7ca349f4dbb1bcf1092ecad140d33475cd0f76c2c5669606e",
+      "functions": [
+        {
+          "name": "GET",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "POST",
+          "params": [
+            "req"
+          ],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        }
+      ],
+      "exports": [
+        "GET",
+        "POST"
+      ],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/receive/route.ts": {
+      "filePath": "src/app/api/receive/route.ts",
+      "contentHash": "2370e4be60bd8511d5eeee2e018ea6f3bcfd877cd924d68b55ee84793d014180",
+      "functions": [
+        {
+          "name": "POST",
+          "params": [
+            "req"
+          ],
+          "exported": true,
+          "lineCount": 61
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest",
+            "NextResponse"
+          ]
+        },
+        {
+          "source": "@/lib/prisma",
+          "specifiers": [
+            "prisma"
+          ]
+        }
+      ],
+      "exports": [
+        "POST"
+      ],
+      "totalLines": 65,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/globals.css": {
+      "filePath": "src/app/globals.css",
+      "contentHash": "356b465ae5c30d54c2b49be6e691f4e9ecfa51ac34614aee45c4d1356a3d97ad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "src/app/layout.tsx": {
+      "filePath": "src/app/layout.tsx",
+      "contentHash": "eacfb5c68092a986dd8615041230e248e11862df76478b587829726cb214e2f6",
+      "functions": [
+        {
+          "name": "RootLayout",
+          "params": [
+            "{\r\n  children,\r\n}"
+          ],
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        },
+        {
+          "source": "./globals.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "metadata",
+        "RootLayout"
+      ],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/lens-dashboard/page.tsx": {
+      "filePath": "src/app/lens-dashboard/page.tsx",
+      "contentHash": "d975f1c29aa2f5ba0c64e7147a308af2ae5c890a8a19161963a0bfc3d8ee1c2d",
+      "functions": [
+        {
+          "name": "LensDashboardPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 475
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "next/link",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "@/components/AppShell",
+          "specifiers": [
+            "AppShell"
+          ]
+        },
+        {
+          "source": "@/lib/helpers",
+          "specifiers": [
+            "getDaysUntilExpiry",
+            "formatThaiDate"
+          ]
+        }
+      ],
+      "exports": [
+        "LensDashboardPage"
+      ],
+      "totalLines": 518,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/lens-form/page.tsx": {
+      "filePath": "src/app/lens-form/page.tsx",
+      "contentHash": "9cbaaf6fb82ff938e7ac9401cf51b9051d22295313bd815420cba5c55c480993",
+      "functions": [
+        {
+          "name": "LensFormContent",
+          "params": [],
+          "exported": false,
+          "lineCount": 463
+        },
+        {
+          "name": "LensFormPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useEffect",
+            "useState",
+            "Suspense"
+          ]
+        },
+        {
+          "source": "next/link",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "next/navigation",
+          "specifiers": [
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "@/components/AppShell",
+          "specifiers": [
+            "AppShell"
+          ]
+        }
+      ],
+      "exports": [
+        "LensFormPage"
+      ],
+      "totalLines": 481,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/lens-inventory/page.tsx": {
+      "filePath": "src/app/lens-inventory/page.tsx",
+      "contentHash": "651694d1296c7369445c21232469ead215993b386dffb46b2035c8bbbe1c7316",
+      "functions": [
+        {
+          "name": "LensInventoryPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 262
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "next/link",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "@/components/AppShell",
+          "specifiers": [
+            "AppShell"
+          ]
+        },
+        {
+          "source": "@/lib/helpers",
+          "specifiers": [
+            "getLensStatus",
+            "getDaysUntilExpiry",
+            "formatThaiDate"
+          ]
+        }
+      ],
+      "exports": [
+        "LensInventoryPage"
+      ],
+      "totalLines": 285,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/lens-movements/page.tsx": {
+      "filePath": "src/app/lens-movements/page.tsx",
+      "contentHash": "f4f6772e3f1d409ea0442dba2854a6fd47fe95f70e6010cdf665011819d73519",
+      "functions": [
+        {
+          "name": "LensMovementsPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 301
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "@/components/AppShell",
+          "specifiers": [
+            "AppShell"
+          ]
+        },
+        {
+          "source": "@/components/Toast",
+          "specifiers": [
+            "Toast"
+          ]
+        },
+        {
+          "source": "@/lib/helpers",
+          "specifiers": [
+            "formatThaiDateTime"
+          ]
+        }
+      ],
+      "exports": [
+        "LensMovementsPage"
+      ],
+      "totalLines": 323,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/lens-receive/page.tsx": {
+      "filePath": "src/app/lens-receive/page.tsx",
+      "contentHash": "24f610775c7e063b246f5725d6180cc16b98a66d5a97a7e513afdd065d51f799",
+      "functions": [
+        {
+          "name": "LensReceivePage",
+          "params": [],
+          "exported": true,
+          "lineCount": 398
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState"
+          ]
+        },
+        {
+          "source": "next/link",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "@/components/AppShell",
+          "specifiers": [
+            "AppShell"
+          ]
+        },
+        {
+          "source": "@/components/Toast",
+          "specifiers": [
+            "Toast"
+          ]
+        }
+      ],
+      "exports": [
+        "LensReceivePage"
+      ],
+      "totalLines": 416,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/login/page.tsx": {
+      "filePath": "src/app/login/page.tsx",
+      "contentHash": "bf3cc408a260eac52e0bd7ca68e30709e91a206faa7dba6686cd42eda4517d2a",
+      "functions": [
+        {
+          "name": "LoginPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 244
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useRef"
+          ]
+        },
+        {
+          "source": "next/link",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "next/navigation",
+          "specifiers": [
+            "useRouter"
+          ]
+        },
+        {
+          "source": "@/components/Toast",
+          "specifiers": [
+            "Toast"
+          ]
+        }
+      ],
+      "exports": [
+        "LoginPage"
+      ],
+      "totalLines": 252,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/or-schedule/page.tsx": {
+      "filePath": "src/app/or-schedule/page.tsx",
+      "contentHash": "2346454c2b063b1479ec3847950b8798cc67bb4992b636ade957e05177450336",
+      "functions": [
+        {
+          "name": "OrSchedulePage",
+          "params": [],
+          "exported": true,
+          "lineCount": 290
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "@/components/AppShell",
+          "specifiers": [
+            "AppShell"
+          ]
+        },
+        {
+          "source": "@/components/Toast",
+          "specifiers": [
+            "Toast"
+          ]
+        }
+      ],
+      "exports": [
+        "OrSchedulePage"
+      ],
+      "totalLines": 313,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/page.tsx": {
+      "filePath": "src/app/page.tsx",
+      "contentHash": "eaffea2d255feeb23090b7468134f7b23d7e013093b4cfc97cfd00581b46d2a9",
+      "functions": [
+        {
+          "name": "HomePage",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/navigation",
+          "specifiers": [
+            "redirect"
+          ]
+        }
+      ],
+      "exports": [
+        "HomePage"
+      ],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/purchase-orders/page.tsx": {
+      "filePath": "src/app/purchase-orders/page.tsx",
+      "contentHash": "08feb963766ee43b8a77f793bb9f8346616a1d87bb019201da74f7ff73185238",
+      "functions": [
+        {
+          "name": "PurchaseOrdersPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 305
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "next/link",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "@/components/AppShell",
+          "specifiers": [
+            "AppShell"
+          ]
+        },
+        {
+          "source": "@/components/Toast",
+          "specifiers": [
+            "Toast"
+          ]
+        }
+      ],
+      "exports": [
+        "PurchaseOrdersPage"
+      ],
+      "totalLines": 334,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/AppShell.tsx": {
+      "filePath": "src/components/AppShell.tsx",
+      "contentHash": "79abfeb1fb8ef1b60d2d05d0bb161cfdfde0c2f4c2fe707d1a0cc1d2f3844d60",
+      "functions": [
+        {
+          "name": "AppShell",
+          "params": [
+            "{\r\n  children,\r\n  searchPlaceholder = \"ค้นหารุ่น IOL, Lot No., ค่า Diopter (D)...\",\r\n  searchValue,\r\n  onSearchChange,\r\n  alertCount,\r\n}"
+          ],
+          "exported": true,
+          "lineCount": 212
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React",
+            "useState",
+            "useEffect"
+          ]
+        },
+        {
+          "source": "next/link",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "next/navigation",
+          "specifiers": [
+            "usePathname"
+          ]
+        }
+      ],
+      "exports": [
+        "AppShell"
+      ],
+      "totalLines": 236,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Toast.tsx": {
+      "filePath": "src/components/Toast.tsx",
+      "contentHash": "d81ce671eb49ff48df8b9e80920d70a897cdc7060339af7ea3773b41914432b3",
+      "functions": [
+        {
+          "name": "Toast",
+          "params": [
+            "{ message, onClose }"
+          ],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        }
+      ],
+      "exports": [
+        "Toast"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/helpers.ts": {
+      "filePath": "src/lib/helpers.ts",
+      "contentHash": "88700d08377ac86b245c21903b6c5ba744dd513b6eef6108481596aff2086f24",
+      "functions": [
+        {
+          "name": "getDaysUntilExpiry",
+          "params": [
+            "expiryDate"
+          ],
+          "returnType": "number | null",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "getLensStatus",
+          "params": [
+            "quantity",
+            "minStock",
+            "expiryDate"
+          ],
+          "returnType": "\"out\" | \"low\" | \"normal\"",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "formatThaiDate",
+          "params": [
+            "isoOrDate"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "formatThaiDateTime",
+          "params": [
+            "isoOrDate"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "getDaysUntilExpiry",
+        "getLensStatus",
+        "formatThaiDate",
+        "formatThaiDateTime"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/prisma.ts": {
+      "filePath": "src/lib/prisma.ts",
+      "contentHash": "e243a36486aa4ceb132c48e1588b035bf7d6ee96475ae702d322a70770fb0ba2",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@prisma/client",
+          "specifiers": [
+            "PrismaClient"
+          ]
+        }
+      ],
+      "exports": [
+        "prisma"
+      ],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "tailwind.config.ts": {
+      "filePath": "tailwind.config.ts",
+      "contentHash": "52dd0f226febf36cf08adb85d90e0a892ca126a631791c7b66fce458c64c00e6",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "tailwindcss",
+          "specifiers": [
+            "Config"
+          ]
+        },
+        {
+          "source": "@tailwindcss/forms",
+          "specifiers": [
+            "forms"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 136,
+      "hasStructuralAnalysis": true
+    },
+    "tsconfig.json": {
+      "filePath": "tsconfig.json",
+      "contentHash": "172c71e5b3e27ff690fa63a1b74598be508bef99b18f001e6d48c2bdf4fb9eff",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    }
+  }
+}
